@@ -22,7 +22,7 @@
     "privacy": "站點會根據網路連線大致判斷國家或地區，並累計頁面請求量。此地圖無需分析 Cookie，只儲存按天與國家或地區彙總的數字。公開時會合併低流量地區。"
   },
   "analyticsConsent": {
-    "title": "分析 Cookie",
+    "title": "同志統計室 · 分析 Cookie",
     "description": "兩種分析選項都會將頁面使用情況及 IP 位址、瀏覽器等技術資訊傳送給 Google Analytics，用於統計網站的使用情況。無 Cookie 分析只傳送有限的統計資料，不讀寫分析 Cookie。允許分析 Cookie 後，也可以統計回訪。你的選擇會保存 180 天，分析 Cookie 最多保存 180 天。你可以隨時在頁尾變更選擇。",
     "accept": "允許分析 Cookie",
     "cookieless": "允許無 Cookie 分析",
