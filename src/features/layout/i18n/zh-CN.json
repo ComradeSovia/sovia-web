@@ -11,6 +11,25 @@
     "channelsLabel": "频道",
     "stamp": "已归档，已盖章，已保存。"
   },
+  "visitorMap": {
+    "title": "访客来源地图",
+    "description": "按国家或地区查看最近一个完整自然周的页面请求量。",
+    "legend": "颜色越深，页面请求越多。",
+    "country": "国家或地区",
+    "views": "页面请求量",
+    "other": "其他或未知",
+    "empty": "暂无可公开展示的访问量。",
+    "privacy": "站点根据网络连接大致判断国家或地区，并累加页面请求量。此地图无需分析 Cookie，只保存按天和国家或地区汇总的数字。公开时会合并低流量地区。"
+  },
+  "analyticsConsent": {
+    "title": "分析 Cookie",
+    "description": "两种分析选项都会向 Google Analytics 发送页面使用情况以及 IP 地址、浏览器等技术信息，用于统计网站的使用情况。无 Cookie 分析只发送有限的统计数据，不读写分析 Cookie。允许分析 Cookie 后，还可以统计回访。你的选择保存 180 天，分析 Cookie 最多保存 180 天。你可以随时在页脚更改选择。",
+    "accept": "允许分析 Cookie",
+    "cookieless": "允许无 Cookie 分析",
+    "reject": "拒绝分析",
+    "settings": "Cookie 设置",
+    "googlePrivacy": "Google 如何使用这些数据"
+  },
   "siteLanguage": {
     "label": "站点语言"
   }

@@ -20,6 +20,10 @@ import {
   getSoviaTestCanonicalPath,
 } from "@sovia/sovia-test/i18n/seo";
 import type { MetadataRoute } from "next";
+import {
+  isSiteTrafficEnabled,
+  SITE_TRAFFIC_PATH,
+} from "@/features/site-traffic/data";
 import { getPublicPlanSitemapEntries } from "@/features/song-plans/data";
 export const dynamic = "force-dynamic";
 
@@ -85,7 +89,10 @@ function getAbsoluteSiteLanguageAlternates(path: string) {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const staticRoutes: MetadataRoute.Sitemap = STATIC_PATHS.flatMap((path) =>
+  const paths = isSiteTrafficEnabled()
+    ? [...STATIC_PATHS, SITE_TRAFFIC_PATH]
+    : STATIC_PATHS;
+  const staticRoutes: MetadataRoute.Sitemap = paths.flatMap((path) =>
     SITE_LOCALES.map((locale) => ({
       url: absoluteUrl(getSiteLocalizedPath(path, locale)),
       changeFrequency: path === "/sound" ? "daily" : "weekly",

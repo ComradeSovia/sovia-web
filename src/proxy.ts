@@ -19,7 +19,16 @@ import {
   getSoviaTestCanonicalPath,
   getSoviaTestCanonicalSiteLocale,
 } from "@sovia/sovia-test/i18n/routing";
-import { type NextRequest, NextResponse } from "next/server";
+import {
+  type NextFetchEvent,
+  type NextRequest,
+  NextResponse,
+} from "next/server";
+import {
+  isSitePageRequest,
+  isSiteTrafficEnabled,
+  recordSitePageRequest,
+} from "@/features/site-traffic/data";
 
 const PUBLIC_FILE_PATTERN = /\.[^/]+$/;
 
@@ -82,8 +91,13 @@ function getPreferredSiteLocale(request: NextRequest): SiteLocale {
   return "en-US";
 }
 
-export function proxy(request: NextRequest) {
+export function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl;
+  function recordPageRequest() {
+    if (isSiteTrafficEnabled() && isSitePageRequest(request)) {
+      event.waitUntil(recordSitePageRequest(request));
+    }
+  }
 
   if (
     pathname.startsWith("/api/") ||
@@ -151,6 +165,7 @@ export function proxy(request: NextRequest) {
         explicitTestLocale || legacyLocale ? 308 : 307,
       );
     } else {
+      recordPageRequest();
       url.pathname = testPath;
       url.searchParams.set("lang", testLocale);
       const requestHeaders = new Headers(request.headers);
@@ -190,6 +205,7 @@ export function proxy(request: NextRequest) {
   const pathLocale = firstSegment ? matchSiteLocale(firstSegment) : null;
 
   if (pathLocale) {
+    recordPageRequest();
     const strippedPath = stripSiteLocaleFromPath(pathname);
 
     const url = request.nextUrl.clone();

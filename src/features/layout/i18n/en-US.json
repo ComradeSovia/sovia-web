@@ -11,6 +11,25 @@
     "channelsLabel": "Channels",
     "stamp": "Filed, stamped, and preserved."
   },
+  "visitorMap": {
+    "title": "Visitor map",
+    "description": "Page requests by country or region for the last completed week.",
+    "legend": "Darker colors indicate more requests.",
+    "country": "Country or region",
+    "views": "Page requests",
+    "other": "Other or unknown",
+    "empty": "There is no traffic to display for this period yet.",
+    "privacy": "The site uses the country or region estimated from the connection to count requests. This map uses no analytics cookies and stores only daily totals by country or region. Small counts are grouped together before publication."
+  },
+  "analyticsConsent": {
+    "title": "Analytics cookies",
+    "description": "With either analytics option, we send page activity and technical information such as your IP address and browser to Google Analytics to measure site usage. The cookieless option sends limited measurements without reading or writing analytics cookies. If you allow analytics cookies, they help measure repeat visits. We store your choice for 180 days, and analytics cookies last up to 180 days. You can change your choice anytime in the footer.",
+    "accept": "Allow analytics cookies",
+    "cookieless": "Allow cookieless analytics",
+    "reject": "Decline analytics",
+    "settings": "Cookie settings",
+    "googlePrivacy": "How Google uses this data"
+  },
   "siteLanguage": {
     "label": "Site language"
   }

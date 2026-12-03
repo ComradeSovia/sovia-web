@@ -1,0 +1,8 @@
+model SiteTrafficDaily {
+  day         DateTime @db.Date
+  countryCode String   @map("country_code") @db.VarChar(2)
+  pageViews   BigInt   @default(0) @map("page_views")
+
+  @@id([day, countryCode])
+  @@map("site_traffic_daily")
+}

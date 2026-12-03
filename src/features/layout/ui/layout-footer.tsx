@@ -10,6 +10,12 @@ import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
 import { getSiteLocalizedPath } from "@sovia/shared/i18n/site-routing";
 import type { RouteItem } from "@sovia/shared/model/nav";
 import Link from "next/link";
+import {
+  isSiteTrafficEnabled,
+  SITE_TRAFFIC_PATH,
+} from "@/features/site-traffic/data";
+import { getLayoutCopy } from "../i18n/copy";
+import { AnalyticsSettingsButton } from "./analytics-consent";
 
 function FooterLink({ href, label }: RouteItem) {
   const isExternal = href.startsWith("http");
@@ -41,6 +47,7 @@ export function LayoutFooter({
   sharedCopy: SharedCopy;
 }) {
   const routes = getRoutes(sharedCopy, locale);
+  const layoutCopy = getLayoutCopy(locale);
   const homeCopy = getHomeCopy(locale);
   const archiveLinks = [
     routes.Center,
@@ -102,6 +109,15 @@ export function LayoutFooter({
           {channelLinks.map((link) => (
             <FooterLink key={link.href} {...link} />
           ))}
+          {isSiteTrafficEnabled() && (
+            <FooterLink
+              href={getSiteLocalizedPath(SITE_TRAFFIC_PATH, locale)}
+              label={layoutCopy.visitorMap.title}
+            />
+          )}
+          <AnalyticsSettingsButton
+            label={layoutCopy.analyticsConsent.settings}
+          />
         </div>
       </div>
     </footer>

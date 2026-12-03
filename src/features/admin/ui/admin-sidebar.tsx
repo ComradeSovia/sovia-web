@@ -320,6 +320,12 @@ export function AdminSidebar({
                       label: "Analytics",
                     },
                     {
+                      active: pathname === "/admin/site-traffic",
+                      href: "/admin/site-traffic",
+                      icon: Globe2,
+                      label: "Site traffic",
+                    },
+                    {
                       active: pathname.startsWith("/admin/comments"),
                       href: "/admin/comments",
                       icon: MessageSquareText,

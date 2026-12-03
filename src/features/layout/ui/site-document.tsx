@@ -1,4 +1,3 @@
-import { GoogleAnalytics } from "@sovia/shared";
 import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
 import {
   Geist,
@@ -10,6 +9,8 @@ import {
 } from "next/font/google";
 import Script from "next/script";
 import type { ReactNode } from "react";
+import { getLayoutCopy } from "../i18n/copy";
+import { AnalyticsConsent } from "./analytics-consent";
 
 const geist = Geist({
   display: "swap",
@@ -101,8 +102,9 @@ export function SiteDocument({
           // biome-ignore lint/security/noDangerouslySetInnerHtml: Small inline theme bootstrap avoids an extra render-blocking request.
           dangerouslySetInnerHTML={{ __html: themeInitScript }}
         />
-        <GoogleAnalytics />
-        {children}
+        <AnalyticsConsent copy={getLayoutCopy(locale).analyticsConsent}>
+          {children}
+        </AnalyticsConsent>
       </body>
     </html>
   );
