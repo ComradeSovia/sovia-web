@@ -1,7 +1,7 @@
 import { SONG_PLANS_PATH } from "@sovia/shared/constants/routes";
 import { getSharedCopy } from "@sovia/shared/i18n/copy";
+import { createSiteMetadata } from "@sovia/shared/i18n/metadata";
 import { getCurrentSiteLocale } from "@sovia/shared/i18n/server";
-import { getSiteMetadataAlternates } from "@sovia/shared/i18n/site-routing";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { SongPlanDetail } from "@/features/song-plans";
@@ -21,15 +21,15 @@ export async function generateMetadata({
   const locale = await getCurrentSiteLocale();
   const copy = getSharedCopy(locale).songPlans;
   const plan = await getPublicPlan(id);
-  return {
+  return createSiteMetadata({
+    locale,
+    path: plan
+      ? `${SONG_PLANS_PATH}/${encodeURIComponent(id)}`
+      : SONG_PLANS_PATH,
     title: plan?.title ?? copy.title,
     description: plan?.summary || copy.intro,
-    alternates: getSiteMetadataAlternates(
-      `${SONG_PLANS_PATH}/${encodeURIComponent(id)}`,
-      locale,
-    ),
-    ...(!plan ? { robots: { index: false, follow: false } } : {}),
-  };
+    robots: !plan ? { index: false, follow: false } : undefined,
+  });
 }
 export default async function Page({
   params,

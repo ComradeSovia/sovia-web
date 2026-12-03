@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteUrl } from "../config/site";
+import { getPageShareImage } from "../seo/share-image";
 import { getSharedCopy, type SharedCopy } from "./copy";
 import type { SiteLocale } from "./site-locale";
 import {
@@ -28,12 +29,6 @@ type SiteMetadataOptions = {
   title: string;
 };
 
-const DEFAULT_OPEN_GRAPH_IMAGE = {
-  url: "/opengraph-image",
-  width: 1200,
-  height: 630,
-};
-
 export function formatPageTitle(title: string, siteName: string) {
   return `${title} | ${siteName}`;
 }
@@ -51,10 +46,7 @@ export function createSiteMetadata({
   const openGraphTitle = openGraph?.title ?? title;
   const openGraphDescription = openGraph?.description ?? description;
   const openGraphImages = openGraph?.images ?? [
-    {
-      ...DEFAULT_OPEN_GRAPH_IMAGE,
-      alt: openGraphTitle,
-    },
+    getPageShareImage(locale, path, title),
   ];
 
   return {

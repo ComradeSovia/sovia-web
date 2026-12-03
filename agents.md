@@ -34,6 +34,13 @@ This file is for AI coding agents working in this repository. Its goals are to r
 - If locale routing changes, verify both direct browser entry and client-side navigation. In particular, `/lab/sovia-test` should normalize to `/{siteLocale}/lab/sovia-test/{testLocale}`; legacy `/test` links must redirect to the same new URL while preserving subpages and result hashes.
 - For internal navigation, use Next.js `Link` from `next/link` instead of a raw `<a>` whenever possible. Keep raw anchors for external URLs, downloads, mail/tel links, or cases where native anchor behavior is explicitly required.
 
+## Social Share Previews
+
+- Give every new public page a page-specific share title, description, and cover image for Open Graph and X. Use the page's localized name so links to different pages are distinguishable when shared.
+- Prefer `createSiteMetadata` or `getSharedPageMetadata` from `src/shared/i18n/metadata.ts`. If the page has dedicated artwork, pass it through `openGraph.images` with its dimensions and localized alt text. Otherwise, add the route to `src/app/api/share-card/content.ts` so it resolves to a dedicated card. Use 1200 × 630 for newly authored share covers.
+- For detail pages, use the item's title and available artwork. Keep private identifiers and personal data out of share-image URLs and artwork.
+- Before finishing, check that each supported locale resolves the correct share title and image, that the image renders, and that both Open Graph and X metadata point to it.
+
 ## Implementation Rules
 
 - Prefer the existing module structure and naming. Do not introduce new architecture for small changes.

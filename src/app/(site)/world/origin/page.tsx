@@ -1,19 +1,20 @@
 import { WorldOriginPage } from "@sovia/home";
 import { getHomeCopy } from "@sovia/home/i18n/copy";
 import { WORLD_ORIGIN_PATH } from "@sovia/shared/constants/routes";
+import { createSiteMetadata } from "@sovia/shared/i18n/metadata";
 import { getCurrentSiteLocale } from "@sovia/shared/i18n/server";
-import { getSiteMetadataAlternates } from "@sovia/shared/i18n/site-routing";
 import { createWorldOriginPageSchema } from "@sovia/shared/seo/schema";
 import type { Metadata } from "next";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getCurrentSiteLocale();
   const copy = getHomeCopy(locale).worldOrigin;
-  return {
+  return createSiteMetadata({
+    locale,
+    path: WORLD_ORIGIN_PATH,
     title: copy.title,
     description: copy.lead,
-    alternates: getSiteMetadataAlternates(WORLD_ORIGIN_PATH, locale),
-  };
+  });
 }
 
 export default async function Page() {

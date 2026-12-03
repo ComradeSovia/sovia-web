@@ -1,4 +1,5 @@
 import { SITE_NAME, SITE_URL } from "@sovia/shared";
+import { getPageShareImage } from "@sovia/shared/seo/share-image";
 import type { Metadata } from "next";
 import { DEFAULT_SOVIA_TEST_LOCALE, type SoviaTestLocale } from "./config";
 
@@ -39,6 +40,7 @@ export function getSoviaTestPageMetadata({
   Metadata,
   "alternates" | "openGraph" | "twitter"
 > {
+  const image = getPageShareImage(locale, path, title);
   return {
     alternates: getSoviaTestAlternates(path, locale),
     openGraph: {
@@ -48,12 +50,13 @@ export function getSoviaTestPageMetadata({
       description,
       url: getSoviaTestCanonicalPath(path, locale),
       locale: locale.replace("-", "_"),
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: [`${SITE_URL}/opengraph-image`],
+      images: [image],
     },
   };
 }
