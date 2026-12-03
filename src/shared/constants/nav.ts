@@ -21,6 +21,7 @@ export function getNavItems(
       ...routes.Tools,
       children: [
         { ...routes.Tools, label: copy.navigation.labOverview },
+        routes.WinterHearth,
         routes.Test,
         routes.ModelViewer,
         routes.AirCon,

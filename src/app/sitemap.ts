@@ -55,6 +55,7 @@ const STATIC_PATHS = [
   "/community",
   "/lab",
   "/lab/air-con",
+  "/lab/winter-hearth",
   "/usage",
 ] as const;
 

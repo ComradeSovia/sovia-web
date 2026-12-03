@@ -24,6 +24,29 @@ export function ToolsPage({
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
+        <article className="relative isolate flex min-h-72 items-end overflow-hidden border-[3px] border-ink bg-black sm:col-span-2">
+          <Image
+            src="/assets/winter-hearth/station.webp"
+            alt=""
+            fill
+            sizes="(min-width: 1200px) 1100px, 100vw"
+            className="-z-20 object-cover object-[64%_52%]"
+          />
+          <div className="absolute inset-0 -z-10 bg-linear-to-r from-black/90 via-black/55 to-transparent" />
+          <div className="space-y-3 p-6 text-[#fff2da] sm:p-9">
+            <span className="text-sm tracking-widest">
+              {copy.pages.winterHearth.season}
+            </span>
+            <h2 className="text-inherit!">{copy.pages.winterHearth.title}</h2>
+            <Link
+              href={getSiteLocalizedPath("/lab/winter-hearth", locale)}
+              className="inline-flex min-h-11 items-center border-b border-amber-200 text-base font-semibold text-inherit"
+            >
+              {copy.pages.winterHearth.enter}
+            </Link>
+          </div>
+        </article>
+
         <article className="card flex min-h-64 flex-col justify-between gap-8">
           <div className="space-y-4">
             <div className="flex h-12 w-12 items-center justify-center border-[3px] border-ink bg-yellow text-block shadow-[5px_5px_0_rgb(var(--shadow))]">

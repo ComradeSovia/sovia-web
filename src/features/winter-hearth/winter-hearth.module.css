@@ -1,0 +1,168 @@
+.room {
+  color-scheme: dark;
+  color: #f4e7cd;
+  background: #211d19;
+  border: 1px solid #584735;
+}
+.head,
+.rail,
+.help {
+  padding: 1rem clamp(1rem, 2.6vw, 2.4rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.station,
+.tools,
+.readings,
+.readings span,
+.help label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.station {
+  color: #dfb67e;
+  font-size: 0.8rem;
+  letter-spacing: 0.07em;
+  font-weight: 600;
+}
+.head h1 {
+  color: #fff0dc;
+  font:
+    500 clamp(2rem, 3.6vw, 3.6rem) / 1.1 Georgia,
+    "Songti SC",
+    "Yu Mincho",
+    serif;
+  text-transform: none;
+  margin: 0.18rem 0 0;
+}
+.tools button,
+.cover button {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  background: #30281e;
+  border: 1px solid #6a5640;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.tools svg,
+.readings svg {
+  width: 17px;
+  height: 17px;
+}
+.tools button:hover,
+.tools button[aria-pressed="true"] {
+  color: #ffcf81;
+  border-color: #c8a972;
+}
+.tools button:disabled {
+  opacity: 0.52;
+}
+.stage {
+  position: relative;
+  isolation: isolate;
+  background: #231e19;
+  height: clamp(25rem, 67svh, 48rem);
+  border-block: 1px solid #544638;
+}
+.stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  outline-offset: -3px;
+}
+.hint {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 1rem;
+  max-width: calc(100% - 2rem);
+  background: #21180ee0;
+  color: #fff3df;
+  padding: 0.45rem 0.85rem;
+  border-left: 2px solid #eac080;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 1rem;
+  background: radial-gradient(ellipse at center, #453524, #191613);
+  padding: 1rem;
+  text-align: center;
+}
+.cover button {
+  padding-inline: 1rem;
+}
+.rail p,
+.help p {
+  color: #ddcdb7;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  max-width: 62ch;
+}
+.readings {
+  gap: 1.15rem;
+  flex-wrap: wrap;
+}
+.readings span {
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: #d1baa0;
+}
+.readings b {
+  color: #ffdfae;
+  font-variant-numeric: tabular-nums;
+}
+.help {
+  border-top: 1px solid #544638;
+}
+.help input {
+  accent-color: #deb477;
+  width: 6rem;
+}
+.room :is(button, canvas, input):focus-visible {
+  outline: 2px solid #ffe0a6;
+}
+@media (max-width: 720px) {
+  .rail,
+  .help {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .tools {
+    gap: 0.25rem;
+  }
+  .stage {
+    height: clamp(22rem, 56svh, 34rem);
+  }
+  .head {
+    padding-block: 0.75rem;
+  }
+  .station {
+    letter-spacing: 0;
+    font-size: 0.75rem;
+  }
+  .head h1 {
+    font-size: 1.9rem;
+  }
+  .tools button {
+    min-width: 38px;
+  }
+  .hint {
+    bottom: 0.5rem;
+    left: 0.5rem;
+    font-size: 0.8rem;
+  }
+}

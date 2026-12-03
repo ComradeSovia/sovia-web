@@ -35,6 +35,10 @@ export function getRoutes(copy: SharedCopy, locale?: SiteLocale) {
     Tools: { label: copy.routes.tools, href: href("/lab") },
     Usage: { label: copy.routes.usage, href: href("/usage") },
     AirCon: { label: copy.routes.airCon, href: href("/lab/air-con") },
+    WinterHearth: {
+      label: copy.pages.winterHearth.title,
+      href: href("/lab/winter-hearth"),
+    },
     ModelViewer: {
       label: copy.routes.modelViewer,
       href: href("/lab/model-viewer"),
