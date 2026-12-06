@@ -3,13 +3,22 @@ import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import {
   setPlanSupport,
+  setWorkSimilarity,
   VOTE_COOKIE,
   VoteError,
   voterHash,
 } from "@/features/song-plans/data";
 
 export const runtime = "nodejs";
-const input = z.object({ supported: z.boolean() }).strict();
+const input = z.union([
+  z.object({ supported: z.boolean() }).strict(),
+  z
+    .object({
+      contentId: z.string().min(1).max(300),
+      similar: z.boolean().nullable(),
+    })
+    .strict(),
+]);
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
@@ -65,12 +74,16 @@ export async function POST(
             .update(`song-plan-network:${ip}`)
             .digest("hex")
         : undefined;
-    const result = await setPlanSupport(
-      id,
-      voterId,
-      parsed.data.supported,
-      networkKey,
-    );
+    const result =
+      "supported" in parsed.data
+        ? await setPlanSupport(id, voterId, parsed.data.supported, networkKey)
+        : await setWorkSimilarity(
+            id,
+            parsed.data.contentId,
+            voterId,
+            parsed.data.similar,
+            networkKey,
+          );
     const response = NextResponse.json(result, {
       headers: { "Cache-Control": "private, no-store" },
     });

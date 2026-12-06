@@ -27,6 +27,10 @@ export function publicPlansPrisma() {
   return prisma;
 }
 const publicWhere = { visible: true, status: { not: "CANCELLED" as const } };
+const publicWorkWhere = {
+  status: { visible: true, publishedAt: { not: null } },
+  platforms: { some: { platform: "youtube", platformId: { not: "" } } },
+} satisfies Prisma.MusicWorkWhereInput;
 function publicSelect(voterId: string | null) {
   return {
     id: true,
@@ -50,10 +54,7 @@ function publicSelect(voterId: string | null) {
     },
     works: {
       where: {
-        work: {
-          status: { visible: true, publishedAt: { not: null } },
-          platforms: { some: { platform: "youtube", platformId: { not: "" } } },
-        },
+        work: publicWorkWhere,
       },
       select: {
         match: true,
@@ -97,6 +98,7 @@ function toPublicPlan(
     works: row.works
       .filter(({ work }) => work.status?.publishedAt?.trim())
       .map(({ work, match }) => ({
+        contentId: work.contentId,
         title: work.content?.songTitle || row.title,
         path: work.path || work.contentId,
         match,
@@ -170,10 +172,13 @@ export async function listPublicPlans({
       toPublicPlan(row, voterId, recentById.get(row.id) ?? 0),
     ]),
   );
+  const items = ranking.flatMap(({ id }) => {
+    const plan = byId.get(id);
+    return plan ? [plan] : [];
+  });
+  await addSimilarityFeedback(items, voterId);
   return {
-    items: ranking.flatMap(({ id }) =>
-      byId.has(id) ? [byId.get(id) as PublicPlan] : [],
-    ),
+    items,
     total,
     pageCount: Math.max(1, Math.ceil(total / PAGE_SIZE)),
     counts: Object.fromEntries(
@@ -204,7 +209,48 @@ export async function getPublicPlan(id: string, voterId: string | null = null) {
       createdAt: { gte: new Date(now.getTime() - RECENT_DAYS * 86400000) },
     },
   });
-  return toPublicPlan(row, voterId, recent);
+  const plan = toPublicPlan(row, voterId, recent);
+  await addSimilarityFeedback([plan], voterId);
+  return plan;
+}
+
+async function addSimilarityFeedback(
+  plans: PublicPlan[],
+  voterId: string | null,
+) {
+  const links = plans.flatMap((plan) =>
+    plan.works.flatMap((work) =>
+      work.match !== "FULL" && work.contentId
+        ? [{ planId: plan.id, contentId: work.contentId, work }]
+        : [],
+    ),
+  );
+  if (!links.length) return;
+  const prisma = publicPlansPrisma();
+  const where = {
+    OR: links.map(({ planId, contentId }) => ({ planId, contentId })),
+  };
+  const [counts, choices] = await Promise.all([
+    prisma.musicPlanWorkSimilarityVote.groupBy({
+      by: ["planId", "contentId", "similar"],
+      where,
+      _count: { _all: true },
+    }),
+    voterId
+      ? prisma.musicPlanWorkSimilarityVote.findMany({
+          where: { ...where, voterId },
+        })
+      : [],
+  ]);
+  for (const { planId, contentId, work } of links) {
+    const matches = (row: { planId: string; contentId: string }) =>
+      row.planId === planId && row.contentId === contentId;
+    work.similarity = {
+      yes: counts.find((row) => matches(row) && row.similar)?._count._all ?? 0,
+      no: counts.find((row) => matches(row) && !row.similar)?._count._all ?? 0,
+      vote: choices.find(matches)?.similar ?? null,
+    };
+  }
 }
 
 export async function getPublicPlanSitemapEntries() {
@@ -314,25 +360,7 @@ export async function setPlanSupport(
   now = new Date(),
 ) {
   const prisma = publicPlansPrisma();
-  const window = new Date(Math.floor(now.getTime() / 60000) * 60000);
-  // Always lock rate buckets in this order before locking a plan.
-  await prisma.$transaction(async (tx) => {
-    for (const [key, maximum] of [
-      ["global", 600],
-      [`voter:${voterId}`, 20],
-      ...(networkKey ? [[`network:${networkKey}`, 60] as const] : []),
-    ] as const) {
-      const bucket = await tx.musicPlanVoteLimit.upsert({
-        where: { key_window: { key, window } },
-        create: { key, window, count: 1 },
-        update: { count: { increment: 1 } },
-      });
-      if (bucket.count > maximum) throw new VoteError("rateLimited");
-    }
-    await tx.musicPlanVoteLimit.deleteMany({
-      where: { window: { lt: new Date(now.getTime() - 86400000) } },
-    });
-  });
+  await limitPlanVoting(voterId, networkKey, now);
   return prisma.$transaction(async (tx) => {
     await tx.$queryRaw`SELECT id FROM admin_music_todos WHERE id = ${planId} FOR UPDATE`;
     const plan = await tx.adminMusicTodo.findFirst({
@@ -365,8 +393,74 @@ export async function setPlanSupport(
         createdAt: { gte: new Date(now.getTime() - RECENT_DAYS * 86400000) },
       },
     });
-    // These are derived caches only. Do not change the editor's updatedAt version.
     await tx.$executeRaw`UPDATE admin_music_todos SET "voteCount" = ${supports}, "heatScore" = ${recent}, "lastVotedAt" = CASE WHEN ${supported && !existing} THEN ${now} ELSE "lastVotedAt" END WHERE id = ${planId}`;
     return { supports, recent, supported };
   });
+}
+
+async function limitPlanVoting(
+  voterId: string,
+  networkKey: string | undefined,
+  now: Date,
+) {
+  const prisma = publicPlansPrisma();
+  const window = new Date(Math.floor(now.getTime() / 60000) * 60000);
+  // Always lock rate buckets in this order before locking a plan.
+  await prisma.$transaction(async (tx) => {
+    for (const [key, maximum] of [
+      ["global", 600],
+      [`voter:${voterId}`, 20],
+      ...(networkKey ? [[`network:${networkKey}`, 60] as const] : []),
+    ] as const) {
+      const bucket = await tx.musicPlanVoteLimit.upsert({
+        where: { key_window: { key, window } },
+        create: { key, window, count: 1 },
+        update: { count: { increment: 1 } },
+      });
+      if (bucket.count > maximum) throw new VoteError("rateLimited");
+    }
+    await tx.musicPlanVoteLimit.deleteMany({
+      where: { window: { lt: new Date(now.getTime() - 86400000) } },
+    });
+  });
+}
+
+export async function setWorkSimilarity(
+  planId: string,
+  contentId: string,
+  voterId: string,
+  similar: boolean | null,
+  networkKey?: string,
+) {
+  await limitPlanVoting(voterId, networkKey, new Date());
+  return publicPlansPrisma().$transaction(
+    async (tx) => {
+      const link = await tx.musicPlanWork.findFirst({
+        where: {
+          planId,
+          contentId,
+          match: { not: "FULL" },
+          plan: publicWhere,
+          work: publicWorkWhere,
+        },
+        select: {
+          work: { select: { status: { select: { publishedAt: true } } } },
+        },
+      });
+      if (!link?.work.status?.publishedAt?.trim())
+        throw new VoteError("unavailable");
+      const key = { planId, contentId, voterId };
+      if (similar === null) {
+        await tx.musicPlanWorkSimilarityVote.deleteMany({ where: key });
+      } else {
+        await tx.musicPlanWorkSimilarityVote.upsert({
+          where: { planId_contentId_voterId: key },
+          create: { ...key, similar },
+          update: { similar },
+        });
+      }
+      return { similar };
+    },
+    { isolationLevel: "Serializable" },
+  );
 }

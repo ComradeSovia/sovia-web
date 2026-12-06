@@ -16,6 +16,8 @@ export type PublicPlan = {
   supported: boolean;
   requestCount: number;
   works: {
+    contentId?: string;
+    similarity?: { yes: number; no: number; vote: boolean | null };
     title: string;
     path: string;
     match: "FULL" | "PARTIAL" | "RELATED";

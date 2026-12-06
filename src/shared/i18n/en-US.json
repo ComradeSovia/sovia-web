@@ -335,6 +335,11 @@
     }
   },
   "songPlans": {
+    "similarity": {
+      "question": "Is this work similar to the request?",
+      "yes": "Similar",
+      "no": "Different"
+    },
     "title": "Song plans",
     "intro": "Suggest a song, support an idea, and follow its journey to a finished work.",
     "disclaimer": "Support helps guide song selection. A plan is not a promise of a release date.",

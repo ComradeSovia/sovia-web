@@ -440,6 +440,104 @@
   overflow: hidden;
   font-size: 0.8rem;
 }
+.workLinks {
+  display: grid;
+  gap: 0.65rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(var(--ink) / 0.13);
+}
+.workLinksLabel {
+  color: rgb(var(--ink) / 0.72);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+.workLinkEntry {
+  min-width: 0;
+  border: 1px solid rgb(var(--ink) / 0.13);
+  background: rgb(var(--ink) / 0.025);
+  padding: clamp(0.65rem, 2vw, 0.95rem);
+}
+.workLinkHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+.workLinkMark {
+  display: grid;
+  place-items: center;
+  flex: 0 0 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgb(var(--ink) / 0.13);
+  background: rgb(var(--ink) / 0.06);
+  color: rgb(var(--ink) / 0.75);
+}
+.workLinkTitle {
+  display: inline-block;
+  color: rgb(var(--ink));
+  font-size: 0.85rem;
+  font-weight: 800;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.workLinkTitle svg {
+  display: inline-block;
+  vertical-align: middle;
+}
+.workLinkTitle:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.workLinkMatch {
+  margin-top: 0.15rem;
+  color: rgb(var(--ink) / 0.72);
+  font-size: 0.7rem;
+}
+.similarityVote {
+  min-inline-size: 0;
+  margin-top: 0.8rem;
+}
+.similarityQuestion {
+  max-width: 100%;
+  margin-bottom: 0.4rem;
+  color: rgb(var(--ink) / 0.78);
+  font-size: 0.72rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.similarityChoices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
+  gap: 0.4rem;
+}
+.similarityChoice {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid rgb(var(--ink) / 0.2);
+  background: transparent;
+  color: rgb(var(--ink));
+  text-align: start;
+  font-size: 0.72rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.similarityChoice svg {
+  flex-shrink: 0;
+}
+.similarityChoice:hover:not(:disabled),
+.similarityChoice[aria-pressed="true"] {
+  border-color: rgb(var(--red));
+  background: rgb(var(--red) / 0.08);
+}
+.similarityChoice:disabled {
+  opacity: 0.65;
+}
+.similarityCount {
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
 .cardSupport {
   margin-top: auto;
   padding-top: 1.2rem;

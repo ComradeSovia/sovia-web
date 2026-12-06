@@ -61,8 +61,20 @@ model MusicPlanWork {
   updatedAt DateTime @updatedAt
   plan      AdminMusicTodo @relation(fields: [planId], references: [id], onDelete: Restrict)
   work      MusicWork @relation(fields: [contentId], references: [contentId], onDelete: Restrict, onUpdate: Cascade)
+  similarityVotes MusicPlanWorkSimilarityVote[]
 
   @@id([planId, contentId])
   @@index([contentId])
   @@map("music_plan_works")
+}
+
+model MusicPlanWorkSimilarityVote {
+  planId    String
+  contentId String
+  voterId   String
+  similar   Boolean
+  link      MusicPlanWork @relation(fields: [planId, contentId], references: [planId, contentId], onDelete: Cascade, onUpdate: Cascade)
+
+  @@id([planId, contentId, voterId])
+  @@map("music_plan_work_similarity_votes")
 }

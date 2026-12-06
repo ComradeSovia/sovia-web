@@ -13,7 +13,7 @@ import {
 import Link from "next/link";
 import type { PublicPlan } from "./model";
 import styles from "./song-plans.module.css";
-import { VoteButton } from "./vote-button";
+import { SimilarityVote, VoteButton } from "./vote-button";
 
 type Copy = SharedCopy["songPlans"];
 const linkClass =
@@ -123,23 +123,40 @@ export function SongPlanCard({
         </a>
       ) : null}
       {plan.works.length ? (
-        <div className="space-y-2 border-t border-ink/20 pt-4">
-          <p className="text-xs font-bold">{copy.works}</p>
+        <div className={styles.workLinks}>
+          <p className={styles.workLinksLabel}>{copy.works}</p>
           {plan.works.map((work) => (
-            <div className="min-w-0" key={work.path}>
-              <Link
-                aria-disabled={preview || undefined}
-                tabIndex={preview ? -1 : undefined}
-                className={`${linkClass} ${preview ? "pointer-events-none" : ""} break-words text-sm`}
-                href={getSiteLocalizedPath(
-                  `/sound/${encodeURIComponent(work.path)}`,
-                  locale,
-                )}
-              >
-                <Headphones aria-hidden="true" className="size-4 shrink-0" />
-                <span>{work.title}</span>
-              </Link>
-              <p className="text-xs text-relief">{copy.match[work.match]}</p>
+            <div className={styles.workLinkEntry} key={work.path}>
+              <div className={styles.workLinkHeader}>
+                <span className={styles.workLinkMark} aria-hidden="true">
+                  <Headphones size={17} />
+                </span>
+                <div className="min-w-0">
+                  <Link
+                    aria-disabled={preview || undefined}
+                    tabIndex={preview ? -1 : undefined}
+                    className={`${styles.workLinkTitle} ${preview ? "pointer-events-none" : ""}`}
+                    href={getSiteLocalizedPath(
+                      `/sound/${encodeURIComponent(work.path)}`,
+                      locale,
+                    )}
+                  >
+                    {work.title} <ArrowUpRight size={13} aria-hidden="true" />
+                  </Link>
+                  <p className={styles.workLinkMatch}>
+                    {copy.match[work.match]}
+                  </p>
+                </div>
+              </div>
+              {work.match !== "FULL" && (
+                <SimilarityVote
+                  planId={plan.id}
+                  contentId={work.contentId}
+                  feedback={work.similarity}
+                  copy={copy}
+                  preview={preview}
+                />
+              )}
             </div>
           ))}
         </div>
