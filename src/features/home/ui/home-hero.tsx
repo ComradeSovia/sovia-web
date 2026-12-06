@@ -2,9 +2,10 @@ import { getRoutes } from "@sovia/shared";
 import type { SharedCopy } from "@sovia/shared/i18n/copy";
 import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
 import { ArrowDown, ArrowUpRight, Play } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
+import recordingStudio from "../../../../public/assets/home-cards/hero.webp";
 import type { HomeCopy } from "../i18n/copy";
-import { ConstructivistArt } from "./constructivist-art";
 
 export function HomeHero({
   copy,
@@ -53,17 +54,13 @@ export function HomeHero({
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <div className="art-halo" />
-          <div className="art-coordinate">S / 01 — 55.75° N</div>
-          <ConstructivistArt
-            variant="monument"
-            className="constructivist-sculpture"
+          <Image
+            src={recordingStudio}
+            alt=""
+            fill
+            sizes="(max-width: 639px) 100vw, 45vw"
+            preload
           />
-          <div className="art-caption">
-            <span>СОВИЯ</span>
-            <span>● / △ / □</span>
-          </div>
-          <div className="art-edition">01 / ∞</div>
         </div>
       </div>
       <div className="hero-bottom">

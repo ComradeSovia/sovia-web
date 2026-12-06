@@ -489,85 +489,8 @@
     0 24px
   );
 }
-.hero-art::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgb(240 238 229 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(240 238 229 / 0.035) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-.constructivist-sculpture {
-  position: relative;
-  width: 116%;
-  max-width: none;
-  margin-left: -8%;
-  height: auto;
-  filter: drop-shadow(0 22px 18px rgb(0 0 0 / 0.24));
-  animation: sculpture-arrive 1400ms ease-out both;
-}
-.art-halo {
-  position: absolute;
-  inset: 8% -12% 24% 8%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgb(232 130 65 / 0.16), transparent 65%);
-  pointer-events: none;
-}
-.hero-art::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(
-    rgb(240 238 229 / 0.15) 0.5px,
-    transparent 0.5px
-  );
-  background-size: 4px 4px;
-  opacity: 0.22;
-  pointer-events: none;
-}
-.sculpture-structure {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sculpture-settle 4500ms ease-in-out;
-  transition: transform 900ms cubic-bezier(0.2, 0.7, 0.3, 1);
-}
-.sculpture-orbit {
-  transform-origin: 310px 310px;
-  animation: orbit-settle 4500ms ease-out;
-}
-@media (hover: hover) and (pointer: fine) {
-  .hero-art:hover .sculpture-structure {
-    transform: translate(4px, -7px) rotate(1deg);
-  }
-}
-.art-coordinate {
-  position: absolute;
-  top: 1.6rem;
-  left: 1.6rem;
-  font-size: 0.55rem;
-  letter-spacing: 0.18em;
-  opacity: 0.6;
-}
-.art-caption {
-  position: absolute;
-  bottom: 1.6rem;
-  left: 1.6rem;
-  right: 1.6rem;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.22em;
-}
-.art-edition {
-  position: absolute;
-  top: 1.6rem;
-  right: 1.6rem;
-  font-size: 0.55rem;
-  letter-spacing: 0.15em;
-  opacity: 0.6;
+.hero-art img {
+  object-fit: cover;
 }
 .hero-bottom {
   position: relative;
@@ -694,103 +617,11 @@
   aspect-ratio: 2.2;
   margin: calc(-1 * var(--card-inset)) calc(-1 * var(--card-inset)) 0.5rem;
   overflow: hidden;
-  color: #303c35;
   border-bottom: 1px solid var(--design-rule);
-  background:
-    radial-gradient(ellipse at 70% 30%, #e2dbc8, transparent 70%), #cfcec0;
-}
-.home-card-art::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image:
-    linear-gradient(90deg, rgb(27 34 29 / 0.06) 1px, transparent 1px),
-    linear-gradient(rgb(27 34 29 / 0.06) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-.home-card-art[data-kind="music-release"],
-.home-card-art[data-kind="community"] {
-  color: #c7cbbb;
-  background: radial-gradient(ellipse at 60% 40%, #425141, #202c25 75%);
-}
-.home-card-art[data-kind="characters"] {
-  background: linear-gradient(135deg, #25322f, #111918);
-}
-
-.home-character-portraits {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-}
-
-.home-character-portraits > span {
-  position: relative;
-  min-width: 0;
-  overflow: hidden;
-  border-right: 1px solid rgb(255 255 255 / 0.16);
-}
-
-.home-character-portraits > span:last-child {
-  border-right: 0;
-}
-
-.home-character-portraits img {
-  object-fit: cover;
-  object-position: center top;
-  transform: scale(1.3);
-  transform-origin: center top;
-  transition: transform 500ms cubic-bezier(0.2, 0.7, 0.3, 1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .home-card-grid .card:hover .home-character-portraits img {
-    transform: scale(1.4);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-character-portraits img {
-    transition: none;
-  }
-}
-
-.home-card-art[data-kind="concept-design"] {
-  background: linear-gradient(120deg, #a6aaa0, #d8d6c7);
-}
-.home-card-art[data-kind="video-images"] {
-  background: linear-gradient(135deg, #d2a287, #d9c8ae);
-}
-.home-card-art[data-kind="contact"] {
-  background: linear-gradient(125deg, #adbbad, #d2d7c7);
-}
-.home-card-art svg {
-  width: 100%;
-  height: 100%;
-}
-.art-registration {
-  position: absolute;
-  top: 0.65rem;
-  left: 1rem;
-  color: currentColor;
-  opacity: 0.6;
-  font: 400 1rem monospace;
-}
-.art-perforation {
-  position: absolute;
-  bottom: 0.8rem;
-  right: 1rem;
-  width: 40px;
-  height: 5px;
-  opacity: 0.5;
-  background: repeating-linear-gradient(
-    90deg,
-    currentColor 0 2px,
-    transparent 2px 5px
-  );
+  background: #cfcec0;
 }
 .card-composition {
+  object-fit: cover;
   transform-origin: center;
   transition: transform 500ms cubic-bezier(0.2, 0.7, 0.3, 1);
 }
@@ -798,7 +629,7 @@
   margin-bottom: 0.25rem;
 }
 .home-card-grid .card:focus-within .card-composition {
-  transform: translateY(-3px) rotate(1deg);
+  transform: scale(1.025);
 }
 @media (hover: hover) and (pointer: fine) {
   .home-card-grid .card:hover {
@@ -808,39 +639,9 @@
       0 3px 0 var(--design-accent);
   }
   .home-card-grid .card:hover .card-composition {
-    transform: translateY(-3px) rotate(1deg);
+    transform: scale(1.025);
   }
 }
-@keyframes sculpture-settle {
-  0% {
-    transform: translate(-3px, 12px) rotate(-2deg);
-  }
-  55% {
-    transform: translate(2px, -5px) rotate(0.7deg);
-  }
-  100% {
-    transform: none;
-  }
-}
-@keyframes orbit-settle {
-  from {
-    transform: rotate(-24deg);
-  }
-  to {
-    transform: rotate(0);
-  }
-}
-@keyframes sculpture-arrive {
-  from {
-    opacity: 0;
-    transform: translateY(20px) rotate(-3deg);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) rotate(0);
-  }
-}
-
 @media (min-width: 1600px) {
   .hero-stage {
     min-height: 680px;
@@ -868,6 +669,14 @@
   }
   .hero-channel-label {
     display: none;
+  }
+}
+@media (min-width: 640px) and (max-width: 899px) {
+  .hero-art {
+    background: #142017;
+  }
+  .hero-art img {
+    object-fit: contain;
   }
 }
 @media (max-width: 639px) {
@@ -915,15 +724,7 @@
     max-width: 24rem;
   }
   .hero-art {
-    aspect-ratio: 1.15;
-  }
-  .constructivist-sculpture {
-    position: absolute;
-    width: 100%;
-    margin: 0;
-    top: 50%;
-    transform: translateY(-50%);
-    animation: none;
+    aspect-ratio: 4 / 5;
   }
   .hero-bottom {
     align-items: flex-start;
@@ -954,17 +755,11 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .constructivist-sculpture,
-  .sculpture-structure,
-  .sculpture-orbit {
-    animation: none;
-  }
   .btn-primary,
   .btn-outline,
   .card,
   .card-motif,
   .card-link svg,
-  .sculpture-structure,
   .card-composition,
   .home-card-grid .card-with-visual {
     transition: none;
@@ -972,7 +767,6 @@
   .btn-primary:hover,
   .btn-outline:hover,
   .card-link:hover svg,
-  .hero-art:hover .sculpture-structure,
   .home-card-grid .card:hover,
   .home-card-grid .card:hover .card-composition,
   .home-card-grid .card:focus-within .card-composition {
