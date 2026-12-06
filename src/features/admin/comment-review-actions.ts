@@ -161,7 +161,9 @@ export async function saveCommentTriageAction(form: FormData) {
       commentId: id,
       sourceHash: text(form, "sourceHash"),
       triageVersion: triageVersionOf(form),
-      categoryOverride: category === "AUTO" ? null : category,
+      ...(form.has("categoryOverride")
+        ? { categoryOverride: category === "AUTO" ? null : category }
+        : {}),
       ...(form.has("noReply")
         ? {
             noReply:
@@ -169,17 +171,23 @@ export async function saveCommentTriageAction(form: FormData) {
           }
         : {}),
     });
-    await updateCommentTriage(input, actor);
+    const { requestIds } = await updateCommentTriage(input, actor);
     for (const path of [
       "/admin",
       "/admin/comments",
       "/admin/review",
       "/admin/comment-reviews",
+      "/admin/requests",
       href.pathname,
     ])
       revalidatePath(path);
     href.searchParams.set("status", "success");
-    href.searchParams.set("message", "Comment decision saved.");
+    href.searchParams.set(
+      "message",
+      requestIds.length
+        ? "Comment saved and linked to song requests."
+        : "Comment decision saved.",
+    );
   } catch (error) {
     href.searchParams.set("status", "error");
     href.searchParams.set(

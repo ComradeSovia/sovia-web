@@ -23,24 +23,25 @@ export function CommentTriageEditor({
   sourceHash: string;
   returnTo: string;
 }) {
+  const identity = (
+    <>
+      <input type="hidden" name="commentId" value={comment.id} />
+      <input type="hidden" name="sourceHash" value={sourceHash} />
+      <input type="hidden" name="triageVersion" value={comment.triageVersion} />
+      <input type="hidden" name="returnTo" value={returnTo} />
+    </>
+  );
   return (
     <details className="rounded-md border border-zinc-800 px-3 py-2 text-sm">
       <summary className="cursor-pointer text-zinc-300">
         Edit category and reply decision
       </summary>
       <AdminDirtyForm
-        key={`${comment.id}:${comment.triageVersion}`}
+        key={`category:${comment.id}:${comment.triageVersion}`}
         action={saveCommentTriageAction}
         className="mt-3 grid gap-3"
       >
-        <input type="hidden" name="commentId" value={comment.id} />
-        <input type="hidden" name="sourceHash" value={sourceHash} />
-        <input
-          type="hidden"
-          name="triageVersion"
-          value={comment.triageVersion}
-        />
-        <input type="hidden" name="returnTo" value={returnTo} />
+        {identity}
         <SelectField
           controlId={`category-${comment.id}`}
           label="Category"
@@ -54,7 +55,21 @@ export function CommentTriageEditor({
             })),
           ]}
         />
-        {!comment.hasOwnerReply && (
+        <p className="text-xs text-zinc-400">
+          Saving as Song request collects an unlinked comment in the private
+          requests queue.
+        </p>
+        <div>
+          <PlanningSubmit>Save category</PlanningSubmit>
+        </div>
+      </AdminDirtyForm>
+      {!comment.hasOwnerReply && (
+        <AdminDirtyForm
+          key={`reply:${comment.id}:${comment.triageVersion}`}
+          action={saveCommentTriageAction}
+          className="mt-4 grid gap-3 border-t border-zinc-800 pt-4"
+        >
+          {identity}
           <SelectField
             controlId={`reply-decision-${comment.id}`}
             label="Reply decision"
@@ -65,11 +80,11 @@ export function CommentTriageEditor({
               { value: "true", label: replyStatusLabel.NO_REPLY },
             ]}
           />
-        )}
-        <div>
-          <PlanningSubmit>Save decision</PlanningSubmit>
-        </div>
-      </AdminDirtyForm>
+          <div>
+            <PlanningSubmit>Save reply decision</PlanningSubmit>
+          </div>
+        </AdminDirtyForm>
+      )}
     </details>
   );
 }

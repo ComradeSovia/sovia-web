@@ -455,12 +455,136 @@ export async function saveCommentBatch(value: unknown, actor = "system") {
   return { reviewIds };
 }
 
+const AUTO_INTAKE_KEY = "system:automatic-intake";
+type CommentRequestData = Pick<
+  Prisma.SongRequestCreateInput,
+  "title" | "artist" | "origin" | "sourceUrl" | "ideas"
+> & { status: "PENDING" | "NEEDS_INFO" };
+
+export async function planCommentRequestIntake(
+  tx: Prisma.TransactionClient,
+  comment: Prisma.AdminYoutubeCommentGetPayload<object>,
+) {
+  const identity = { commentId: comment.id, sourceHash: commentHash(comment) };
+  const existingLink = await tx.commentReviewRequest.findFirst({
+    where: { review: { commentId: comment.id } },
+    select: { requestId: true },
+    orderBy: [{ reviewId: "asc" }, { proposalKey: "asc" }],
+  });
+  if (existingLink) return null;
+
+  const [connection, review] = await Promise.all([
+    tx.adminYoutubeConnection.findUniqueOrThrow({
+      where: { id: "primary" },
+      select: { channelId: true },
+    }),
+    tx.commentReview.findUnique({ where: { commentId_sourceHash: identity } }),
+  ]);
+  if (
+    comment.authorChannelId === connection.channelId ||
+    (review && review.ownerChannelId !== connection.channelId)
+  )
+    throw new Error("Select a viewer comment from the connected channel.");
+
+  const proposals =
+    review && !review.dismissedAt
+      ? commentProposalsSchema
+          .parse(review.proposals)
+          .filter((p) => p.decision !== "skip")
+      : [];
+  const activeRequests = proposals.some(
+    (proposal) => proposal.decision === "create" && !proposal.allowDuplicate,
+  )
+    ? await tx.songRequest.findMany({
+        where: { status: { notIn: ["ARCHIVED", "REJECTED"] } },
+        select: {
+          id: true,
+          title: true,
+          artist: true,
+          ideas: true,
+          status: true,
+          updatedAt: true,
+        },
+      })
+    : [];
+  const items = await Promise.all(
+    proposals.map(async (proposal) => {
+      if (proposal.decision === "attach") {
+        const request = await tx.songRequest.findUnique({
+          where: { id: proposal.target },
+          select: { id: true, title: true, status: true, updatedAt: true },
+        });
+        if (!request || ["ARCHIVED", "REJECTED"].includes(request.status))
+          throw new Error(
+            `Select an active recommendation for ${proposal.title}.`,
+          );
+        return { key: proposal.key, request, create: null };
+      }
+      const matches = proposal.allowDuplicate
+        ? []
+        : activeRequests.filter(
+            (request) =>
+              normalizeSongKey(request.title) ===
+                normalizeSongKey(proposal.title) &&
+              normalizeSongKey(request.artist ?? "") ===
+                normalizeSongKey(proposal.sourceArtists) &&
+              normalizeSongKey(request.ideas ?? "") ===
+                normalizeSongKey(proposal.requestedChanges),
+          );
+      const [match] = matches;
+      if (match && matches.length === 1)
+        return { key: proposal.key, request: match, create: null };
+      const create: CommentRequestData = {
+        title: proposal.title,
+        artist: proposal.sourceArtists || null,
+        origin: proposal.from || null,
+        sourceUrl: proposal.sourceUrl || null,
+        ideas: proposal.requestedChanges || null,
+        status: matches.length ? "NEEDS_INFO" : "PENDING",
+      };
+      return {
+        key: proposal.key,
+        request: null,
+        create,
+      };
+    }),
+  );
+  if (!items.length) {
+    const excerpt = comment.text.trim().replace(/\s+/gu, " ");
+    const chars = Array.from(excerpt);
+    items.push({
+      key: AUTO_INTAKE_KEY,
+      request: null,
+      create: {
+        title:
+          chars.length > 180
+            ? `${chars.slice(0, 179).join("")}…`
+            : excerpt || "Song request from YouTube",
+        artist: null,
+        origin: null,
+        sourceUrl: null,
+        ideas: comment.text.slice(0, 4000).trim() || null,
+        status: "NEEDS_INFO",
+      },
+    });
+  }
+  return {
+    identity,
+    reviewId: review?.id,
+    reviewVersion: review?.version,
+    ownerChannelId: connection.channelId,
+    items,
+  };
+}
+
 export async function updateCommentTriage(
   value: z.input<typeof commentTriageSchema>,
   actor = "system",
 ) {
   const input = commentTriageSchema.parse(value);
   return planningPrisma().$transaction(async (tx) => {
+    if (input.categoryOverride === "SONG_REQUEST")
+      await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(2938138)`;
     await tx.$queryRaw`SELECT id FROM admin_youtube_comments WHERE id = ${input.commentId} FOR UPDATE`;
     const before = await tx.adminYoutubeComment.findUniqueOrThrow({
       where: { id: input.commentId },
@@ -474,6 +598,70 @@ export async function updateCommentTriage(
       );
     if (input.noReply === true && before.hasOwnerReply)
       throw new Error("You have already replied on YouTube.");
+    const intake =
+      input.categoryOverride === "SONG_REQUEST"
+        ? await planCommentRequestIntake(tx, before)
+        : null;
+    const requestIds: string[] = [];
+    if (intake) {
+      const reviewId =
+        intake.reviewId ??
+        (
+          await tx.commentReview.create({
+            data: {
+              ...intake.identity,
+              ownerChannelId: intake.ownerChannelId,
+              sourceText: before.text,
+              sourceUrl: youtubeCommentUrl(before),
+              sourceVersion: before.updatedAt,
+              proposals: [],
+              replyText: "",
+              rationale: "",
+              model: MANUAL_SOURCE_MODEL,
+              promptKey: "",
+            },
+            select: { id: true },
+          })
+        ).id;
+      for (const item of intake.items) {
+        const request = item.create
+          ? await tx.songRequest.create({
+              data: { ...item.create, channel: "YOUTUBE_COMMENT" },
+              select: { id: true, title: true },
+            })
+          : item.request;
+        await tx.commentReviewRequest.create({
+          data: { reviewId, proposalKey: item.key, requestId: request.id },
+        });
+        requestIds.push(request.id);
+        await writeAudit(tx, {
+          actor,
+          action: item.create
+            ? "COMMENT_RECOMMENDATION_CREATED"
+            : "COMMENT_MERGED",
+          entityType: "COMMENT",
+          entityId: reviewId,
+          relatedType: "REQUEST",
+          relatedId: request.id,
+          sourceType: "YOUTUBE_COMMENT",
+          sourceId: before.id,
+          title: request.title,
+          after: {
+            requestId: request.id,
+            proposalKey: item.key,
+            sourceUrl: youtubeCommentUrl(before),
+          },
+          undo: item.create
+            ? {}
+            : {
+                kind: "comment-request",
+                reviewId,
+                proposalKey: item.key,
+                requestId: request.id,
+              },
+        });
+      }
+    }
     const categoryOverride =
       input.categoryOverride === undefined
         ? before.categoryOverride
@@ -499,6 +687,7 @@ export async function updateCommentTriage(
         categoryOverride,
         noReplyAt,
         triageVersion: before.triageVersion,
+        requestIds,
       };
     const after = await tx.adminYoutubeComment.update({
       where: { id: input.commentId },
@@ -552,7 +741,7 @@ export async function updateCommentTriage(
         sourceUrl: youtubeCommentUrl(before),
       },
     });
-    return after;
+    return { ...after, requestIds };
   });
 }
 
@@ -794,6 +983,7 @@ export async function approveCommentReview(
       await tx.$queryRaw`SELECT id FROM comment_reviews WHERE id = ${id} FOR UPDATE`;
       const review = await tx.commentReview.findUniqueOrThrow({
         where: { id },
+        include: { requests: { select: { proposalKey: true } } },
       });
       if (review.reviewedAt) return review;
       if (review.version !== version || review.dismissedAt)
@@ -812,7 +1002,12 @@ export async function approveCommentReview(
       )
         throw new Error("Comment/reply status changed. Review again.");
       const proposals = commentProposalsSchema.parse(review.proposals);
-      for (const p of proposals.filter((p) => p.decision !== "skip")) {
+      const linkedKeys = new Set(
+        review.requests.map((request) => request.proposalKey),
+      );
+      for (const p of proposals.filter(
+        (p) => p.decision !== "skip" && !linkedKeys.has(p.key),
+      )) {
         let requestId: string;
         if (p.decision === "attach") {
           const target = await tx.songRequest.findUnique({
