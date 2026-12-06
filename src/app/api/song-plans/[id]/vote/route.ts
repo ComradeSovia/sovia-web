@@ -1,4 +1,5 @@
 import { createHmac, randomUUID } from "node:crypto";
+import { SITE_URL } from "@sovia/shared/config/site";
 import { type NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import {
@@ -23,8 +24,12 @@ export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
+  // The production proxy can forward an internal URL to Next.js.
+  const expectedOrigin = new URL(
+    process.env.NODE_ENV === "production" ? SITE_URL : request.url,
+  ).origin;
   if (
-    request.headers.get("origin") !== new URL(request.url).origin ||
+    request.headers.get("origin") !== expectedOrigin ||
     request.headers.get("sec-fetch-site") === "cross-site"
   )
     return NextResponse.json({ code: "invalid" }, { status: 403 });
