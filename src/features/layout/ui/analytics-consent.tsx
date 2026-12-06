@@ -116,7 +116,11 @@ export function AnalyticsConsent({
             {options.map(([option, label]) => (
               <button
                 aria-pressed={choice === option}
-                className="cursor-pointer border border-ink/40 px-3 py-2 text-sm font-medium hover:bg-ink/10 aria-pressed:bg-ink/10"
+                className={`cursor-pointer border px-3 py-2 text-sm font-medium hover:bg-ink/10 aria-pressed:bg-ink/10 ${
+                  option === "accepted"
+                    ? "border-[rgb(var(--red))] text-red-800 [html[data-theme=dark]_&]:text-red-300"
+                    : "border-ink/40"
+                }`}
                 key={option}
                 onClick={() => choose(option)}
                 type="button"
