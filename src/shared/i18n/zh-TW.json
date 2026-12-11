@@ -374,6 +374,13 @@
     "workUnavailable": "已完成的作品目前暫不可用，完成紀錄仍然保留。",
     "completedOn": "完成於",
     "requests": "個請求",
+    "requestSource": {
+      "label": "點歌來源",
+      "website": "網站投稿",
+      "youtube": "YouTube",
+      "imported": "匯入的點歌",
+      "youtubeComment": "查看 YouTube 原留言"
+    },
     "previous": "上一頁",
     "next": "下一頁",
     "pages": "分頁",

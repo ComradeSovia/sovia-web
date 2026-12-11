@@ -374,6 +374,13 @@
     "workUnavailable": "The completed work is currently unavailable. The completion record is retained.",
     "completedOn": "Completed",
     "requests": "requests",
+    "requestSource": {
+      "label": "Request source",
+      "website": "Website",
+      "youtube": "YouTube",
+      "imported": "Imported suggestion",
+      "youtubeComment": "View YouTube comment"
+    },
     "previous": "Previous",
     "next": "Next",
     "pages": "Pages",

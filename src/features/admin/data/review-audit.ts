@@ -31,6 +31,7 @@ export function planSnapshot(p: {
   sourceUrl?: string | null;
   notes?: string | null;
   publicSummary?: string | null;
+  publicYoutubeCommentId?: string | null;
   contentId?: string | null;
   completedAt?: Date | null;
 }) {
@@ -43,6 +44,7 @@ export function planSnapshot(p: {
     sourceUrl: p.sourceUrl ?? null,
     notes: p.notes ?? null,
     publicSummary: p.publicSummary ?? null,
+    publicYoutubeCommentId: p.publicYoutubeCommentId ?? null,
     contentId: p.contentId ?? null,
     completedAt: p.completedAt?.toISOString() ?? null,
   };

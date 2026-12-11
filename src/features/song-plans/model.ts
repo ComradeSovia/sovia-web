@@ -15,6 +15,12 @@ export type PublicPlan = {
   recent: number;
   supported: boolean;
   requestCount: number;
+  requestSource: {
+    youtube: boolean;
+    website: boolean;
+    imported: boolean;
+    youtubeCommentUrl: string | null;
+  };
   works: {
     contentId?: string;
     similarity?: { yes: number; no: number; vote: boolean | null };

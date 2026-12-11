@@ -1,6 +1,10 @@
 import { getDefaultSharedCopy } from "@sovia/shared/i18n/copy";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import {
+  publicRequestSource,
+  youtubeCommentSources,
+} from "@/features/song-plans/request-source";
 import { requireAdminSession } from "../data/auth";
 import {
   PLAN_STATUSES,
@@ -66,7 +70,24 @@ async function PlanDetail({
   const plan = await prisma.adminMusicTodo.findUnique({
     where: { id },
     include: {
-      requests: { include: { request: true } },
+      requests: {
+        include: {
+          request: {
+            include: {
+              commentSources: {
+                select: {
+                  review: {
+                    select: {
+                      sourceText: true,
+                      comment: { select: { id: true, videoId: true } },
+                    },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
       _count: { select: { votes: { where: { active: true } } } },
       planningDrafts: {
         include: { draft: { select: { id: true, sourceName: true } } },
@@ -86,6 +107,21 @@ async function PlanDetail({
     },
   });
   if (!plan) notFound();
+  const acceptedRequests = plan.requests.filter(
+    ({ request }) => request.status === "ACCEPTED",
+  );
+  const commentUrls = youtubeCommentSources(acceptedRequests);
+  const commentLabels = new Map(
+    acceptedRequests.flatMap(({ request }) =>
+      request.commentSources.map(
+        ({ review }) =>
+          [
+            review.comment.id,
+            review.sourceText.trim().replace(/\s+/gu, " ").slice(0, 100),
+          ] as const,
+      ),
+    ),
+  );
   const works = await prisma.musicWork.findMany({
     where: {
       ...(q
@@ -160,6 +196,7 @@ async function PlanDetail({
               key={plan.updatedAt.toISOString()}
               copy={getDefaultSharedCopy().songPlans}
               visible={plan.visible}
+              youtubeCommentUrls={Object.fromEntries(commentUrls)}
               savedStatus={plan.status}
               direction={plan.notes || ""}
               hasPublishedFullWork={available}
@@ -175,9 +212,12 @@ async function PlanDetail({
                 supports: plan._count.votes,
                 recent,
                 supported: false,
-                requestCount: plan.requests.filter(
-                  (l) => l.request.status === "ACCEPTED",
-                ).length,
+                requestCount: acceptedRequests.length,
+                requestSource: publicRequestSource(
+                  acceptedRequests,
+                  commentUrls,
+                  plan.publicYoutubeCommentId,
+                ),
                 works: plan.works
                   .filter(
                     (l) =>
@@ -310,6 +350,27 @@ async function PlanDetail({
                 value={plan.publicSummary}
                 rows={4}
               />
+              <SelectField
+                label="Public YouTube comment link"
+                name="publicYoutubeCommentId"
+                value={
+                  plan.publicYoutubeCommentId &&
+                  commentUrls.has(plan.publicYoutubeCommentId)
+                    ? plan.publicYoutubeCommentId
+                    : ""
+                }
+                options={[
+                  { value: "", label: "Show source channel only" },
+                  ...Array.from(commentLabels, ([value, label]) => ({
+                    value,
+                    label: label || value,
+                  })),
+                ]}
+              />
+              <p className="text-xs text-zinc-400">
+                Choose a linked comment to add a direct YouTube link when the
+                plan is public. The site displays the link label only.
+              </p>
               <PlanSaveButton
                 hasPublishedFullWork={available}
                 wasCompleted={plan.status === "COMPLETED"}

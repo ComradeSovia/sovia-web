@@ -4,12 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { requireAuditActor } from "./data/auth";
-import {
-  auditPlanChange,
-  planSnapshot,
-  requestSnapshot,
-  writeAudit,
-} from "./data/review-audit";
+import { planSnapshot, requestSnapshot, writeAudit } from "./data/review-audit";
 import { nextReviewPath } from "./data/review-inbox";
 import {
   linkPlanWork,
@@ -19,6 +14,7 @@ import {
   REQUEST_STATUSES,
   refreshPlanCompletion,
   reviewSongRequest,
+  updateReviewedPlan,
   WORK_MATCHES,
 } from "./data/song-requests";
 
@@ -115,47 +111,27 @@ export async function savePlanAction(form: FormData) {
   const planId = id(form, "planId");
   const path = `/admin/todo/${encodeURIComponent(planId)}`;
   try {
-    const input = draft(form);
-    const publicSummary =
-      z.string().max(2000).parse(text(form, "publicSummary")) || null;
-    const status = z.enum(PLAN_STATUSES).parse(text(form, "planStatus"));
-    await planningPrisma().$transaction(async (tx) => {
-      await tx.$queryRaw`SELECT id FROM admin_music_todos WHERE id = ${planId} FOR UPDATE`;
-      const current = await tx.adminMusicTodo.findUniqueOrThrow({
-        where: { id: planId },
-        include: {
-          works: { include: { work: { include: { status: true } } } },
-        },
-      });
-      if (
-        status === "COMPLETED" &&
-        current.status !== "COMPLETED" &&
-        !current.works.some(
-          (link) =>
-            link.match === "FULL" &&
-            link.work.status?.visible &&
-            link.work.status.publishedAt?.trim(),
-        )
-      ) {
-        throw new Error(
-          "Completion requires a fully matching, visible and published Work.",
-        );
-      }
-      const result = await tx.adminMusicTodo.updateMany({
-        where: { id: planId, updatedAt: new Date(version(form)) },
-        data: {
-          ...input,
-          publicSummary,
-          status,
-          visible: text(form, "visible") === "true",
-          completedAt:
-            status === "COMPLETED" ? (current.completedAt ?? new Date()) : null,
-        },
-      });
-      if (!result.count)
-        throw new Error("This plan changed. Reload before saving.");
-      await auditPlanChange(tx, planId, current, actor);
-    });
+    await updateReviewedPlan(
+      {
+        ...draft(form),
+        id: planId,
+        updatedAt: version(form),
+        publicSummary:
+          z.string().max(2000).parse(text(form, "publicSummary")) || null,
+        ...(form.has("publicYoutubeCommentId")
+          ? {
+              publicYoutubeCommentId:
+                z
+                  .string()
+                  .max(300)
+                  .parse(text(form, "publicYoutubeCommentId")) || null,
+            }
+          : {}),
+        status: z.enum(PLAN_STATUSES).parse(text(form, "planStatus")),
+        visible: text(form, "visible") === "true",
+      },
+      actor,
+    );
   } catch (error) {
     done(path, error);
   }

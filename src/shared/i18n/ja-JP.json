@@ -374,6 +374,13 @@
     "workUnavailable": "完成作品は現在公開されていません。完了の記録は保持されています。",
     "completedOn": "完了日",
     "requests": "件のリクエスト",
+    "requestSource": {
+      "label": "リクエスト元",
+      "website": "公式サイト",
+      "youtube": "YouTube",
+      "imported": "取り込み済みのリクエスト",
+      "youtubeComment": "YouTubeのコメントを見る"
+    },
     "previous": "前へ",
     "next": "次へ",
     "pages": "ページ",

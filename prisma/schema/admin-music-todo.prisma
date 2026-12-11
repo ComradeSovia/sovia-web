@@ -17,6 +17,7 @@ model AdminMusicTodo {
   sourceUrl     String?
   notes         String?
   publicSummary String?
+  publicYoutubeCommentId String?
   heatScore     Float                @default(0)
   voteCount     Int                  @default(0)
   lastVotedAt   DateTime?

@@ -374,6 +374,13 @@
     "workUnavailable": "완성된 작품은 현재 이용할 수 없습니다. 완료 기록은 유지됩니다.",
     "completedOn": "완료일",
     "requests": "개 요청",
+    "requestSource": {
+      "label": "요청 출처",
+      "website": "공식 사이트",
+      "youtube": "YouTube",
+      "imported": "가져온 요청",
+      "youtubeComment": "YouTube 댓글 보기"
+    },
     "previous": "이전",
     "next": "다음",
     "pages": "페이지",

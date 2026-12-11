@@ -34,6 +34,7 @@ export function SongPlanCard({
   position?: number;
 }) {
   const Heading = detail ? "h1" : "h3";
+  const { youtube, website, imported, youtubeCommentUrl } = plan.requestSource;
   const date = plan.completedAt
     ? new Intl.DateTimeFormat(locale, {
         dateStyle: "medium",
@@ -101,6 +102,35 @@ export function SongPlanCard({
           ) : null}
         </div>
       </div>
+      {youtube || website || imported ? (
+        <p className="flex flex-wrap items-center gap-x-2 text-xs text-relief">
+          <span>{copy.requestSource.label}</span>
+          {website ? <span>{copy.requestSource.website}</span> : null}
+          {website && imported ? <span aria-hidden="true">·</span> : null}
+          {imported ? <span>{copy.requestSource.imported}</span> : null}
+          {(website || imported) && youtube ? (
+            <span aria-hidden="true">·</span>
+          ) : null}
+          {youtube &&
+            (youtubeCommentUrl && !preview ? (
+              <a
+                className="inline-flex min-h-11 items-center gap-1 font-bold underline underline-offset-4"
+                href={youtubeCommentUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {copy.requestSource.youtubeComment}
+                <ArrowUpRight size={13} aria-hidden="true" />
+              </a>
+            ) : (
+              <span>
+                {youtubeCommentUrl
+                  ? copy.requestSource.youtubeComment
+                  : copy.requestSource.youtube}
+              </span>
+            ))}
+        </p>
+      ) : null}
       <p
         className={`${detail ? "" : styles.summary} whitespace-pre-wrap break-words text-sm leading-7 text-relief`}
       >

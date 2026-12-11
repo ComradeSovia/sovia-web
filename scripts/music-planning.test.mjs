@@ -88,6 +88,43 @@ const { commentHash } = await import(
 const { getPlanReadiness } = await import(
   "../src/features/admin/model/plan-readiness.ts"
 );
+const { publicRequestSource, youtubeCommentSources } = await import(
+  "../src/features/song-plans/request-source.ts"
+);
+
+test("public request sources expose only the selected linked YouTube comment", () => {
+  const youtube = {
+    request: {
+      channel: "YOUTUBE_COMMENT",
+      commentSources: [
+        { review: { comment: { id: "comment-1", videoId: "video-1" } } },
+        { review: { comment: { id: "comment-2", videoId: "video-2" } } },
+      ],
+    },
+  };
+  const website = { request: { channel: "WEBSITE", commentSources: [] } };
+  const requests = [youtube, website];
+  const comments = youtubeCommentSources(requests);
+
+  assert.deepEqual(publicRequestSource(requests, comments, null), {
+    youtube: true,
+    website: true,
+    imported: false,
+    youtubeCommentUrl: null,
+  });
+  assert.equal(
+    publicRequestSource(requests, comments, "comment-2").youtubeCommentUrl,
+    "https://www.youtube.com/watch?v=video-2&lc=comment-2",
+  );
+  assert.deepEqual(
+    publicRequestSource(
+      [website],
+      youtubeCommentSources([website]),
+      "comment-2",
+    ),
+    { youtube: false, website: true, imported: false, youtubeCommentUrl: null },
+  );
+});
 
 test("publication reminders preserve legacy editing and distinguish historical completion from a new completion claim", () => {
   const base = {

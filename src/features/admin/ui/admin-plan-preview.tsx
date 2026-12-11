@@ -17,6 +17,7 @@ export function AdminPlanPreview({
   hasPublishedFullWork,
   direction,
   savedStatus,
+  youtubeCommentUrls,
 }: {
   initial: PublicPlan;
   copy: SharedCopy["songPlans"];
@@ -24,6 +25,7 @@ export function AdminPlanPreview({
   hasPublishedFullWork: boolean;
   direction: string;
   savedStatus: string;
+  youtubeCommentUrls: Record<string, string>;
 }) {
   const [draft, setDraft] = useState({
     plan: initial,
@@ -52,6 +54,11 @@ export function AdminPlanPreview({
           origin: value("from") === "Contact page" ? null : value("from"),
           summary: value("publicSummary"),
           reference: value("sourceUrl"),
+          requestSource: {
+            ...initial.requestSource,
+            youtubeCommentUrl:
+              youtubeCommentUrls[value("publicYoutubeCommentId")] ?? null,
+          },
           status:
             value("planStatus") === "CANCELLED"
               ? "PROPOSED"
@@ -71,7 +78,7 @@ export function AdminPlanPreview({
       form.removeEventListener("input", read);
       form.removeEventListener("change", read);
     };
-  }, [initial]);
+  }, [initial, youtubeCommentUrls]);
   const checks = getPlanReadiness({
     title: draft.plan.title,
     artist: draft.plan.artist || "",

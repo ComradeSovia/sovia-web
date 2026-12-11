@@ -2,6 +2,11 @@ import { createHash } from "node:crypto";
 import { getPrismaClient } from "@sovia/sound/data/prisma";
 import { Prisma } from "@/generated/prisma/client";
 import type { PlanSort, PlanTab, PublicPlan, SongSuggestions } from "./model";
+import {
+  planRequestSourceSelect,
+  publicRequestSource,
+  youtubeCommentSources,
+} from "./request-source";
 import { songSuggestionQuery, suggestionArtist } from "./suggestion-query";
 
 export const VOTE_COOKIE = "sovia-plan-voter";
@@ -39,6 +44,8 @@ function publicSelect(voterId: string | null) {
     from: true,
     sourceUrl: true,
     publicSummary: true,
+    publicYoutubeCommentId: true,
+    requests: planRequestSourceSelect,
     status: true,
     completedAt: true,
     votes: {
@@ -49,7 +56,6 @@ function publicSelect(voterId: string | null) {
     _count: {
       select: {
         votes: { where: { active: true } },
-        requests: { where: { request: { status: "ACCEPTED" as const } } },
       },
     },
     works: {
@@ -94,7 +100,12 @@ function toPublicPlan(
     supports: row._count.votes,
     recent,
     supported: row.votes.some((vote) => vote.voterId === voterId),
-    requestCount: row._count.requests,
+    requestCount: row.requests.length,
+    requestSource: publicRequestSource(
+      row.requests,
+      youtubeCommentSources(row.requests),
+      row.publicYoutubeCommentId,
+    ),
     works: row.works
       .filter(({ work }) => work.status?.publishedAt?.trim())
       .map(({ work, match }) => ({

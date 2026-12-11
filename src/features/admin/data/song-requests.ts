@@ -388,6 +388,7 @@ export async function updateReviewedPlan(
     id: string;
     updatedAt: string;
     publicSummary: string | null;
+    publicYoutubeCommentId?: string | null;
     status: (typeof PLAN_STATUSES)[number];
     visible: boolean;
   },
@@ -401,6 +402,22 @@ export async function updateReviewedPlan(
     });
     if (current.updatedAt.toISOString() !== input.updatedAt)
       throw new Error("This plan changed. Reload before saving.");
+    if (input.publicYoutubeCommentId) {
+      const source = await tx.commentReviewRequest.findFirst({
+        where: {
+          review: { commentId: input.publicYoutubeCommentId },
+          request: {
+            status: "ACCEPTED",
+            plans: { some: { planId: input.id } },
+          },
+        },
+        select: { requestId: true },
+      });
+      if (!source)
+        throw new Error(
+          "Choose a YouTube comment from this plan's accepted requests.",
+        );
+    }
     if (
       input.status === "COMPLETED" &&
       current.status !== "COMPLETED" &&
@@ -419,6 +436,7 @@ export async function updateReviewedPlan(
       data: {
         ...planFields.parse(input),
         publicSummary: input.publicSummary,
+        publicYoutubeCommentId: input.publicYoutubeCommentId,
         status: input.status,
         visible: input.visible,
         completedAt:

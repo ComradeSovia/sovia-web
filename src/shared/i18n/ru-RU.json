@@ -374,6 +374,13 @@
     "workUnavailable": "Готовая работа сейчас недоступна. Запись о выполнении сохранена.",
     "completedOn": "Завершено",
     "requests": "запросов",
+    "requestSource": {
+      "label": "Источник запроса",
+      "website": "Сайт",
+      "youtube": "YouTube",
+      "imported": "Импортированное предложение",
+      "youtubeComment": "Открыть комментарий на YouTube"
+    },
     "previous": "Назад",
     "next": "Далее",
     "pages": "Страницы",
