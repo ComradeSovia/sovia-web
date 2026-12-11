@@ -298,6 +298,10 @@
           {
             "id": "lucy-m",
             "description": "曾向 Lucy M 借用顯示卡製作影片，非常羨慕他的高效能電腦。"
+          },
+          {
+            "id": "nono",
+            "description": "經球球介紹，與 Nono 相識。"
           }
         ],
         "fullName": "三日月月菜",
@@ -393,6 +397,10 @@
           {
             "id": "lucy-m",
             "description": "與 Lucy M 是好友，也是在時空樞紐並肩作戰的戰友。"
+          },
+          {
+            "id": "nono",
+            "description": "球球介紹 Nono 和月菜認識。"
           }
         ],
         "fullName": "球球",
@@ -468,6 +476,35 @@
         "personality": ["寡言", "可靠", "隨和"],
         "strengths": ["寫論文"],
         "items": ["電腦", "備用傳輸線"]
+      },
+      "nono": {
+        "quote": "未公開",
+        "signature": "",
+        "origin": "現實世界",
+        "gender": "女",
+        "languages": "中文、英語、日語、韓語",
+        "nationality": "中國",
+        "residence": "中國深圳",
+        "species": "人類",
+        "identity": "大學生・獨立遊戲開發者",
+        "biography": "次元廣播站檔案記載，Nono 是住在深圳的大學生兼獨立遊戲開發者。經球球（Kio）介紹，她與月菜（Runa）相識。一提到做遊戲，她就興奮起來。至於 Sovia 的歌，她似乎不太感興趣。",
+        "relationships": [
+          {
+            "id": "kio",
+            "description": "球球介紹 Nono 和月菜認識。"
+          },
+          {
+            "id": "runa",
+            "description": "經球球介紹，與月菜相識。"
+          }
+        ],
+        "fullName": "Nono",
+        "height": "159 cm",
+        "likes": "《明日方舟：終末地》裡萌妹子的腳",
+        "dislikes": "指甲裂開",
+        "personality": ["開朗", "容易興奮", "偶爾掉線"],
+        "strengths": ["想出天馬行空的點子"],
+        "items": ["護手霜", "拍立得"]
       }
     },
     "worldTypes": [

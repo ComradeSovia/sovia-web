@@ -1,6 +1,6 @@
 {
-  "version": "1.0.34",
-  "updatedAt": "2026-10-26",
+  "version": "1.0.35",
+  "updatedAt": "2026-12-11",
   "language": "en-US",
   "canonicalSite": "https://sovia.work",
   "policy": {
@@ -32,7 +32,8 @@
         "https://sovia.work/en-US/characters/hina#character",
         "https://sovia.work/en-US/characters/kio#character",
         "https://sovia.work/en-US/characters/lucy#character",
-        "https://sovia.work/en-US/characters/lucy-m#character"
+        "https://sovia.work/en-US/characters/lucy-m#character",
+        "https://sovia.work/en-US/characters/nono#character"
       ]
     },
     "creator": {
@@ -278,6 +279,10 @@
           {
             "characterId": "lucy-m",
             "description": "Runa borrowed a graphics card from Lucy M for video production and envies Lucy M’s high-performance computer."
+          },
+          {
+            "characterId": "nono",
+            "description": "Runa met Nono through Kio."
           }
         ],
         "heightCm": 153,
@@ -514,6 +519,10 @@
           {
             "characterId": "lucy-m",
             "description": "Kio and Lucy M are friends and comrades-in-arms in the Nexus."
+          },
+          {
+            "characterId": "nono",
+            "description": "Kio introduced Nono to Runa."
           }
         ],
         "heightCm": 172,
@@ -733,6 +742,97 @@
         ],
         "draftFields": [],
         "ageDisplay": "Classified information"
+      },
+      "nono": {
+        "@id": "https://sovia.work/en-US/characters/nono#character",
+        "@type": "Person",
+        "name": "Nono",
+        "displayName": "Nono",
+        "nativeName": "Nono",
+        "localizedNames": {
+          "en-US": "Nono",
+          "ru-RU": "Ноно",
+          "ja-JP": "ノノ",
+          "ko-KR": "노노",
+          "zh-CN": "Nono",
+          "zh-TW": "Nono"
+        },
+        "url": "https://sovia.work/en-US/characters/nono",
+        "description": "A fictional university student and indie game developer from Shenzhen who met Runa through Kio.",
+        "quotes": [],
+        "signatureLines": [],
+        "biography": "The station’s records list Nono as a university student and indie game developer in Shenzhen. Kio introduced her to Runa. She lights up at the mention of making games, though Sovia’s songs don’t seem to catch her ear.",
+        "identityNumber": "1-ШЭ № 880707",
+        "identity": "University student · Indie game developer",
+        "worldOrigin": "Real world",
+        "worldPolarizationRate": "0.880707i",
+        "worldPolarizationType": "realWorldOrigin",
+        "gender": "Female",
+        "age": null,
+        "ageDisplay": "Undisclosed",
+        "languages": [
+          "Chinese",
+          "English",
+          "Japanese",
+          "Korean"
+        ],
+        "nationality": "China",
+        "residence": "Shenzhen, China",
+        "species": "Human",
+        "images": {
+          "hero": "/assets/characters/nono_hero.png",
+          "portrait": "/assets/characters/nono_main.png",
+          "expressions": "/assets/characters/nono_emote.png",
+          "outfits": "/assets/characters/nono_outfit.png"
+        },
+        "imageDimensions": {
+          "hero": {
+            "width": 1254,
+            "height": 1254
+          },
+          "portrait": {
+            "width": 1024,
+            "height": 1536
+          },
+          "expressions": {
+            "width": 1536,
+            "height": 1024
+          },
+          "outfits": {
+            "width": 1536,
+            "height": 1024
+          }
+        },
+        "relationships": [
+          {
+            "characterId": "kio",
+            "description": "Kio introduced Nono to Runa."
+          },
+          {
+            "characterId": "runa",
+            "description": "Nono met Runa through Kio."
+          }
+        ],
+        "heightCm": 159,
+        "likes": [
+          "The feet of cute girls in Arknights: Endfield"
+        ],
+        "dislikes": [
+          "Cracked fingernails"
+        ],
+        "personality": [
+          "Cheerful",
+          "Easily excited",
+          "Prone to zoning out"
+        ],
+        "strengths": [
+          "Coming up with wild ideas"
+        ],
+        "items": [
+          "Hand cream",
+          "Instant camera"
+        ],
+        "draftFields": []
       }
     }
   },

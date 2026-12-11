@@ -41,6 +41,7 @@ const STATIC_PATHS = [
   "/characters/kio",
   "/characters/lucy",
   "/characters/lucy-m",
+  "/characters/nono",
   "/gallery",
   "/gallery/cosplay",
   "/sound",

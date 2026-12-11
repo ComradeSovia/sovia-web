@@ -1,6 +1,6 @@
 {
-  "version": "1.0.34",
-  "updatedAt": "2026-10-26",
+  "version": "1.0.35",
+  "updatedAt": "2026-12-11",
   "language": "en-US",
   "projectId": "https://sovia.work/#project",
   "character": {
@@ -72,6 +72,10 @@
       {
         "characterId": "lucy-m",
         "description": "Runa borrowed a graphics card from Lucy M for video production and envies Lucy M’s high-performance computer."
+      },
+      {
+        "characterId": "nono",
+        "description": "Runa met Nono through Kio."
       }
     ],
     "heightCm": 153,

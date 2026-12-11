@@ -298,6 +298,10 @@
           {
             "id": "lucy-m",
             "description": "영상 제작을 위해 Lucy M에게 그래픽 카드를 빌렸으며, 그의 고성능 컴퓨터를 몹시 부러워한다."
+          },
+          {
+            "id": "nono",
+            "description": "키오의 소개로 노노를 알게 됐다."
           }
         ],
         "fullName": "미카즈키 루나",
@@ -393,6 +397,10 @@
           {
             "id": "lucy-m",
             "description": "Lucy M와는 친구이자 시공의 폭풍에서 함께 싸우는 전우이다."
+          },
+          {
+            "id": "nono",
+            "description": "키오가 노노를 루나에게 소개했다."
           }
         ],
         "fullName": "키오",
@@ -468,6 +476,35 @@
         "personality": ["과묵한", "믿음직한", "느긋한"],
         "strengths": ["논문 쓰기"],
         "items": ["컴퓨터", "여분의 데이터 케이블"]
+      },
+      "nono": {
+        "quote": "미공개",
+        "signature": "",
+        "origin": "현실 세계",
+        "gender": "여성",
+        "languages": "중국어, 영어, 일본어, 한국어",
+        "nationality": "중국",
+        "residence": "중국 선전",
+        "species": "인간",
+        "identity": "대학생 · 인디 게임 개발자",
+        "biography": "방송국 기록에 따르면 노노는 선전에 사는 대학생이자 인디 게임 개발자다. 키오의 소개로 루나를 알게 됐다. 게임 개발 얘기만 나오면 눈을 반짝이지만, 소비아의 노래에는 별 관심이 없는 모양이다.",
+        "relationships": [
+          {
+            "id": "kio",
+            "description": "키오가 노노를 루나에게 소개했다."
+          },
+          {
+            "id": "runa",
+            "description": "키오의 소개로 루나를 알게 됐다."
+          }
+        ],
+        "fullName": "Nono",
+        "height": "159 cm",
+        "likes": "《명일방주: 엔드필드》에 나오는 귀여운 여자 캐릭터들의 발",
+        "dislikes": "손톱이 갈라지는 것",
+        "personality": ["밝음", "쉽게 신남", "가끔 멍해짐"],
+        "strengths": ["기발하고 엉뚱한 아이디어 떠올리기"],
+        "items": ["핸드크림", "즉석 카메라"]
       }
     },
     "worldTypes": [

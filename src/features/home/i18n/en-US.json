@@ -303,6 +303,10 @@
           {
             "id": "lucy-m",
             "description": "Runa borrowed a graphics card from Lucy M for video production and envies Lucy M’s high-performance computer."
+          },
+          {
+            "id": "nono",
+            "description": "Runa met Nono through Kio."
           }
         ],
         "fullName": "Mikazuki Runa",
@@ -398,6 +402,10 @@
           {
             "id": "lucy-m",
             "description": "Kio and Lucy M are friends and comrades-in-arms in the Nexus."
+          },
+          {
+            "id": "nono",
+            "description": "Kio introduced Nono to Runa."
           }
         ],
         "fullName": "Kio",
@@ -473,6 +481,35 @@
         "personality": ["Quiet", "Reliable", "Easygoing"],
         "strengths": ["Writing papers"],
         "items": ["Computer", "Spare data cable"]
+      },
+      "nono": {
+        "quote": "Undisclosed",
+        "signature": "",
+        "origin": "Real world",
+        "gender": "Female",
+        "languages": "Chinese, English, Japanese, Korean",
+        "nationality": "China",
+        "residence": "Shenzhen, China",
+        "species": "Human",
+        "identity": "University student · Indie game developer",
+        "biography": "The station’s records list Nono as a university student and indie game developer in Shenzhen. Kio introduced her to Runa. She lights up at the mention of making games, though Sovia’s songs don’t seem to catch her ear.",
+        "relationships": [
+          {
+            "id": "kio",
+            "description": "Kio introduced Nono to Runa."
+          },
+          {
+            "id": "runa",
+            "description": "Nono met Runa through Kio."
+          }
+        ],
+        "fullName": "Nono",
+        "height": "159 cm",
+        "likes": "The feet of cute girls in Arknights: Endfield",
+        "dislikes": "Cracked fingernails",
+        "personality": ["Cheerful", "Easily excited", "Prone to zoning out"],
+        "strengths": ["Coming up with wild ideas"],
+        "items": ["Hand cream", "Instant camera"]
       }
     },
     "worldTypes": [

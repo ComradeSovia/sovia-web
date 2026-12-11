@@ -21,6 +21,7 @@ const characterIds = [
   "kio",
   "lucy",
   "lucy-m",
+  "nono",
 ] as const;
 type PageProps = { params: Promise<{ id: string }> };
 

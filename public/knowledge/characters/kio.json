@@ -1,6 +1,6 @@
 {
-  "version": "1.0.34",
-  "updatedAt": "2026-10-26",
+  "version": "1.0.35",
+  "updatedAt": "2026-12-11",
   "language": "en-US",
   "projectId": "https://sovia.work/#project",
   "character": {
@@ -60,6 +60,10 @@
       {
         "characterId": "lucy-m",
         "description": "Kio and Lucy M are friends and comrades-in-arms in the Nexus."
+      },
+      {
+        "characterId": "nono",
+        "description": "Kio introduced Nono to Runa."
       }
     ],
     "heightCm": 172,

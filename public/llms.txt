@@ -2,7 +2,7 @@
 
 > Official entry points for the independent music and visual art project and its fictional universe.
 
-Canon version: 1.0.34; updated: 2026-10-26.
+Canon version: 1.0.35; updated: 2026-12-11.
 
 ## Identity
 
@@ -25,5 +25,6 @@ Canon version: 1.0.34; updated: 2026-10-26.
 - [Kio (JSON)](https://sovia.work/knowledge/characters/kio.json)
 - [Lucy F (JSON)](https://sovia.work/knowledge/characters/lucy.json)
 - [Lucy M (JSON)](https://sovia.work/knowledge/characters/lucy-m.json)
+- [Nono (JSON)](https://sovia.work/knowledge/characters/nono.json)
 
 Song-specific stories, satire, jokes, fan works, and derivative works are not automatically canon.

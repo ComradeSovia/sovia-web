@@ -1,7 +1,7 @@
 # Comrade Sovia — Official Canon
 
-- Version: 1.0.34
-- Updated: 2026-10-26
+- Version: 1.0.35
+- Updated: 2026-12-11
 - Language: en-US
 
 This document is generated from `data/canon/sovia.json`. The JSON source is authoritative for the facts below.
@@ -114,7 +114,7 @@ The +i direction describes a world of origin. A character’s identity is record
 - Signature lines: None
 - Biography: Ordinary classes, part-time work, meals, sleep, and a little singing. She also helps Sovia carry her voice into your world.
 - Summary: The in-universe Runa helps Sovia carry her voice into the audience's world. This profile describes her role in the story, not the real-world creator's biography.
-- Relationships: Sovia — The in-universe Runa and Sovia seem able to sense each other.; Qi-7 — Runa met Qi-7 in a game dungeon, and they became good friends afterward.; Hina — Hina is Runa’s younger sister.; Kio — Runa and Kio are comrades-in-arms in Eorzea.; Lucy F — Runa borrowed a graphics card from Lucy F for video production and envies Lucy F’s high-performance computer.; Lucy M — Runa borrowed a graphics card from Lucy M for video production and envies Lucy M’s high-performance computer.
+- Relationships: Sovia — The in-universe Runa and Sovia seem able to sense each other.; Qi-7 — Runa met Qi-7 in a game dungeon, and they became good friends afterward.; Hina — Hina is Runa’s younger sister.; Kio — Runa and Kio are comrades-in-arms in Eorzea.; Lucy F — Runa borrowed a graphics card from Lucy F for video production and envies Lucy F’s high-performance computer.; Lucy M — Runa borrowed a graphics card from Lucy M for video production and envies Lucy M’s high-performance computer.; Nono — Runa met Nono through Kio.
 - Artwork: https://sovia.work/assets/characters/runa_main.png
 
 ### Qi-7 — Qi-7
@@ -198,7 +198,7 @@ The +i direction describes a world of origin. A character’s identity is record
 - Signature lines: None
 - Biography: A repair worker who helps maintain the website’s servers. Kio is comrades-in-arms with Runa and Qi-7 in Eorzea.
 - Summary: A fictional Nekot repair worker living in Germany who helps maintain the website’s servers and fights alongside Runa and Qi-7 in Eorzea.
-- Relationships: Runa — Kio and Runa are comrades-in-arms in Eorzea.; Qi-7 — Kio and Qi-7 are comrades-in-arms in Eorzea.; Lucy F — Kio and Lucy F are friends and comrades-in-arms in the Nexus.; Lucy M — Kio and Lucy M are friends and comrades-in-arms in the Nexus.
+- Relationships: Runa — Kio and Runa are comrades-in-arms in Eorzea.; Qi-7 — Kio and Qi-7 are comrades-in-arms in Eorzea.; Lucy F — Kio and Lucy F are friends and comrades-in-arms in the Nexus.; Lucy M — Kio and Lucy M are friends and comrades-in-arms in the Nexus.; Nono — Kio introduced Nono to Runa.
 - Artwork: https://sovia.work/assets/characters/kio_main.png
 
 ### Lucy F — Lucy F
@@ -256,6 +256,34 @@ The +i direction describes a world of origin. A character’s identity is record
 - Summary: A male android living in the Netherlands, a friend of Kio and his comrade-in-arms in the Nexus, who lent Runa a graphics card for video production. Lucy F is his twin.
 - Relationships: Kio — Lucy M and Kio are friends and comrades-in-arms in the Nexus.; Runa — Lucy M lent Runa a graphics card for video production. Runa envies Lucy M’s high-performance computer.; Lucy F — Lucy M and Lucy F are twins.
 - Artwork: https://sovia.work/assets/characters/lucy-m_main.png
+
+### Nono — Nono
+
+- @id: https://sovia.work/en-US/characters/nono#character
+- Official page: https://sovia.work/en-US/characters/nono
+- Native name: Nono
+- Identity number: 1-ШЭ № 880707
+- Role: University student · Indie game developer
+- World of origin: Real world
+- World polarization: 0.880707i (realWorldOrigin)
+- Gender: Female
+- Age: Undisclosed
+- Height: 159 cm
+- Personality: Cheerful, Easily excited, Prone to zoning out
+- Strengths: Coming up with wild ideas
+- Everyday items: Hand cream, Instant camera
+- Likes: The feet of cute girls in Arknights: Endfield
+- Dislikes: Cracked fingernails
+- Languages: Chinese, English, Japanese, Korean
+- Nationality: China
+- Residence: Shenzhen, China
+- Species: Human
+- Quote: Undisclosed
+- Signature lines: None
+- Biography: The station’s records list Nono as a university student and indie game developer in Shenzhen. Kio introduced her to Runa. She lights up at the mention of making games, though Sovia’s songs don’t seem to catch her ear.
+- Summary: A fictional university student and indie game developer from Shenzhen who met Runa through Kio.
+- Relationships: Kio — Kio introduced Nono to Runa.; Runa — Nono met Runa through Kio.
+- Artwork: https://sovia.work/assets/characters/nono_main.png
 
 ## Canon boundary
 

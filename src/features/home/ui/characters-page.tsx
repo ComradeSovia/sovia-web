@@ -89,6 +89,15 @@ const characters = [
     polarizationType: canon.entities.characters["lucy-m"].worldPolarizationType,
     age: null,
   },
+  {
+    id: "nono",
+    name: canon.entities.characters.nono.displayName,
+    number: "09",
+    identityNumber: canon.entities.characters.nono.identityNumber,
+    polarization: canon.entities.characters.nono.worldPolarizationRate,
+    polarizationType: canon.entities.characters.nono.worldPolarizationType,
+    age: null,
+  },
 ] as const;
 const polarizationTypes = canon.worldPolarizationTypes as Array<{
   type: keyof HomeCopy["characters"]["worldTypeNames"];
