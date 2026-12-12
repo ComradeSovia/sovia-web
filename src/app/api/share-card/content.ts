@@ -28,7 +28,7 @@ import { getPublicPlan } from "@/features/song-plans/data";
 import canon from "../../../../data/canon/sovia.json";
 import type { ShareCardSymbol } from "./design";
 
-type ShareCard = {
+export type ShareCard = {
   title: string;
   symbol: ShareCardSymbol;
   artwork?: string | string[];
@@ -97,7 +97,11 @@ async function getSiteCard(
       title: getOpenCultureCopy(locale).title,
       symbol: "culture",
     },
-    [SONG_PLANS_PATH]: { title: shared.songPlans.title, symbol: "plans" },
+    [SONG_PLANS_PATH]: {
+      title: shared.songPlans.title,
+      symbol: "plans",
+      artwork: "assets/home-cards/song-plans.webp",
+    },
     "/soviet-anime": { title: home.sovietAnime.metadataTitle, symbol: "anime" },
     "/gallery": { title: shared.pages.gallery.title, symbol: "gallery" },
     "/lab": { title: shared.pages.tools.title, symbol: "lab" },

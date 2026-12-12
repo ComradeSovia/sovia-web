@@ -5,7 +5,7 @@ import { getCurrentSiteLocale } from "@sovia/shared/i18n/server";
 import { getSiteLocalizedPath } from "@sovia/shared/i18n/site-routing";
 import { cookies } from "next/headers";
 import Link from "next/link";
-import { SongPlansPage } from "@/features/song-plans";
+import { SongPlansHero, SongPlansPage } from "@/features/song-plans";
 import {
   listPublicPlans,
   VOTE_COOKIE,
@@ -75,16 +75,19 @@ export default async function Page({
   } catch (error) {
     console.error("Public song plans could not be loaded", error);
     return (
-      <main className="mx-auto max-w-3xl space-y-5 px-4 py-20">
-        <h1 className="text-3xl font-black">{shared.unavailable.title}</h1>
-        <p>{shared.unavailable.description}</p>
-        <Link
-          className="underline"
-          href={getSiteLocalizedPath(SONG_PLANS_PATH, locale)}
-        >
-          {shared.unavailable.retry}
-        </Link>
-      </main>
+      <>
+        <SongPlansHero copy={shared.songPlans} locale={locale} />
+        <section className="space-y-3 py-10">
+          <h2 className="text-2xl! normal-case!">{shared.unavailable.title}</h2>
+          <p>{shared.unavailable.description}</p>
+          <Link
+            className="underline"
+            href={getSiteLocalizedPath(SONG_PLANS_PATH, locale)}
+          >
+            {shared.unavailable.retry}
+          </Link>
+        </section>
+      </>
     );
   }
 }

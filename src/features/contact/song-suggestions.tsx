@@ -116,6 +116,7 @@ export function SongSuggestionMatches({
                   </p>
                   <VoteButton
                     id={plan.id}
+                    title={plan.title}
                     supported={plan.supported}
                     supports={plan.supports}
                     recent={plan.recent}

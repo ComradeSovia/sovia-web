@@ -1,5 +1,5 @@
-import { getRoutes, Routes } from "@sovia/shared";
-import type { SharedCopy } from "@sovia/shared/i18n/copy";
+import { getRoutes } from "@sovia/shared";
+import { getDefaultSharedCopy, type SharedCopy } from "@sovia/shared/i18n/copy";
 import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
 import { getSiteLocalizedPath } from "@sovia/shared/i18n/site-routing";
 import type { RouteItem } from "@sovia/shared/model/nav";
@@ -15,9 +15,7 @@ export type HomeCardItem = {
   links: ReadonlyArray<RouteItem>;
 };
 
-function getCardConfig(sharedCopy?: SharedCopy, locale?: SiteLocale) {
-  const routes = sharedCopy ? getRoutes(sharedCopy, locale) : Routes;
-
+function getCardConfig(routes: ReturnType<typeof getRoutes>) {
   return {
     "lyrics-library": {
       route: routes.LyricsLibrary,
@@ -50,10 +48,11 @@ function getCardConfig(sharedCopy?: SharedCopy, locale?: SiteLocale) {
 
 export function getHomeCards(
   copy: HomeCopy,
-  sharedCopy?: SharedCopy,
+  sharedCopy: SharedCopy = getDefaultSharedCopy(),
   locale?: SiteLocale,
 ): ReadonlyArray<HomeCardItem> {
-  const cardConfig = getCardConfig(sharedCopy, locale);
+  const routes = getRoutes(sharedCopy, locale);
+  const cardConfig = getCardConfig(routes);
 
   const cards = copy.cards.map((card) => {
     const config = cardConfig[card.id as keyof typeof cardConfig];
@@ -79,7 +78,23 @@ export function getHomeCards(
     links: [],
   };
 
-  return [...cards.slice(0, 2), characterCard, ...cards.slice(2)];
+  const plans = sharedCopy.songPlans;
+  const songPlansCard: HomeCardItem = {
+    id: "song-plans",
+    title: plans.title,
+    subTitle: plans.homeLabel,
+    description: plans.intro,
+    pageIntro: plans.intro,
+    route: { ...routes.SongPlans, label: plans.homeAction },
+    links: [],
+  };
+
+  return [
+    ...cards.slice(0, 2),
+    characterCard,
+    ...cards.slice(2),
+    songPlansCard,
+  ];
 }
 
 export const HOME_CARDS = getHomeCards(getDefaultHomeCopy());

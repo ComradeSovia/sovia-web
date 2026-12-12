@@ -68,6 +68,11 @@ function publicSelect(voterId: string | null) {
           select: {
             contentId: true,
             path: true,
+            platforms: {
+              where: { platform: "youtube", platformId: { not: "" } },
+              select: { platformId: true },
+              take: 1,
+            },
             content: { select: { songTitle: true } },
             status: { select: { publishedAt: true } },
           },
@@ -112,6 +117,7 @@ function toPublicPlan(
         contentId: work.contentId,
         title: work.content?.songTitle || row.title,
         path: work.path || work.contentId,
+        youtubeId: work.platforms[0]?.platformId ?? undefined,
         match,
       })),
   };
@@ -191,6 +197,7 @@ export async function listPublicPlans({
   return {
     items,
     total,
+    offset: (page - 1) * PAGE_SIZE,
     pageCount: Math.max(1, Math.ceil(total / PAGE_SIZE)),
     counts: Object.fromEntries(
       Object.entries(tabStatuses).map(([key, values]) => [

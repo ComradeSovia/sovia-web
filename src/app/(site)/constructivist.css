@@ -962,6 +962,33 @@ html:has(.site-menu-sheet[open]) {
 .home-card-grid .card:focus-within .card-composition {
   transform: scale(1.025);
 }
+.home-card-grid .card:has([data-kind="song-plans"]) p {
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .home-card-grid .card:has([data-kind="song-plans"]) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto 1fr auto;
+    column-gap: var(--card-inset);
+    min-height: clamp(15rem, 21vw, 18rem);
+  }
+  .home-card-grid .card:has([data-kind="song-plans"]) .card-topline {
+    display: contents;
+  }
+  .home-card-art[data-kind="song-plans"] {
+    grid-area: 1 / 1 / -1 / 2;
+    aspect-ratio: auto;
+    margin: calc(-1 * var(--card-inset));
+    margin-right: 0;
+    border-bottom: 0;
+    border-right: 1px solid var(--design-rule);
+  }
+  .home-card-art[data-kind="song-plans"] img {
+    object-position: 53% center;
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   .home-card-grid .card:hover {
     transform: translateY(-5px);

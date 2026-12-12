@@ -1,6 +1,6 @@
 "use client";
 import type { SharedCopy } from "@sovia/shared/i18n/copy";
-import { Check, Heart, X } from "lucide-react";
+import { Check, Heart, TrendingUp, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import {
   createContext,
@@ -142,6 +142,7 @@ export function VotingProvider({ children }: { children: ReactNode }) {
 }
 export function VoteButton({
   id,
+  title,
   supported,
   supports,
   recent,
@@ -149,6 +150,7 @@ export function VoteButton({
   preview = false,
 }: {
   id: string;
+  title: string;
   supported: boolean;
   supports: number;
   recent: number;
@@ -220,36 +222,37 @@ export function VoteButton({
       }
     });
   }
+  const action = saving
+    ? copy.saving
+    : vote.supported
+      ? copy.supportedAction
+      : copy.supportAction;
   return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <button
-          type="button"
-          aria-pressed={vote.supported}
-          disabled={busy || preview}
-          onClick={support}
-          className={styles.voteButton}
-        >
-          <Heart
-            aria-hidden="true"
-            className={`size-4 ${vote.supported ? "fill-current" : ""}`}
-          />
-          {saving
-            ? copy.saving
-            : vote.supported
-              ? copy.supportedAction
-              : copy.supportAction}
-        </button>
-        <span
-          className={`${styles.supportCount} tabular-nums`}
-          aria-live="polite"
-        >
-          <strong>{vote.supports}</strong> {copy.supports}
-        </span>
-      </div>
-      <p className="text-xs text-relief" aria-live="polite">
-        {vote.recent} {copy.recentSupports}
+    <div className={styles.support}>
+      <button
+        type="button"
+        aria-pressed={vote.supported}
+        aria-label={`${action} · ${title}`}
+        disabled={busy || preview}
+        onClick={support}
+        className={styles.voteButton}
+      >
+        <Heart
+          aria-hidden="true"
+          className={`size-4 ${vote.supported ? "fill-current" : ""}`}
+        />
+        <span>{action}</span>
+        <span className={styles.supportCount}>{vote.supports}</span>
+      </button>
+      <p className="sr-only" aria-live="polite">
+        {copy.supports} {vote.supports} · {copy.recentSupports} {vote.recent}
       </p>
+      {vote.recent > 0 && (
+        <span className={styles.recent} aria-hidden="true">
+          <TrendingUp size={13} />
+          {copy.recentSupports} +{vote.recent}
+        </span>
+      )}
       {error ? (
         <p role="alert" className="text-sm text-red-600 dark:text-red-400">
           {error}

@@ -23,6 +23,7 @@ export type PublicPlan = {
   };
   works: {
     contentId?: string;
+    youtubeId?: string;
     similarity?: { yes: number; no: number; vote: boolean | null };
     title: string;
     path: string;

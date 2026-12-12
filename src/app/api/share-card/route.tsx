@@ -2,7 +2,7 @@ import { join } from "node:path";
 import { SHARE_CARD_SIZE } from "@sovia/shared/seo/share-image";
 import { ImageResponse } from "next/og";
 import sharp from "sharp";
-import { getShareCard } from "./content";
+import { getShareCard, type ShareCard } from "./content";
 import { ShareCardDesign } from "./design";
 import { getShareCardFonts } from "./fonts";
 
@@ -35,10 +35,11 @@ async function renderArchive(paths: string[]) {
     .toBuffer();
 }
 
-async function loadArtwork(
-  path: string | string[] | undefined,
-  isCharacter: boolean,
-) {
+async function loadArtwork({
+  artwork: path,
+  characterAccent,
+  symbol,
+}: ShareCard) {
   if (!path) return undefined;
   try {
     if (Array.isArray(path)) {
@@ -50,12 +51,16 @@ async function loadArtwork(
       return `data:image/png;base64,${(await archiveArtwork).toString("base64")}`;
     }
     const source = sharp(join(process.cwd(), "public", path));
-    const resized = isCharacter
+    const resized = characterAccent
       ? source.resize(heroSize, heroSize, {
           fit: "contain",
           background: "#00000000",
         })
-      : source.resize(480, 480, { fit: "cover", position: "attention" });
+      : source.resize(480, 480, {
+          fit: "cover",
+          // Keep both Sovia and Katya inside the circular frame.
+          position: symbol === "plans" ? "centre" : "attention",
+        });
     const image = await resized.png().toBuffer();
     return `data:image/png;base64,${image.toString("base64")}`;
   } catch {
@@ -71,7 +76,7 @@ export async function GET(request: Request) {
   if (!card) return new Response(null, { status: 404 });
 
   const [artwork, fonts] = await Promise.all([
-    loadArtwork(card.artwork, Boolean(card.characterAccent)),
+    loadArtwork(card),
     getShareCardFonts(locale, card.title),
   ]);
   return new ImageResponse(
