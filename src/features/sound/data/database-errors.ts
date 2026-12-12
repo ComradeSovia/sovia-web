@@ -1,3 +1,24 @@
+export function isDatabaseConnectionError(error: unknown) {
+  if (!(error instanceof Error)) return false;
+  const code = "code" in error ? error.code : undefined;
+  return (
+    [
+      "P1000",
+      "P1001",
+      "P1002",
+      "P1008",
+      "P1017",
+      "P2024",
+      "ECONNREFUSED",
+      "ENOTFOUND",
+      "ETIMEDOUT",
+    ].includes(String(code)) ||
+    /connect|econnrefused|enotfound|timed out|timeout|recovery mode|authentication|password/i.test(
+      error.message,
+    )
+  );
+}
+
 export function getFriendlyDatabaseError(error: unknown) {
   const urlError = getDatabaseUrlError();
 
@@ -6,23 +27,7 @@ export function getFriendlyDatabaseError(error: unknown) {
   }
 
   if (error instanceof Error) {
-    const code = "code" in error ? error.code : undefined;
-    if (
-      [
-        "P1000",
-        "P1001",
-        "P1002",
-        "P1008",
-        "P1017",
-        "P2024",
-        "ECONNREFUSED",
-        "ENOTFOUND",
-        "ETIMEDOUT",
-      ].includes(String(code)) ||
-      /connect|econnrefused|enotfound|timed out|timeout|recovery mode|authentication|password/i.test(
-        error.message,
-      )
-    ) {
+    if (isDatabaseConnectionError(error)) {
       return "The database is temporarily unavailable. Please check the database server, network connection, and connection settings, then try again.";
     }
     return withDatabaseHint(error.message);

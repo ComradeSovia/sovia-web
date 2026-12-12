@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Routes } from "../constants/routes";
-import { getDefaultSharedCopy, type SharedCopy } from "../i18n/copy";
+import { getDefaultSharedCopy, type SharedCopy } from "../i18n/default-copy";
 import type { SiteLocale } from "../i18n/site-locale";
 import { DEFAULT_SITE_LOCALE } from "../i18n/site-locale";
 import { getSiteLocalizedPath } from "../i18n/site-routing";

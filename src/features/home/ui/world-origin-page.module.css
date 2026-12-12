@@ -416,12 +416,6 @@
   border-radius: 50%;
   background: rgb(var(--paper));
 }
-.avatarImage {
-  object-fit: cover;
-  object-position: top;
-  transform: scale(1.65);
-  transform-origin: top;
-}
 .characterName {
   min-width: 0;
   overflow-wrap: anywhere;

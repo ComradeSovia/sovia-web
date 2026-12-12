@@ -13,14 +13,19 @@ export function ShareCardDesign({
   language,
   fontFamily,
   artwork,
+  characterAccent,
+  isCharacterArchive,
 }: {
   title: string;
   symbol: ShareCardSymbol;
   language: string;
   fontFamily: string;
   artwork?: string;
+  characterAccent?: string;
+  isCharacterArchive?: boolean;
 }) {
-  const { color, svg } = symbols[symbol];
+  const { color: defaultColor, svg } = symbols[symbol];
+  const color = characterAccent ?? defaultColor;
   const image =
     artwork ??
     `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
@@ -40,7 +45,13 @@ export function ShareCardDesign({
         : 1),
     0,
   );
-  const fontSize = widthEstimate <= 22 ? 83 : widthEstimate <= 45 ? 68 : 54;
+  const fontSize = isCharacterArchive
+    ? Math.min(76, Math.floor(870 / widthEstimate))
+    : widthEstimate <= 22
+      ? 83
+      : widthEstimate <= 45
+        ? 68
+        : 54;
   const direction = language === "ar" || language === "fa-IR" ? "rtl" : "ltr";
 
   return (
@@ -62,7 +73,7 @@ export function ShareCardDesign({
           position: "absolute",
           top: -40,
           left: -85,
-          width: 850,
+          width: characterAccent ? 718 : 850,
           height: 720,
           background: color,
           borderRight: `17px solid ${ink}`,
@@ -108,7 +119,7 @@ export function ShareCardDesign({
           position: "absolute",
           left: 63,
           top: 119,
-          width: 566,
+          width: characterAccent ? 474 : 566,
           height: 2,
           background: "rgba(244,236,214,0.35)",
         }}
@@ -118,7 +129,7 @@ export function ShareCardDesign({
           position: "absolute",
           left: 62,
           top: 145,
-          width: 575,
+          width: characterAccent ? 492 : 575,
           height: 329,
           display: "flex",
           alignItems: "center",
@@ -143,7 +154,7 @@ export function ShareCardDesign({
           position: "absolute",
           left: 63,
           top: 501,
-          width: 507,
+          width: characterAccent ? 440 : 507,
           height: 2,
           background: gold,
         }}
@@ -160,66 +171,83 @@ export function ShareCardDesign({
       >
         sovia.work
       </div>
-      <div
-        style={{
-          position: "absolute",
-          left: 763,
-          top: 125,
-          width: 368,
-          height: 368,
-          borderRadius: "50%",
-          border: `2px solid ${color}`,
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
+      {characterAccent && artwork ? (
+        // biome-ignore lint/performance/noImgElement: ImageResponse embeds the illustration directly.
+        <img
+          src={artwork}
+          alt=""
+          width={564}
+          height={564}
+          style={{ position: "absolute", right: 38, top: 33 }}
+        />
+      ) : (
         <div
           style={{
-            width: 323,
-            height: 323,
-            background: "#ead9b7",
-            border: `1px solid ${color}`,
+            position: "absolute",
+            left: 763,
+            top: 125,
+            width: 368,
+            height: 368,
             borderRadius: "50%",
+            border: `2px solid ${color}`,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            color,
           }}
         >
-          {/* biome-ignore lint/performance/noImgElement: ImageResponse embeds the image directly. */}
-          <img
-            src={image}
-            alt=""
-            width={imageSize}
-            height={imageSize}
-            style={
-              artwork ? { objectFit: "cover", borderRadius: "50%" } : undefined
-            }
-          />
+          <div
+            style={{
+              width: 323,
+              height: 323,
+              background: "#ead9b7",
+              border: `1px solid ${color}`,
+              borderRadius: "50%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              color,
+            }}
+          >
+            {/* biome-ignore lint/performance/noImgElement: ImageResponse embeds the image directly. */}
+            <img
+              src={image}
+              alt=""
+              width={imageSize}
+              height={imageSize}
+              style={
+                artwork
+                  ? { objectFit: "cover", borderRadius: "50%" }
+                  : undefined
+              }
+            />
+          </div>
         </div>
-      </div>
-      <div
-        style={{
-          position: "absolute",
-          top: 99,
-          right: 60,
-          width: 64,
-          height: 10,
-          background: gold,
-          transform: "skewX(-16deg)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          bottom: 88,
-          right: 66,
-          width: 132,
-          height: 3,
-          background: color,
-        }}
-      />
+      )}
+      {!characterAccent && (
+        <div
+          style={{
+            position: "absolute",
+            top: 99,
+            right: 60,
+            width: 64,
+            height: 10,
+            background: gold,
+            transform: "skewX(-16deg)",
+          }}
+        />
+      )}
+      {!characterAccent && (
+        <div
+          style={{
+            position: "absolute",
+            bottom: 88,
+            right: 66,
+            width: 132,
+            height: 3,
+            background: color,
+          }}
+        />
+      )}
     </div>
   );
 }

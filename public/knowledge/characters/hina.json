@@ -1,6 +1,6 @@
 {
-  "version": "1.0.35",
-  "updatedAt": "2026-12-11",
+  "version": "1.0.36",
+  "updatedAt": "2026-12-12",
   "language": "en-US",
   "projectId": "https://sovia.work/#project",
   "character": {
@@ -42,8 +42,38 @@
     "images": {
       "hero": "/assets/characters/hina_hero.png",
       "portrait": "/assets/characters/hina_main.png",
-      "expressions": "/assets/characters/hina_emote.png",
-      "outfits": "/assets/characters/hina_outfit.png"
+      "outfits": "/assets/characters/hina_outfit.png",
+      "avatar": "/assets/characters/hina/avatar.webp"
+    },
+    "expressionFrames": [
+      "/assets/characters/hina/expression-01.webp",
+      "/assets/characters/hina/expression-02.webp",
+      "/assets/characters/hina/expression-03.webp",
+      "/assets/characters/hina/expression-04.webp",
+      "/assets/characters/hina/expression-05.webp",
+      "/assets/characters/hina/expression-06.webp"
+    ],
+    "imageDimensions": {
+      "hero": {
+        "width": 1254,
+        "height": 1254
+      },
+      "portrait": {
+        "width": 2048,
+        "height": 3072
+      },
+      "outfits": {
+        "width": 1672,
+        "height": 941
+      },
+      "avatar": {
+        "width": 1024,
+        "height": 1024
+      },
+      "expressions": {
+        "width": 1024,
+        "height": 1024
+      }
     },
     "relationships": [
       {

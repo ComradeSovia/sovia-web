@@ -2,6 +2,7 @@ import type { HomeCardItem } from "@sovia/home/data/home-cards";
 import { Routes } from "@sovia/shared";
 import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
 import { getSiteLocalizedPath } from "@sovia/shared/i18n/site-routing";
+import Link from "next/link";
 import type { HomeCopy } from "../i18n/copy";
 import { CommunityChannels } from "./community-channels";
 
@@ -25,10 +26,11 @@ export function HomeCardPage({
           <div className="inline-block bg-block px-3 py-2 text-xs font-black uppercase tracking-[0.12em] text-relief">
             {copy.cardPage.eyebrow}
           </div>
-          <div className="bg-block p-5 text-5xl font-black leading-none text-relief">
+          <div
+            aria-hidden
+            className="text-6xl font-black leading-none text-ink"
+          >
             {serial}
-            <br />
-            {card.title}
           </div>
         </div>
         <div className="space-y-5">
@@ -45,10 +47,15 @@ export function HomeCardPage({
           {card.links.map((link) => {
             const isExternal = link.href.startsWith("http");
 
+            const Destination = isExternal ? "a" : Link;
             return (
-              <a
+              <Destination
                 className="card min-h-40"
-                href={link.href}
+                href={
+                  isExternal
+                    ? link.href
+                    : getSiteLocalizedPath(link.href, locale)
+                }
                 key={link.href}
                 rel={isExternal ? "noopener noreferrer" : undefined}
                 target={isExternal ? "_blank" : undefined}
@@ -65,18 +72,18 @@ export function HomeCardPage({
                       : copy.cardPage.enterArchive}
                   </span>
                 </div>
-              </a>
+              </Destination>
             );
           })}
         </div>
       )}
 
-      <a
+      <Link
         className="btn-outline"
         href={getSiteLocalizedPath(Routes.Center.href, locale)}
       >
         {copy.cardPage.backToCenter}
-      </a>
+      </Link>
     </section>
   );
 }

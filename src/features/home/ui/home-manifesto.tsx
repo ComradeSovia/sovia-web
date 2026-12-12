@@ -4,7 +4,6 @@ import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
 import { getSiteLocalizedPath } from "@sovia/shared/i18n/site-routing";
 import Link from "next/link";
 import type { HomeCopy } from "../i18n/copy";
-import { getOpenCultureCopy } from "../i18n/open-culture/copy";
 
 function renderHighlightedText(text: string, strongTerms: readonly string[]) {
   const pattern = new RegExp(`(${strongTerms.join("|")})`, "g");
@@ -21,9 +20,11 @@ function renderHighlightedText(text: string, strongTerms: readonly string[]) {
 export function HomeManifesto({
   copy,
   locale,
+  openCultureLabel,
 }: {
   copy: HomeCopy;
   locale: SiteLocale;
+  openCultureLabel: string;
 }) {
   return (
     <div className="manifesto home-manifesto">
@@ -65,7 +66,7 @@ export function HomeManifesto({
             className="btn-outline"
             href={getSiteLocalizedPath(OPEN_CULTURE_PATH, locale)}
           >
-            {getOpenCultureCopy(locale).title}
+            {openCultureLabel}
           </Link>
           <Link
             className="btn-outline"

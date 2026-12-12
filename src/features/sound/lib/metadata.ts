@@ -1,4 +1,5 @@
 import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
+import { getSoundCopy } from "../i18n/copy";
 import type { MusicWorkWithContent } from "../model/music";
 
 function stripMarkdown(value: string) {
@@ -30,22 +31,27 @@ export function getLocalizedWorkTitle(
 
 export function getWorkDescription(
   work: MusicWorkWithContent,
-  _locale?: SiteLocale,
+  locale?: SiteLocale,
 ) {
-  const firstDescription =
-    work.shortDescription ?? work.introText ?? work.productionNotes;
+  const firstDescription = [
+    work.shortDescription,
+    work.introText,
+    work.productionNotes,
+  ].find((text) => text?.trim());
 
   if (firstDescription?.trim()) {
     return truncate(stripMarkdown(firstDescription), 155);
   }
 
+  const copy = getSoundCopy(locale);
   const source = work.original
-    ? `Adapted from ${work.original}`
-    : "An original Comrade Sovia work";
-  const series = work.series ? ` from ${work.series}` : "";
+    ? copy.card.adaptedFrom.replace("{{original}}", work.original)
+    : copy.card.originalWork;
 
   return truncate(
-    `${source}${series}. Listen on YouTube and read archive notes in the Comrade Sovia sound collection.`,
+    [work.title, source, work.series, copy.page.openGraphDescription]
+      .filter(Boolean)
+      .join(" · "),
     155,
   );
 }

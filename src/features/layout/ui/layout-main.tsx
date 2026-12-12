@@ -1,22 +1,8 @@
-import type { LayoutCopy } from "../i18n/copy";
 import { PageTransition } from "./page-transition";
 
-export function LayoutMain({
-  children,
-  copy,
-}: {
-  children: React.ReactNode;
-  copy: LayoutCopy;
-}) {
+export function LayoutMain({ children }: { children: React.ReactNode }) {
   return (
-    <main id="main-content" className="site-main">
-      <div className="site-status">
-        <span>{copy.main.sectionLabel}</span>
-        <span className="site-status-signal">
-          <i aria-hidden="true" />
-          {copy.main.signalLabel}
-        </span>
-      </div>
+    <main id="main-content" tabIndex={-1} className="site-main">
       <PageTransition>{children}</PageTransition>
     </main>
   );

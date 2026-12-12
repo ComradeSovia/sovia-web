@@ -1,221 +1,208 @@
 "use client";
 
-import { getNavItems } from "@sovia/shared/constants/nav";
 import type { SharedCopy } from "@sovia/shared/i18n/copy";
-import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { stripSiteLocaleFromPath } from "@sovia/shared/i18n/site-routing";
+import type { RouteItem } from "@sovia/shared/model/nav";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
+type NavItems = ReadonlyArray<RouteItem>;
+
+function pageState(path: string, href: string) {
+  const section = stripSiteLocaleFromPath(href);
+  if (path === section) return "page";
+  if (section !== "/" && section !== "/lab" && path.startsWith(`${section}/`))
+    return "location";
+}
+
 export function LayoutNav({
-  copy,
-  locale,
+  navItems,
+  label,
 }: {
-  copy: SharedCopy;
-  locale: SiteLocale;
+  navItems: NavItems;
+  label: string;
 }) {
-  const navItems = getNavItems(copy, locale);
+  const path = stripSiteLocaleFromPath(usePathname());
   const [openHref, setOpenHref] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const menuId = useId();
 
   useEffect(() => {
-    const onPointerDown = (event: PointerEvent) => {
+    if (!openHref) return;
+    function closeOutside(event: Event) {
+      const current = navRef.current?.querySelector('[aria-expanded="true"]');
       if (
         event.target instanceof Node &&
-        !navRef.current?.contains(event.target)
-      ) {
-        setOpenHref(null);
-      }
-    };
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (
-        event.key === "Escape" &&
-        event.target instanceof Element &&
-        navRef.current?.contains(event.target)
-      ) {
-        setOpenHref(null);
-        event.target
-          .closest("[data-nav-group]")
-          ?.querySelector("button")
-          ?.focus();
-      }
-    };
-    const onFocusIn = (event: FocusEvent) => {
-      const openGroup = navRef.current
-        ?.querySelector('[aria-expanded="true"]')
-        ?.closest("[data-nav-group]");
-      if (
-        event.target instanceof Node &&
-        openGroup &&
-        !openGroup.contains(event.target)
+        !current?.parentElement?.contains(event.target)
       )
         setOpenHref(null);
-    };
-    document.addEventListener("focusin", onFocusIn);
-    document.addEventListener("pointerdown", onPointerDown);
+    }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      navRef.current
+        ?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')
+        ?.focus();
+      setOpenHref(null);
+    }
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("pointerdown", closeOutside);
     document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.removeEventListener("focusin", onFocusIn);
-      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("pointerdown", closeOutside);
       document.removeEventListener("keydown", onKeyDown);
     };
-  }, []);
+  }, [openHref]);
 
   return (
-    <nav
-      ref={navRef}
-      aria-label={copy.navigation.mainLabel}
-      className="site-nav hidden items-center gap-1 text-sm xl:flex"
-    >
-      {navItems.map((item, index) => (
-        <div key={item.href} className="relative" data-nav-group>
-          {item.children ? (
-            <>
-              <button
-                type="button"
-                className="site-nav-link"
-                aria-expanded={openHref === item.href}
-                aria-controls={`${menuId}-${index}`}
-                onClick={() =>
-                  setOpenHref(openHref === item.href ? null : item.href)
-                }
-              >
-                <span className="inline-flex items-center gap-1.5">
-                  {item.label}
-                  <ChevronDown
-                    aria-hidden="true"
-                    className={
-                      openHref === item.href
-                        ? "size-3.5 rotate-180"
-                        : "size-3.5"
-                    }
-                    strokeWidth={3}
-                  />
-                </span>
-              </button>
-              <div
-                id={`${menuId}-${index}`}
-                hidden={openHref !== item.href}
-                className="absolute right-0 top-full z-30 w-max min-w-48 max-w-72 pt-3"
-              >
-                <div className="border border-ink bg-paper shadow-xl">
-                  {item.children.map((child) => (
-                    <Link
-                      key={child.href}
-                      href={child.href}
-                      onClick={() => setOpenHref(null)}
-                      className="block border-b border-ink px-4 py-3 font-black uppercase tracking-[0.12em] text-ink last:border-b-0 hover-bg-yellow hover-text-block focus-visible:outline-2 focus-visible:outline-offset-[-2px]"
-                    >
-                      {child.label}
-                    </Link>
-                  ))}
-                </div>
-              </div>
-            </>
-          ) : (
-            <Link href={item.href} className="site-nav-link">
+    <nav ref={navRef} aria-label={label} className="site-nav">
+      {navItems.map((item, index) => {
+        if (!item.children)
+          return (
+            <Link
+              href={item.href}
+              key={item.href}
+              className="site-nav-link"
+              aria-current={pageState(path, item.href)}
+            >
               {item.label}
             </Link>
-          )}
-        </div>
-      ))}
+          );
+        const open = openHref === item.href;
+        const id = `${menuId}-${index}`;
+        return (
+          <div key={item.href} className="relative">
+            <button
+              type="button"
+              className="site-nav-link"
+              data-active={item.children.some((child) =>
+                pageState(path, child.href),
+              )}
+              aria-expanded={open}
+              aria-controls={open ? id : undefined}
+              onClick={() => setOpenHref(open ? null : item.href)}
+            >
+              {item.label}
+              <ChevronDown aria-hidden size={14} />
+            </button>
+            {open && (
+              <div id={id} className="site-popover">
+                {item.children.map((child) => (
+                  <Link
+                    key={child.href}
+                    href={child.href}
+                    onClick={() => setOpenHref(null)}
+                    prefetch={false}
+                    aria-current={pageState(path, child.href)}
+                  >
+                    {child.label}
+                    <ArrowUpRight aria-hidden size={14} />
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
     </nav>
   );
 }
 
 export function LayoutNavMobile({
-  copy,
-  locale,
+  navItems,
+  navigation,
+  brand,
 }: {
-  copy: SharedCopy;
-  locale: SiteLocale;
+  navItems: NavItems;
+  navigation: SharedCopy["navigation"];
+  brand: SharedCopy["brand"];
 }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const navItems = getNavItems(copy, locale);
-  const toggleLabel = isOpen
-    ? copy.navigation.closeMenu
-    : copy.navigation.openMenu;
-  const close = () => setIsOpen(false);
+  const menuRef = useRef<HTMLDialogElement>(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const dialog = menuRef.current;
+    dialog?.showModal();
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    function closeOnDesktop() {
+      if (desktop.matches) dialog?.close();
+    }
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, [open]);
+  const path = stripSiteLocaleFromPath(usePathname());
+  const close = () => menuRef.current?.close();
 
   return (
-    <div className="xl:hidden">
+    <div className="site-mobile-nav">
       <button
         type="button"
-        aria-expanded={isOpen}
-        aria-label={toggleLabel}
+        aria-haspopup="dialog"
+        aria-label={navigation.openMenu}
         className="site-menu-toggle"
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={() => setOpen(true)}
       >
-        {isOpen ? (
-          <X aria-hidden="true" className="size-6" strokeWidth={3} />
-        ) : (
-          <Menu aria-hidden="true" className="size-6" strokeWidth={3} />
-        )}
+        <Menu aria-hidden size={22} />
       </button>
-
-      {isOpen ? (
-        <div className="fixed inset-0 z-40 xl:hidden">
-          <button
-            type="button"
-            aria-label={copy.navigation.closeMenu}
-            className="absolute inset-0 cursor-default bg-black/60"
-            onClick={close}
-          />
-
-          <nav
-            aria-label={copy.navigation.mainLabel}
-            className="absolute right-0 top-0 flex h-dvh w-[min(20rem,86vw)] flex-col border-l-[3px] border-ink bg-paper shadow-[-8px_0_0_rgb(var(--shadow))]"
-          >
-            <div className="flex items-center justify-between gap-4 border-b-[3px] border-ink bg-block px-4 py-4 text-relief">
-              <div className="min-w-0">
-                <div className="text-sm font-black uppercase tracking-[0.16em]">
-                  {copy.brand.title}
-                </div>
-                <div className="mt-1 text-[10px] font-black uppercase leading-snug tracking-[0.1em]">
-                  {copy.brand.subtitle}
-                </div>
-              </div>
+      {open && (
+        <dialog
+          ref={menuRef}
+          aria-label={navigation.mainLabel}
+          className="site-menu-sheet"
+          onClose={() => setOpen(false)}
+          onPointerDown={(event) => {
+            if (event.target === event.currentTarget) close();
+          }}
+        >
+          <div>
+            <div className="site-sheet-heading">
+              <strong>{brand.title}</strong>
               <button
+                className="site-menu-toggle"
                 type="button"
-                aria-label={copy.navigation.closeMenu}
-                className="grid size-10 shrink-0 place-items-center border-[3px] border-relief text-relief hover-bg-yellow hover-text-block"
+                aria-label={navigation.closeMenu}
                 onClick={close}
               >
-                <X aria-hidden="true" className="size-5" strokeWidth={3} />
+                <X aria-hidden size={21} />
               </button>
             </div>
-
-            <div className="flex flex-1 flex-col overflow-y-auto p-4">
+            <nav aria-label={navigation.mainLabel}>
               {navItems.map((item) => (
-                <div key={item.href} className="border-b-[3px] border-ink">
-                  <Link
-                    href={item.href}
-                    className="block px-1 py-4 text-lg font-black uppercase tracking-[0.12em] text-ink hover-text-red"
-                    onClick={close}
-                  >
-                    {item.label}
-                  </Link>
+                <div key={item.href} className="site-sheet-section">
                   {item.children ? (
-                    <div className="mb-4 border-l-[3px] border-red pl-4">
+                    <>
+                      <h2>{item.label}</h2>
                       {item.children.map((child) => (
                         <Link
                           key={child.href}
                           href={child.href}
-                          className="block py-2 text-sm font-black uppercase tracking-[0.12em] text-ink hover-text-red"
+                          prefetch={false}
+                          aria-current={pageState(path, child.href)}
                           onClick={close}
                         >
                           {child.label}
+                          <ArrowUpRight aria-hidden size={15} />
                         </Link>
                       ))}
-                    </div>
-                  ) : null}
+                    </>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      aria-current={pageState(path, item.href)}
+                      onClick={close}
+                    >
+                      {item.label}
+                      <ArrowUpRight aria-hidden size={15} />
+                    </Link>
+                  )}
                 </div>
               ))}
-            </div>
-          </nav>
-        </div>
-      ) : null}
+            </nav>
+          </div>
+        </dialog>
+      )}
     </div>
   );
 }

@@ -17,6 +17,7 @@ type MetadataPageCopy = {
 
 type SiteMetadataOptions = {
   description: string;
+  jsonPath?: string;
   locale: SiteLocale;
   openGraph?: {
     description?: string;
@@ -35,6 +36,7 @@ export function formatPageTitle(title: string, siteName: string) {
 
 export function createSiteMetadata({
   description,
+  jsonPath,
   locale,
   openGraph,
   path,
@@ -52,7 +54,10 @@ export function createSiteMetadata({
   return {
     title,
     description,
-    alternates: getSiteMetadataAlternates(path, locale),
+    alternates: {
+      ...getSiteMetadataAlternates(path, locale),
+      ...(jsonPath ? { types: { "application/json": siteUrl(jsonPath) } } : {}),
+    },
     ...(robots ? { robots } : {}),
     openGraph: {
       type: "website",

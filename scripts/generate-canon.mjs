@@ -1,6 +1,7 @@
-import { access, mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const sourcePath = path.join(root, "data/canon/sovia.json");
@@ -9,7 +10,51 @@ const { project, creator, characters } = canon.entities;
 const characterEntries = Object.entries(characters);
 const checkOnly = process.argv.includes("--check");
 
-function validate() {
+async function validateArtwork(slug, character) {
+  const base = `/assets/characters/${slug}`;
+  const expectedImages = {
+    hero: `${base}_hero.png`,
+    portrait: `${base}_main.png`,
+    outfits: `${base}_outfit.png`,
+    avatar: `${base}/avatar.webp`,
+  };
+  const { images, expressionFrames, imageDimensions } = character;
+  if (Object.keys(images ?? {}).length !== Object.keys(expectedImages).length)
+    throw new Error(`${slug}: invalid image set.`);
+  if (!Array.isArray(expressionFrames) || expressionFrames.length !== 6)
+    throw new Error(`${slug}: expected six individual expressions.`);
+
+  async function checkFile(kind, src, expectedPath) {
+    if (src !== expectedPath) {
+      throw new Error(`${slug}: expected ${kind} image at ${expectedPath}.`);
+    }
+    const dimensions = imageDimensions?.[kind];
+    const { width, height, format, hasAlpha } = await sharp(
+      path.join(root, "public", src),
+    ).metadata();
+    if (format !== path.extname(src).slice(1)) {
+      throw new Error(`${src}: image format differs from file extension.`);
+    }
+    if (["portrait", "avatar", "expressions"].includes(kind) && !hasAlpha) {
+      throw new Error(`${src}: expected artwork with transparency.`);
+    }
+    if (width !== dimensions?.width || height !== dimensions?.height) {
+      throw new Error(
+        `${src}: set imageDimensions.${kind} to ${width} × ${height}.`,
+      );
+    }
+  }
+
+  for (const [kind, expectedPath] of Object.entries(expectedImages)) {
+    await checkFile(kind, images[kind], expectedPath);
+  }
+  for (const [index, frame] of expressionFrames.entries()) {
+    const number = String(index + 1).padStart(2, "0");
+    await checkFile("expressions", frame, `${base}/expression-${number}.webp`);
+  }
+}
+
+async function validate() {
   const ids = [
     project["@id"],
     creator["@id"],
@@ -68,7 +113,10 @@ function validate() {
     const publicSlug = character.publicSlug ?? slug;
     if (!/^[a-z0-9-]+$/.test(publicSlug))
       throw new Error(`Invalid public slug for ${slug}.`);
-    if (!character.url.endsWith(`/characters/${publicSlug}`))
+    if (
+      character.url !==
+      `${canon.canonicalSite}/${canon.language}/characters/${publicSlug}`
+    )
       throw new Error(`Invalid URL for ${slug}.`);
     if (
       character.worldPolarizationType !== null &&
@@ -104,37 +152,11 @@ function validate() {
       if (!characters[relation.characterId])
         throw new Error(`Unknown relationship for ${slug}.`);
     }
-    for (const imagePath of Object.values(character.images)) {
-      awaitImagePaths.push(
-        path.join(root, "public", imagePath.replace(/^\//, "")),
-      );
-    }
-    if (character.imageDimensions) {
-      for (const kind of Object.keys(character.images)) {
-        const dimensions = character.imageDimensions[kind];
-        if (!(dimensions?.width > 0 && dimensions?.height > 0))
-          throw new Error(slug + ": invalid artwork dimensions for " + kind);
-      }
-    }
-    const expectedImages = {
-      hero: `/assets/characters/${slug}_hero.png`,
-      portrait: `/assets/characters/${slug}_main.png`,
-      expressions: `/assets/characters/${slug}_emote.png`,
-      outfits: `/assets/characters/${slug}_outfit.png`,
-    };
-    for (const [kind, expectedPath] of Object.entries(expectedImages)) {
-      if (character.images[kind] !== expectedPath) {
-        throw new Error(
-          `${slug}: ${kind} image differs from the profile UI path.`,
-        );
-      }
-    }
+    await validateArtwork(slug, character);
   }
 }
 
-const awaitImagePaths = [];
-validate();
-for (const imagePath of awaitImagePaths) await access(imagePath);
+await validate();
 
 const siteLocales = ["en-US", "ru-RU", "ja-JP", "ko-KR", "zh-CN", "zh-TW"];
 const requiredDossierFields = [
@@ -321,6 +343,13 @@ const characterData = {
   characters,
 };
 
+function profileLinks(slug, character) {
+  const jsonUrl = `${canon.canonicalSite}/knowledge/characters/${character.publicSlug ?? slug}.json`;
+  return `[${character.displayName}](${character.url}) · [${character.displayName} (JSON)](${jsonUrl})`;
+}
+
+const characterDirectory = `[Character directory](${canon.canonicalSite}/${canon.language}/characters)`;
+
 const mdLines = [
   "# Comrade Sovia — Official Canon",
   "",
@@ -328,7 +357,7 @@ const mdLines = [
   `- Updated: ${canon.updatedAt}`,
   `- Language: ${canon.language}`,
   "",
-  "This document is generated from `data/canon/sovia.json`. The JSON source is authoritative for the facts below.",
+  `These profiles and the [public entity records](${canon.canonicalSite}/knowledge/entities.json) are generated from the official source, \`data/canon/sovia.json\`.`,
   "",
   "## Three distinct entities",
   "",
@@ -351,14 +380,29 @@ const mdLines = [
   "",
   "## Official character profiles",
   "",
+  characterDirectory,
+  "",
 ];
 
-for (const [, character] of characterEntries) {
+for (const [slug, character] of characterEntries) {
+  const localizedPages = siteLocales
+    .filter((locale) => locale !== canon.language)
+    .map((locale) => {
+      const url = character.url.replace(`/${canon.language}/`, `/${locale}/`);
+      return `[${character.localizedNames[locale]} (${locale})](${url})`;
+    });
+  const { hero, portrait, outfits, avatar } = character.images;
+  const expressions = character.expressionFrames.map(
+    (src, index) => `[${index + 1}](${canon.canonicalSite}${src})`,
+  );
   mdLines.push(
-    `### ${character.displayName} — ${character.name}`,
+    character.displayName === character.name
+      ? `### ${character.displayName}`
+      : `### ${character.displayName} — ${character.name}`,
     "",
+    `- ${profileLinks(slug, character)}`,
+    `- Localized profiles: ${localizedPages.join(" · ")}`,
     `- @id: ${character["@id"]}`,
-    `- Official page: ${character.url}`,
     `- Native name: ${character.nativeName}`,
     `- Identity number: ${character.identityNumber ?? "Undisclosed"}`,
     `- Role: ${character.identity}`,
@@ -384,7 +428,8 @@ for (const [, character] of characterEntries) {
     `- Biography: ${character.biography}`,
     `- Summary: ${character.description}`,
     `- Relationships: ${character.relationships.map((relation) => `${characters[relation.characterId].displayName} — ${relation.description}`).join("; ")}`,
-    `- Artwork: ${canon.canonicalSite}${character.images.portrait}`,
+    `- Artwork: [Hero](${canon.canonicalSite}${hero}) · [Portrait](${canon.canonicalSite}${portrait}) · [Outfits](${canon.canonicalSite}${outfits}) · [Avatar](${canon.canonicalSite}${avatar})`,
+    `- Expressions: ${expressions.join(" · ")}`,
     "",
   );
 }
@@ -413,27 +458,42 @@ const llmsLines = [
   "",
   "> Official entry points for the independent music and visual art project and its fictional universe.",
   "",
-  `Canon version: ${canon.version}; updated: ${canon.updatedAt}.`,
+  `Canon v${canon.version}, updated ${canon.updatedAt}.`,
   "",
   "## Identity",
   "",
   `- Project: [${project.name}](${project.url}) — @id ${project["@id"]}`,
   `- Real creator: [${creator.name}](${creator.url}) — @id ${creator["@id"]}`,
   `- Fictional central character: [${characters.sovia.name}](${characters.sovia.url}) — @id ${characters.sovia["@id"]}`,
-  `- In-universe Runa: [character profile](${characters.runa.url}) — ${characters.runa.identityNote}`,
+  `- In-universe Runa: [character profile](${characters.runa.url}) — @id ${characters.runa["@id"]}`,
+  "",
+  characters.runa.identityNote,
   "",
   "## Canon and data",
   "",
+  `- ${characterDirectory}`,
   `- [World origins and polarization](${canon.canonicalSite}/en-US/world/origin)`,
   `- [Official canon](${canon.canonicalSite}/knowledge/sovia.md)`,
   `- [All entities (JSON)](${canon.canonicalSite}/knowledge/entities.json)`,
   `- [All character data (JSON)](${canon.canonicalSite}/knowledge/characters.json)`,
-  ...characterEntries.map(
-    ([slug, character]) =>
-      `- [${character.displayName} (JSON)](${canon.canonicalSite}/knowledge/characters/${character.publicSlug ?? slug}.json)`,
-  ),
   "",
-  "Song-specific stories, satire, jokes, fan works, and derivative works are not automatically canon.",
+  "## Official character profiles",
+  "",
+  ...characterEntries.map(([slug, character]) => {
+    const aliases = new Set([
+      character.name,
+      character.nativeName,
+      ...Object.values(character.localizedNames),
+    ]);
+    aliases.delete(character.displayName);
+    const names = aliases.size ? ` — ${[...aliases].join(", ")}` : "";
+    const permanentId = character.publicSlug
+      ? ` · @id ${character["@id"]}`
+      : "";
+    return `- ${profileLinks(slug, character)}${names}${permanentId}`;
+  }),
+  "",
+  canon.policy.nonCanon,
   "",
 ];
 

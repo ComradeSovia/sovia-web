@@ -4,7 +4,12 @@ import { SITE_URL, siteUrl } from "../config/site";
 import { WORLD_ORIGIN_PATH } from "../constants/routes";
 import type { SiteLocale } from "../i18n/site-locale";
 import { getSiteLocalizedPath } from "../i18n/site-routing";
-import { getCharacterPath } from "./character-path";
+import {
+  type CharacterId,
+  characterIds,
+  getCharacterDataPath,
+  getCharacterPath,
+} from "./character-path";
 
 type GraphNode = Record<string, unknown>;
 
@@ -26,8 +31,6 @@ export type MusicRecordingSchemaInput = {
   title: string;
   u2bId?: string | null;
 };
-
-type CanonCharacterId = keyof typeof canon.entities.characters;
 
 const { project, creator, characters } = canon.entities;
 const websiteId = `${canon.canonicalSite}/#website`;
@@ -73,29 +76,60 @@ export function createCreatorSchema() {
   };
 }
 
-export function createCharacterSchema(id: CanonCharacterId) {
+export function getCharacterImageUrls(id: CharacterId) {
+  const { images, expressionFrames } = characters[id];
+  return [
+    images.hero,
+    images.portrait,
+    images.outfits,
+    images.avatar,
+    ...expressionFrames,
+  ].map(siteUrl);
+}
+
+export function createCharacterSchema(
+  id: CharacterId,
+  locale: SiteLocale = "en-US",
+  description = characters[id].description,
+  fullName = characters[id].nativeName,
+) {
   const character = characters[id];
+  const url = siteUrl(getSiteLocalizedPath(getCharacterPath(id), locale));
   return {
     "@type": "Person",
     "@id": character["@id"],
     name: character.name,
     alternateName: [
-      ...new Set([
-        character.displayName,
-        character.nativeName,
-        ...Object.values(character.localizedNames),
-      ]),
+      ...new Set(
+        [
+          character.displayName,
+          character.nativeName,
+          fullName,
+          ...Object.values(character.localizedNames),
+        ].filter((value) => value !== character.name),
+      ),
     ],
-    description: character.description,
+    description,
     disambiguatingDescription:
       id === "runa"
         ? characters.runa.identityNote
-        : `Fictional character in Comrade Sovia. ${character.identity}`,
-    url: character.url,
-    image: siteUrl(character.images.portrait),
+        : character.identity === "Undisclosed"
+          ? "Fictional character in Comrade Sovia."
+          : `Fictional character in Comrade Sovia. ${character.identity}.`,
+    url,
+    mainEntityOfPage: { "@id": `${url}#webpage` },
+    image: getCharacterImageUrls(id),
     identifier: character.identityNumber ?? undefined,
     knowsLanguage: character.languages,
-    subjectOf: { "@id": project["@id"] },
+    subjectOf: [
+      { "@id": project["@id"] },
+      {
+        "@type": "CreativeWork",
+        url: siteUrl(getCharacterDataPath(id)),
+        encodingFormat: "application/json",
+        inLanguage: canon.language,
+      },
+    ],
   };
 }
 
@@ -182,23 +216,97 @@ export function createCreatorPageSchema(
   ]);
 }
 
-export function createCharacterPageSchema(
-  id: CanonCharacterId,
+export function createCharacterArchiveSchema(
   locale: SiteLocale,
   name: string,
   description: string,
 ) {
+  const listId = siteUrl(
+    `${getSiteLocalizedPath("/characters", locale)}#characters`,
+  );
+  return createJsonLd([
+    createProjectSchema(),
+    {
+      ...createPageNode("/characters", locale, name, description, listId),
+      "@type": "CollectionPage",
+      about: { "@id": project["@id"] },
+    },
+    {
+      "@type": "ItemList",
+      "@id": listId,
+      numberOfItems: characterIds.length,
+      itemListElement: characterIds.map((id, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Person",
+          "@id": characters[id]["@id"],
+          name: characters[id].localizedNames[locale],
+          url: siteUrl(getSiteLocalizedPath(getCharacterPath(id), locale)),
+          image: siteUrl(characters[id].images.avatar),
+        },
+      })),
+    },
+  ]);
+}
+
+export function createCharacterPageSchema(
+  id: CharacterId,
+  locale: SiteLocale,
+  page: {
+    name: string;
+    archiveTitle: string;
+    description: string;
+    fullName: string;
+  },
+) {
+  const profile = characters[id];
+  const { name, archiveTitle, description, fullName } = page;
+  const related = characterIds.filter((otherId) =>
+    profile.relationships.some(({ characterId }) => characterId === otherId),
+  );
   return createJsonLd([
     createProjectSchema(),
     createCreatorSchema(),
-    createCharacterSchema(id),
-    createPageNode(
-      getCharacterPath(id),
-      locale,
-      name,
-      description,
-      characters[id]["@id"],
-    ),
+    createCharacterSchema(id, locale, description, fullName),
+    {
+      ...createPageNode(
+        getCharacterPath(id),
+        locale,
+        name,
+        description,
+        profile["@id"],
+      ),
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        contentUrl: siteUrl(profile.images.hero),
+        width: profile.imageDimensions.hero.width,
+        height: profile.imageDimensions.hero.height,
+      },
+      breadcrumb: {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: archiveTitle,
+            item: siteUrl(getSiteLocalizedPath("/characters", locale)),
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: profile.localizedNames[locale],
+            item: siteUrl(getSiteLocalizedPath(getCharacterPath(id), locale)),
+          },
+        ],
+      },
+      mentions: related.map((otherId) => ({
+        "@type": "Person",
+        "@id": characters[otherId]["@id"],
+        name: characters[otherId].localizedNames[locale],
+        url: siteUrl(getSiteLocalizedPath(getCharacterPath(otherId), locale)),
+      })),
+    },
   ]);
 }
 

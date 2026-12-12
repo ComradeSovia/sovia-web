@@ -6,106 +6,28 @@ import { WORLD_ORIGIN_PATH } from "@sovia/shared/constants/routes";
 import type { SharedCopy } from "@sovia/shared/i18n/copy";
 import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
 import { getSiteLocalizedPath } from "@sovia/shared/i18n/site-routing";
-import { getCharacterPath } from "@sovia/shared/seo/character-path";
-import { Backpack, Heart, Sparkles, ThumbsDown } from "lucide-react";
+import {
+  type CharacterId,
+  characterIds,
+  getCharacterPath,
+} from "@sovia/shared/seo/character-path";
+import { ArrowLeft, Backpack, Heart, Sparkles, ThumbsDown } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { type CSSProperties, useEffect, useRef, useState } from "react";
 import canon from "../../../../data/canon/sovia.json";
+import { characterAccents } from "../data/character-art";
 import { getCharacterDisplayName } from "../data/character-names";
 import type { HomeCopy } from "../i18n/copy";
+import { CharacterPortrait } from "./character-portrait";
 import styles from "./characters-page.module.css";
 
-const characters = [
-  {
-    id: "sovia",
-    name: canon.entities.characters.sovia.displayName,
-    number: "01",
-    identityNumber: canon.entities.characters.sovia.identityNumber,
-    polarization: canon.entities.characters.sovia.worldPolarizationRate,
-    polarizationType: canon.entities.characters.sovia.worldPolarizationType,
-    age: String(canon.entities.characters.sovia.age),
-  },
-  {
-    id: "kata",
-    name: canon.entities.characters.kata.displayName,
-    number: "02",
-    identityNumber: canon.entities.characters.kata.identityNumber,
-    polarization: canon.entities.characters.kata.worldPolarizationRate,
-    polarizationType: canon.entities.characters.kata.worldPolarizationType,
-    age: String(canon.entities.characters.kata.age),
-  },
-  {
-    id: "runa",
-    name: canon.entities.characters.runa.displayName,
-    number: "03",
-    identityNumber: canon.entities.characters.runa.identityNumber,
-    polarization: canon.entities.characters.runa.worldPolarizationRate,
-    polarizationType: canon.entities.characters.runa.worldPolarizationType,
-    age: null,
-  },
-  {
-    id: "qi7",
-    name: canon.entities.characters.qi7.displayName,
-    number: "04",
-    identityNumber: canon.entities.characters.qi7.identityNumber,
-    polarization: canon.entities.characters.qi7.worldPolarizationRate,
-    polarizationType: canon.entities.characters.qi7.worldPolarizationType,
-    age: null,
-  },
-  {
-    id: "hina",
-    name: canon.entities.characters.hina.displayName,
-    number: "05",
-    identityNumber: canon.entities.characters.hina.identityNumber,
-    polarization: canon.entities.characters.hina.worldPolarizationRate,
-    polarizationType: canon.entities.characters.hina.worldPolarizationType,
-    age: null,
-  },
-  {
-    id: "kio",
-    name: canon.entities.characters.kio.displayName,
-    number: "06",
-    identityNumber: canon.entities.characters.kio.identityNumber,
-    polarization: canon.entities.characters.kio.worldPolarizationRate,
-    polarizationType: canon.entities.characters.kio.worldPolarizationType,
-    age: null,
-  },
-  {
-    id: "lucy",
-    name: canon.entities.characters.lucy.displayName,
-    number: "07",
-    identityNumber: canon.entities.characters.lucy.identityNumber,
-    polarization: canon.entities.characters.lucy.worldPolarizationRate,
-    polarizationType: canon.entities.characters.lucy.worldPolarizationType,
-    age: null,
-  },
-  {
-    id: "lucy-m",
-    name: canon.entities.characters["lucy-m"].displayName,
-    number: "08",
-    identityNumber: canon.entities.characters["lucy-m"].identityNumber,
-    polarization: canon.entities.characters["lucy-m"].worldPolarizationRate,
-    polarizationType: canon.entities.characters["lucy-m"].worldPolarizationType,
-    age: null,
-  },
-  {
-    id: "nono",
-    name: canon.entities.characters.nono.displayName,
-    number: "09",
-    identityNumber: canon.entities.characters.nono.identityNumber,
-    polarization: canon.entities.characters.nono.worldPolarizationRate,
-    polarizationType: canon.entities.characters.nono.worldPolarizationType,
-    age: null,
-  },
-] as const;
 const polarizationTypes = canon.worldPolarizationTypes as Array<{
   type: keyof HomeCopy["characters"]["worldTypeNames"];
   symbol: string;
 }>;
-const expressionSlots = [1, 2, 3, 4, 5, 6] as const;
 
-export type CharacterId = (typeof characters)[number]["id"];
+type Character = { id: CharacterId; name: string };
 type CharacterCopy = HomeCopy["characters"];
 type Dossier = CharacterCopy["dossiers"]["sovia"];
 type OriginalImage = {
@@ -114,30 +36,6 @@ type OriginalImage = {
   width: number;
   height: number;
 };
-
-function Portrait({
-  id,
-  name,
-  sizes,
-  src,
-}: {
-  src?: string;
-  id: CharacterId;
-  name: string;
-  sizes: string;
-}) {
-  return (
-    <span className="relative block h-full w-full overflow-hidden rounded-full bg-block theme-grid">
-      <Image
-        src={src ?? "/assets/characters/" + id + "_main.png"}
-        alt={name}
-        fill
-        sizes={sizes}
-        className="origin-top scale-[1.65] object-cover object-top"
-      />
-    </span>
-  );
-}
 
 function Fact({ label, value }: { label: string; value: string }) {
   return (
@@ -156,7 +54,7 @@ function CharacterFacts({
   copy,
   locale,
 }: {
-  character: (typeof characters)[number];
+  character: Character;
   dossier: Dossier;
   copy: CharacterCopy;
   locale: SiteLocale;
@@ -168,16 +66,19 @@ function CharacterFacts({
       ? labels.undisclosed
       : labels.unknown;
   const type = polarizationTypes.find(
-    (item) => item.type === character.polarizationType,
+    (item) => item.type === profile.worldPolarizationType,
   );
 
   return (
     <div className={styles.factGroups}>
       <section className={styles.factsCard}>
-        <h4>{copy.profileSections.basics}</h4>
+        <h3>{copy.profileSections.basics}</h3>
         <dl className={styles.quickFacts}>
           <Fact label={labels.gender} value={dossier.gender} />
-          <Fact label={labels.age} value={character.age ?? ageFallback} />
+          <Fact
+            label={labels.age}
+            value={profile.age === null ? ageFallback : String(profile.age)}
+          />
           <Fact label={labels.height} value={dossier.height} />
           <Fact label={labels.species} value={dossier.species} />
         </dl>
@@ -185,7 +86,7 @@ function CharacterFacts({
           <Fact label={labels.fullName} value={dossier.fullName} />
           <Fact
             label={labels.identityNumber}
-            value={character.identityNumber ?? labels.undisclosed}
+            value={profile.identityNumber ?? labels.undisclosed}
           />
           <Fact label={labels.nationality} value={dossier.nationality} />
           <Fact label={labels.residence} value={dossier.residence} />
@@ -193,7 +94,7 @@ function CharacterFacts({
         </dl>
       </section>
       <section className={styles.worldRecord}>
-        <h4>{copy.profileSections.world}</h4>
+        <h3>{copy.profileSections.world}</h3>
         <dl>
           <div>
             <dt>{labels.worldOrigin}</dt>
@@ -201,7 +102,7 @@ function CharacterFacts({
           </div>
           <div>
             <dt>{labels.worldPolarizationRate}</dt>
-            <dd>{character.polarization ?? labels.undisclosed}</dd>
+            <dd>{profile.worldPolarizationRate ?? labels.undisclosed}</dd>
           </div>
         </dl>
         <Link
@@ -241,16 +142,16 @@ function CharacterNotes({
       aria-labelledby="character-notes-heading"
     >
       <header className={styles.notesHeader}>
-        <h3 id="character-notes-heading">{copy.profileSections.daily}</h3>
+        <h2 id="character-notes-heading">{copy.profileSections.daily}</h2>
       </header>
       {isDraft && (
         <p className={styles.draftNote}>{copy.profileSections.draftNote}</p>
       )}
       <div className={styles.personalityRow}>
-        <h4>
+        <h3>
           {copy.labels.personality}
           {draftBadge("personality")}
-        </h4>
+        </h3>
         <ul>
           {dossier.personality.map((trait) => (
             <li key={trait}>{trait}</li>
@@ -259,27 +160,27 @@ function CharacterNotes({
       </div>
       <div className={styles.notesGrid}>
         <article className={styles.noteCard} data-kind="likes">
-          <h4>
+          <h3>
             <Heart size={18} aria-hidden="true" />
             {copy.labels.likes}
             {draftBadge("likes")}
-          </h4>
+          </h3>
           <p>{dossier.likes}</p>
         </article>
         <article className={styles.noteCard} data-kind="dislikes">
-          <h4>
+          <h3>
             <ThumbsDown size={18} aria-hidden="true" />
             {copy.labels.dislikes}
             {draftBadge("dislikes")}
-          </h4>
+          </h3>
           <p>{dossier.dislikes}</p>
         </article>
         <article className={styles.noteCard}>
-          <h4>
+          <h3>
             <Sparkles size={18} aria-hidden="true" />
             {copy.labels.strengths}
             {draftBadge("strengths")}
-          </h4>
+          </h3>
           <ul>
             {dossier.strengths.map((strength) => (
               <li key={strength}>{strength}</li>
@@ -287,11 +188,11 @@ function CharacterNotes({
           </ul>
         </article>
         <article className={styles.noteCard}>
-          <h4>
+          <h3>
             <Backpack size={18} aria-hidden="true" />
             {copy.labels.items}
             {draftBadge("items")}
-          </h4>
+          </h3>
           <ul>
             {dossier.items.map((item) => (
               <li key={item}>{item}</li>
@@ -307,78 +208,74 @@ function ExpressionCarousel({
   character,
   copy,
   onOpenOriginal,
-  artwork,
 }: {
-  artwork?: { src: string; width: number; height: number };
-  character: (typeof characters)[number];
+  character: Character;
   copy: CharacterCopy;
   onOpenOriginal: (image: OriginalImage) => void;
 }) {
   const [active, setActive] = useState(0);
-  const imagePath =
-    artwork?.src ?? "/assets/characters/" + character.id + "_emote.png";
-  const imageAlt = character.name + " — " + copy.views.emote;
-  const showExpression = (index: number) => setActive((index + 6) % 6);
+  const { expressionFrames, imageDimensions } =
+    canon.entities.characters[character.id];
+  const count = expressionFrames.length;
+  const previous = (active + count - 1) % count;
+  const next = (active + 1) % count;
+  const label = (index: number) =>
+    `${copy.views.emote} ${index + 1} / ${count}`;
+  const artwork = {
+    src: expressionFrames[active],
+    alt: `${character.name} — ${label(active)}`,
+    ...imageDimensions.expressions,
+  };
 
   return (
     <figure className={`${styles.galleryPanel} ${styles.expressionPanel}`}>
       <div className={styles.galleryHeading}>
         <span>03 / {copy.views.emote}</span>
         <span aria-live="polite">
-          {String(active + 1).padStart(2, "0")} / 06
+          {String(active + 1).padStart(2, "0")} /{" "}
+          {String(count).padStart(2, "0")}
         </span>
       </div>
-      <div
-        key={character.id + "-expression-" + active}
+      <Image
+        key={artwork.src}
+        src={artwork.src}
+        alt={artwork.alt}
+        width={artwork.width}
+        height={artwork.height}
         className={styles.expressionImage}
-        role="img"
-        aria-label={`${imageAlt} ${active + 1} / 6`}
-        style={{
-          aspectRatio: artwork
-            ? (artwork.width * 2) / (artwork.height * 3)
-            : undefined,
-          backgroundImage: `url("${imagePath}")`,
-          backgroundPosition: `${(active % 3) * 50}% ${Math.floor(active / 3) * 100}%`,
-        }}
+        unoptimized
       />
       <figcaption className={styles.galleryFooter}>
         <div className={styles.expressionControls}>
           <button
             type="button"
-            onClick={() => showExpression(active - 1)}
-            aria-label={`${copy.views.emote} ${((active + 5) % 6) + 1} / 6`}
+            onClick={() => setActive(previous)}
+            aria-label={label(previous)}
           >
             ←
           </button>
           <div className={styles.expressionDots}>
-            {expressionSlots.map((slot) => (
+            {expressionFrames.map((src, index) => (
               <button
-                key={slot}
+                key={src}
                 type="button"
-                onClick={() => showExpression(slot - 1)}
-                aria-label={`${copy.views.emote} ${slot} / 6`}
-                aria-current={active === slot - 1 ? "true" : undefined}
+                onClick={() => setActive(index)}
+                aria-label={label(index)}
+                aria-current={active === index ? "true" : undefined}
               />
             ))}
           </div>
           <button
             type="button"
-            onClick={() => showExpression(active + 1)}
-            aria-label={`${copy.views.emote} ${((active + 1) % 6) + 1} / 6`}
+            onClick={() => setActive(next)}
+            aria-label={label(next)}
           >
             →
           </button>
         </div>
         <button
           type="button"
-          onClick={() =>
-            onOpenOriginal({
-              src: imagePath,
-              alt: imageAlt,
-              width: artwork?.width ?? 1672,
-              height: artwork?.height ?? (character.id === "hina" ? 940 : 941),
-            })
-          }
+          onClick={() => onOpenOriginal(artwork)}
           className={styles.galleryOriginal}
         >
           {copy.openOriginal} ↗
@@ -408,18 +305,21 @@ export function CharactersPage({
     end: false,
   });
   const [original, setOriginal] = useState<OriginalImage | null>(null);
-  const localizedCharacters = characters.map((item) => ({
-    ...item,
-    name: getCharacterDisplayName(item.id, locale),
+  const localizedCharacters = characterIds.map((id, index) => ({
+    id,
+    number: String(index + 1).padStart(2, "0"),
+    name: getCharacterDisplayName(id, locale),
   }));
   const character =
     localizedCharacters.find((item) => item.id === selectedId) ??
     localizedCharacters[0];
   const dossier = copy.dossiers[character.id];
   const profile = canon.entities.characters[character.id];
-  const artwork = profile.images;
-  const imageDimensions =
-    "imageDimensions" in profile ? profile.imageDimensions : undefined;
+  const secondaryName =
+    dossier.fullName === character.name
+      ? profile.displayName
+      : dossier.fullName;
+  const { images: artwork, imageDimensions } = profile;
   const heroPath = artwork.hero;
 
   useEffect(() => {
@@ -484,23 +384,31 @@ export function CharactersPage({
   }, [original]);
 
   return (
-    <div className="space-y-10 sm:space-y-14">
+    <div
+      className={`${styles.characterPage} space-y-10 sm:space-y-14`}
+      style={
+        {
+          "--character-accent": characterAccents[character.id],
+        } as CSSProperties
+      }
+    >
       <section
         id="character-stage"
         aria-labelledby="active-character-heading"
         className={styles.showcase}
-        data-character={character.id}
       >
         <div className={styles.showcaseInner}>
           <header className={styles.showcaseTopline}>
-            <div>
-              <span className="meta">
-                {copy.eyebrow} / 01—{String(characters.length).padStart(2, "0")}
-              </span>
-              <h1>{copy.title}</h1>
-            </div>
+            <Link
+              href={getSiteLocalizedPath("/characters", locale)}
+              className={styles.archiveLink}
+            >
+              <ArrowLeft size={18} aria-hidden="true" />
+              {copy.title}
+            </Link>
             <span className={styles.showcaseIndex}>
-              {character.number} / {String(characters.length).padStart(2, "0")}
+              {character.number} /{" "}
+              {String(characterIds.length).padStart(2, "0")}
             </span>
           </header>
 
@@ -531,22 +439,9 @@ export function CharactersPage({
                     }
                   >
                     <span className={styles.selectorPortrait}>
-                      <Portrait
-                        id={item.id}
-                        name={
-                          item.id === character.id ? character.name : item.name
-                        }
-                        sizes="80px"
-                        src={
-                          item.id === character.id
-                            ? artwork.portrait
-                            : undefined
-                        }
-                      />
+                      <CharacterPortrait id={item.id} />
                     </span>
-                    <span>
-                      {item.id === character.id ? character.name : item.name}
-                    </span>
+                    <span>{item.name}</span>
                   </Link>
                 ))}
               </div>
@@ -558,7 +453,7 @@ export function CharactersPage({
               src={heroPath}
               alt={character.name + " — " + copy.views.hero}
               fill
-              sizes="(min-width: 1200px) 900px, (min-width: 768px) 70vw, 100vw"
+              sizes="(min-width: 1500px) 800px, (min-width: 901px) 52vw, (min-width: 720px) 672px, 100vw"
               className={styles.artworkImage}
               priority
             />
@@ -572,22 +467,23 @@ export function CharactersPage({
           >
             <div className={styles.infoKicker}>
               {copy.eyebrow} /{" "}
-              {character.identityNumber ?? copy.labels.undisclosed}
+              {profile.identityNumber ?? copy.labels.undisclosed}
             </div>
-            <h2 id="active-character-heading">{character.name}</h2>
-            <p className={styles.fullName}>
-              {character.id === "qi7" &&
-              (locale === "zh-CN" || locale === "zh-TW")
-                ? canon.entities.characters.qi7.displayName
-                : dossier.fullName}
-            </p>
+            <h1 id="active-character-heading">{character.name}</h1>
+            {secondaryName !== character.name && (
+              <p className={styles.fullName}>{secondaryName}</p>
+            )}
             {character.id === "runa" && (
               <span className={styles.nameType}>{copy.labels.nameType}</span>
             )}
-            {canon.entities.characters[character.id].quotes.length > 0 && (
+            {profile.quotes.length > 0 && (
               <blockquote>“{dossier.quote}”</blockquote>
             )}
-            <p className={styles.identity}>{dossier.identity}</p>
+            <p className={styles.identity}>
+              {dossier.identity === copy.labels.undisclosed &&
+                `${copy.labels.identity} · `}
+              {dossier.identity}
+            </p>
             <p className={styles.biography}>{dossier.biography}</p>
             <button
               type="button"
@@ -595,8 +491,7 @@ export function CharactersPage({
                 setOriginal({
                   src: heroPath,
                   alt: character.name + " — " + copy.views.hero,
-                  width: 1254,
-                  height: 1254,
+                  ...imageDimensions.hero,
                 })
               }
               className={styles.originalButton}
@@ -635,16 +530,7 @@ export function CharactersPage({
                 setOriginal({
                   src: artwork.portrait,
                   alt: character.name + " — " + copy.views.main,
-                  width:
-                    imageDimensions?.portrait.width ??
-                    (character.id === "hina" || character.id === "kio"
-                      ? 1024
-                      : 941),
-                  height:
-                    imageDimensions?.portrait.height ??
-                    (character.id === "hina" || character.id === "kio"
-                      ? 1536
-                      : 1672),
+                  ...imageDimensions.portrait,
                 })
               }
               className={styles.galleryOriginal}
@@ -658,7 +544,7 @@ export function CharactersPage({
             <span className="meta">
               {copy.eyebrow} / {character.number}
             </span>
-            <h3 id="character-dossier-heading">{character.name}</h3>
+            <h2 id="character-dossier-heading">{character.name}</h2>
             {dossier.signature && <p>“{dossier.signature}”</p>}
           </div>
           <CharacterFacts
@@ -677,7 +563,7 @@ export function CharactersPage({
       />
 
       <section className="space-y-8">
-        <div className={styles.gallery} data-character={character.id}>
+        <div className={styles.gallery}>
           <figure className={`${styles.galleryPanel} ${styles.outfitPanel}`}>
             <div className={styles.galleryHeading}>
               <span>02 / {copy.views.outfit}</span>
@@ -702,8 +588,7 @@ export function CharactersPage({
                   setOriginal({
                     src: artwork.outfits,
                     alt: character.name + " — " + copy.views.outfit,
-                    width: imageDimensions?.outfits.width ?? 1672,
-                    height: imageDimensions?.outfits.height ?? 941,
+                    ...imageDimensions.outfits,
                   })
                 }
                 className={styles.galleryOriginal}
@@ -714,11 +599,6 @@ export function CharactersPage({
           </figure>
           <ExpressionCarousel
             key={character.id}
-            artwork={
-              imageDimensions
-                ? { src: artwork.expressions, ...imageDimensions.expressions }
-                : undefined
-            }
             character={character}
             copy={copy}
             onOpenOriginal={setOriginal}
@@ -726,7 +606,7 @@ export function CharactersPage({
         </div>
 
         <div className="border-t-[3px] border-ink pt-6">
-          <h3 className="text-xl">{copy.labels.relationships}</h3>
+          <h2 className={styles.sectionTitle}>{copy.labels.relationships}</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {dossier.relationships.map((relationship) => {
               const related = localizedCharacters.find(
@@ -746,11 +626,7 @@ export function CharactersPage({
                   }
                 >
                   <span className="block h-16 w-16 shrink-0 rounded-full border-2 border-ink sm:h-20 sm:w-20">
-                    <Portrait
-                      id={related.id}
-                      name={related.name}
-                      sizes="80px"
-                    />
+                    <CharacterPortrait id={related.id} />
                   </span>
                   <span className="min-w-0">
                     <span className="block text-lg font-black uppercase">
@@ -768,7 +644,7 @@ export function CharactersPage({
 
         {(character.id === "sovia" || character.id === "qi7") && (
           <section className="border-t-[3px] border-ink pt-6">
-            <h3 className="text-xl">{copy.labels.relatedLinks}</h3>
+            <h2 className={styles.sectionTitle}>{copy.labels.relatedLinks}</h2>
             <div className="mt-4 grid gap-4 xl:grid-cols-2">
               <Link
                 href={getSiteLocalizedPath("/gallery/cosplay", locale)}

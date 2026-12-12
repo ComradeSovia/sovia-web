@@ -73,8 +73,8 @@ export function getHomeCards(
     route: {
       label: copy.characters.title,
       href: locale
-        ? getSiteLocalizedPath("/characters/sovia", locale)
-        : "/characters/sovia",
+        ? getSiteLocalizedPath("/characters", locale)
+        : "/characters",
     },
     links: [],
   };

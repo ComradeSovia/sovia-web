@@ -7,6 +7,7 @@ import {
   DEFAULT_SITE_LOCALE,
   matchSiteLocale,
 } from "@sovia/shared/i18n/site-locale";
+import { ContentUnavailable } from "@sovia/shared/ui/content-unavailable";
 import { loadAllMusicWorks, SoundClient } from "@sovia/sound";
 import { getSoundCopy } from "@sovia/sound/i18n/copy";
 import type { Metadata } from "next";
@@ -61,11 +62,15 @@ export default async function LocalizedSoundPage({
     redirect("/sound");
   }
 
+  const musicWorks = await loadAllMusicWorks();
+  if (!musicWorks)
+    return <ContentUnavailable copy={getSharedCopy(locale).unavailable} />;
+
   return (
     <SoundClient
       copy={getSoundCopy(locale)}
       locale={locale}
-      musicWorks={await loadAllMusicWorks()}
+      musicWorks={musicWorks}
     />
   );
 }

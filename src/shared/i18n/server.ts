@@ -1,4 +1,5 @@
 import { cookies, headers } from "next/headers";
+import { cache } from "react";
 import {
   DEFAULT_SITE_LOCALE,
   matchSiteLocale,
@@ -6,21 +7,23 @@ import {
 } from "./site-locale";
 import { SITE_LOCALE_HEADER } from "./site-routing";
 
-export async function getCurrentSiteLocale() {
-  const headerStore = await headers();
-  const requestLocale = headerStore.get(SITE_LOCALE_HEADER);
-  const matchedRequestLocale = requestLocale
-    ? matchSiteLocale(requestLocale)
-    : null;
+export const getCurrentSiteLocale = cache(
+  async function getCurrentSiteLocale() {
+    const headerStore = await headers();
+    const requestLocale = headerStore.get(SITE_LOCALE_HEADER);
+    const matchedRequestLocale = requestLocale
+      ? matchSiteLocale(requestLocale)
+      : null;
 
-  if (matchedRequestLocale) {
-    return matchedRequestLocale;
-  }
+    if (matchedRequestLocale) {
+      return matchedRequestLocale;
+    }
 
-  const cookieStore = await cookies();
-  const savedLocale = cookieStore.get(SITE_LOCALE_STORAGE_KEY)?.value;
+    const cookieStore = await cookies();
+    const savedLocale = cookieStore.get(SITE_LOCALE_STORAGE_KEY)?.value;
 
-  return savedLocale
-    ? (matchSiteLocale(savedLocale) ?? DEFAULT_SITE_LOCALE)
-    : DEFAULT_SITE_LOCALE;
-}
+    return savedLocale
+      ? (matchSiteLocale(savedLocale) ?? DEFAULT_SITE_LOCALE)
+      : DEFAULT_SITE_LOCALE;
+  },
+);

@@ -1,5 +1,12 @@
+.characterPage {
+  --character-ink: color-mix(
+    in srgb,
+    var(--character-accent) 60%,
+    rgb(var(--ink))
+  );
+}
+
 .showcase {
-  --scene-glow: 198 68 39;
   position: relative;
   isolation: isolate;
   width: 100vw;
@@ -10,25 +17,9 @@
   background:
     radial-gradient(
       ellipse at 38% 48%,
-      rgb(var(--scene-glow) / 0.14),
+      color-mix(in srgb, var(--character-accent) 16%, transparent),
       transparent 52%
     ), rgb(var(--paper));
-}
-
-.showcase[data-character="kata"] {
-  --scene-glow: 96 153 152;
-}
-.showcase[data-character="runa"] {
-  --scene-glow: 91 147 207;
-}
-.showcase[data-character="hina"] {
-  --scene-glow: 110 175 220;
-}
-.showcase[data-character="kio"] {
-  --scene-glow: 174 154 191;
-}
-.showcase[data-character="qi7"] {
-  --scene-glow: 136 106 184;
 }
 
 .showcase::before {
@@ -53,46 +44,48 @@
   mask-image: linear-gradient(90deg, black, transparent 82%);
 }
 
-.showcase::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent 43%,
-    rgb(var(--paper) / 0.12) 50%,
-    rgb(var(--paper) / 0.88) 65%,
-    rgb(var(--paper) / 0.98) 100%
-  );
-}
-
 .showcaseInner {
-  position: relative;
+  display: grid;
+  grid-template-columns: 6.75rem minmax(0, 1fr) min(34%, 30rem);
+  grid-template-rows: auto 1fr;
+  align-items: center;
+  column-gap: clamp(0.75rem, 1.6vw, 1.75rem);
   width: min(100%, 1500px);
-  min-height: clamp(42rem, 57vw, 53rem);
+  min-height: clamp(39rem, 53vw, 52rem);
   margin-inline: auto;
-  padding: 2.5rem clamp(1.25rem, 3vw, 3.5rem);
+  padding: 1.75rem clamp(1rem, 2.5vw, 2.75rem);
 }
 
 .showcaseTopline {
+  grid-area: 1 / 1 / 2 / -1;
   position: relative;
   z-index: 3;
   display: flex;
-  align-items: start;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.showcaseTopline h1 {
-  margin-top: 0.55rem;
+.archiveLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   color: rgb(var(--ink));
-  font-size: clamp(1.4rem, 2.2vw, 2rem);
-  letter-spacing: 0.04em;
+  font-size: 0.9rem;
+  font-weight: 850;
+  min-height: 2.75rem;
 }
 
-.showcaseTopline .meta,
+.archiveLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.archiveLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
 .showcaseIndex,
 .infoKicker {
   color: rgb(var(--ink) / 0.68);
@@ -107,39 +100,34 @@
 }
 
 .heroArtwork {
-  position: absolute;
-  z-index: 1;
-  inset: 3% 25% 0 8%;
+  grid-area: 1 / 2 / 3 / 3;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
   animation: sceneReveal 750ms cubic-bezier(0.2, 0.75, 0.2, 1) both;
 }
 
 .artworkImage {
   object-fit: contain;
-  object-position: center bottom;
-  filter: drop-shadow(0 2rem 2.5rem rgb(0 0 0 / 0.2));
+  filter: drop-shadow(0 1.5rem 1.75rem rgb(0 0 0 / 0.16));
 }
 
 .selector {
-  position: absolute;
-  z-index: 3;
-  top: 52%;
-  left: clamp(1.25rem, 3vw, 3.5rem);
-  width: 7.5rem;
+  grid-area: 2 / 1 / 3 / 2;
   min-width: 0;
-  transform: translateY(-50%);
 }
 
 .selectorScroll {
   --selector-mask-start: black;
   --selector-mask-end: black;
-  max-height: min(62dvh, 34rem);
+  max-height: min(65dvh, clamp(31rem, 45vw, 44rem));
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 1rem 0.75rem;
   scroll-padding: 1rem;
   scrollbar-width: thin;
-  scrollbar-color: rgb(var(--red) / 0.65) rgb(var(--ink) / 0.08);
+  scrollbar-color: var(--character-ink) rgb(var(--ink) / 0.08);
   mask-image: linear-gradient(
     to bottom,
     var(--selector-mask-start),
@@ -208,25 +196,23 @@
 .selectorLink:hover .selectorPortrait,
 .selectorLink:focus-visible .selectorPortrait,
 .selectorActive .selectorPortrait {
-  border-color: rgb(var(--red));
-  box-shadow: 0 0 0 5px rgb(var(--red) / 0.18);
+  border-color: var(--character-ink);
+  box-shadow: 0 0 0 5px
+    color-mix(in srgb, var(--character-ink) 18%, transparent);
 }
 
 .showcaseInfo {
-  position: absolute;
-  z-index: 3;
-  top: 54%;
-  right: clamp(1.25rem, 3vw, 3.5rem);
-  width: min(34%, 29rem);
-  transform: translateY(-50%);
+  grid-area: 1 / 3 / 3 / 4;
+  padding-block: 3rem;
+  overflow-wrap: anywhere;
   animation: infoReveal 550ms ease-out 100ms both;
 }
 
-.showcaseInfo h2 {
+.showcaseInfo h1 {
   margin-top: 0.8rem;
   color: rgb(var(--ink));
-  font-size: clamp(4rem, 7vw, 7.5rem);
-  line-height: 0.88;
+  font-size: clamp(3rem, 5.85vw, 5rem);
+  line-height: 1.06;
   letter-spacing: -0.055em;
 }
 
@@ -252,13 +238,14 @@
 .showcaseInfo blockquote {
   margin-block: clamp(1.4rem, 3vw, 2.5rem);
   padding-left: 1.15rem;
-  border-left: 3px solid rgb(var(--red));
+  border-left: 3px solid var(--character-ink);
   font-size: clamp(1.1rem, 1.55vw, 1.45rem);
   font-weight: 750;
   line-height: 1.5;
 }
 
 .identity {
+  margin-top: 1rem;
   font-size: 1rem;
   font-weight: 900;
 }
@@ -307,7 +294,7 @@
   gap: 1.5rem;
 }
 
-.dossierHeading h3 {
+.dossierHeading h2 {
   margin-top: 0.65rem;
   font-size: clamp(2.5rem, 4vw, 4.5rem);
   overflow-wrap: anywhere;
@@ -317,7 +304,7 @@
   max-width: 20rem;
   margin-top: 1.5rem;
   padding-left: 1rem;
-  border-left: 3px solid rgb(var(--red));
+  border-left: 3px solid var(--character-ink);
   font-size: 1.15rem;
   font-weight: 700;
 }
@@ -343,23 +330,7 @@
   padding-block: clamp(1rem, 3vw, 3rem);
   background: radial-gradient(
     ellipse at 45% 36%,
-    rgb(var(--red) / 0.06),
-    transparent 58%
-  );
-}
-
-.gallery[data-character="hina"] {
-  background: radial-gradient(
-    ellipse at 45% 36%,
-    rgb(110 175 220 / 0.12),
-    transparent 58%
-  );
-}
-
-.gallery[data-character="kio"] {
-  background: radial-gradient(
-    ellipse at 45% 36%,
-    rgb(174 154 191 / 0.12),
+    color-mix(in srgb, var(--character-accent) 10%, transparent),
     transparent 58%
   );
 }
@@ -405,14 +376,12 @@
   aspect-ratio: 2 / 3;
 }
 .outfitImage {
-  aspect-ratio: 1672 / 941;
+  aspect-ratio: 3 / 2;
 }
 
 .expressionImage {
   width: 100%;
-  aspect-ratio: 3344 / 2823;
-  background-repeat: no-repeat;
-  background-size: 300% 200%;
+  height: auto;
   animation: expressionReveal 260ms ease-out both;
 }
 
@@ -454,7 +423,7 @@
     background-color 180ms ease;
 }
 .expressionDots button[aria-current="true"] {
-  background: rgb(var(--red));
+  background: var(--character-ink);
   transform: scale(1.45);
 }
 .expressionDots button:focus-visible,
@@ -573,11 +542,11 @@
 @keyframes infoReveal {
   from {
     opacity: 0;
-    transform: translateY(calc(-50% + 18px));
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
-    transform: translateY(-50%);
+    transform: translateY(0);
   }
 }
 
@@ -599,32 +568,23 @@
   .relatedLinkImage {
     min-height: min(46vw, 18rem);
   }
-  .showcase::after {
-    display: none;
-  }
   .showcaseInner {
     display: flex;
     flex-direction: column;
+    align-items: stretch;
     min-height: 0;
     padding: 1.5rem clamp(1rem, 4vw, 2rem) 3rem;
   }
   .heroArtwork {
-    position: relative;
-    inset: auto;
     order: 1;
     align-self: center;
     width: min(100%, 42rem);
-    aspect-ratio: 1;
-    margin-top: -1.5rem;
+    margin-top: 0.25rem;
   }
   .selector {
-    position: relative;
-    top: auto;
-    left: auto;
     order: 2;
     align-self: center;
     width: min(100%, 42rem);
-    transform: none;
   }
   .selectorScroll {
     max-height: none;
@@ -651,17 +611,14 @@
     transform: translateY(-3px);
   }
   .showcaseInfo {
-    position: relative;
-    top: auto;
-    right: auto;
     order: 3;
     width: min(100%, 42rem);
     margin: 2.5rem auto 0;
-    transform: none;
+    padding-block: 0;
     animation: none;
   }
-  .showcaseInfo h2 {
-    font-size: clamp(4rem, 12vw, 6rem);
+  .showcaseInfo h1 {
+    font-size: clamp(2.6rem, 12vw, 5rem);
   }
   .dossierSection {
     grid-template-columns: 1fr;
@@ -682,9 +639,6 @@
   }
   .showcaseIndex {
     font-size: 0.58rem;
-  }
-  .heroArtwork {
-    margin-top: -0.75rem;
   }
   .selectorPortrait {
     width: 3.5rem;
@@ -736,8 +690,8 @@
   padding: clamp(1rem, 2vw, 1.5rem);
   background: rgb(var(--paper) / 0.65);
 }
-.factsCard > h4,
-.worldRecord > h4 {
+.factsCard > h3,
+.worldRecord > h3 {
   margin-bottom: 1rem;
   font-size: 0.75rem;
   font-weight: 900;
@@ -785,8 +739,8 @@
 }
 .worldRecord {
   padding: 1.25rem;
-  border-left: 3px solid rgb(var(--red));
-  background: rgb(var(--red) / 0.045);
+  border-left: 3px solid var(--character-ink);
+  background: color-mix(in srgb, var(--character-ink) 6%, transparent);
 }
 .worldRecord dl {
   display: grid;
@@ -824,8 +778,8 @@
   height: 1.7rem;
   padding-inline: 0.35rem;
   place-items: center;
-  background: rgb(var(--red));
-  color: rgb(var(--relief));
+  background: var(--character-accent);
+  color: #fff;
   font-weight: 900;
 }
 .characterNotes {
@@ -839,9 +793,11 @@
   flex-wrap: wrap;
   gap: 0.75rem;
 }
-.notesHeader h3 {
+.notesHeader h2,
+.sectionTitle {
   font-size: clamp(1.5rem, 2.5vw, 2rem);
   font-weight: 900;
+  line-height: 1.15;
 }
 .draftBadge {
   padding: 0.3rem 0.65rem;
@@ -866,7 +822,7 @@
   gap: 0.8rem 1.5rem;
   margin-block: 1.5rem;
 }
-.personalityRow h4 {
+.personalityRow h3 {
   font-size: 0.75rem;
   font-weight: 800;
 }
@@ -902,7 +858,7 @@
   background: rgb(var(--red) / 0.035);
   border-color: rgb(var(--red) / 0.2);
 }
-.noteCard h4 {
+.noteCard h3 {
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -910,9 +866,9 @@
   font-size: 0.8rem;
   font-weight: 800;
 }
-.noteCard h4 svg {
+.noteCard h3 svg {
   flex-shrink: 0;
-  color: rgb(var(--red));
+  color: var(--character-ink);
 }
 .noteCard p,
 .noteCard li {
@@ -950,7 +906,7 @@
   .noteCard {
     padding: 1rem;
   }
-  .noteCard h4 {
+  .noteCard h3 {
     margin-bottom: 0.65rem;
   }
   .worldRecord {
@@ -968,6 +924,6 @@
   line-height: 1.5;
   vertical-align: middle;
 }
-.noteCard h4 {
+.noteCard h3 {
   flex-wrap: wrap;
 }

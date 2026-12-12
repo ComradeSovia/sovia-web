@@ -1,181 +1,130 @@
 "use client";
 
 import {
-  DEFAULT_SITE_LOCALE,
-  matchSiteLocale,
   SITE_LOCALE_LABELS,
   SITE_LOCALE_STORAGE_KEY,
   SITE_LOCALES,
   type SiteLocale,
 } from "@sovia/shared/i18n/site-locale";
-import { getSiteLocalizedPath } from "@sovia/shared/i18n/site-routing";
+import {
+  getSiteLocalizedPath,
+  stripSiteLocaleFromPath,
+} from "@sovia/shared/i18n/site-routing";
+import { SOVIA_TEST_PATH } from "@sovia/sovia-test/i18n/config";
+import { getSoviaTestCanonicalPath } from "@sovia/sovia-test/i18n/routing";
 import { Check, ChevronDown, Languages } from "lucide-react";
-import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
-import type { LayoutCopy } from "../i18n/copy";
+import { useEffect, useId, useRef, useState } from "react";
 
-type SiteLanguageSwitcherProps = {
-  copy: LayoutCopy;
-  initialLocale: SiteLocale;
-};
-
-function getInitialLocale(serverLocale: SiteLocale) {
-  if (typeof window === "undefined") {
-    return serverLocale;
-  }
-
-  const savedLocale = window.localStorage.getItem(SITE_LOCALE_STORAGE_KEY);
-  const matchedSavedLocale = savedLocale ? matchSiteLocale(savedLocale) : null;
-
-  if (matchedSavedLocale) {
-    return matchedSavedLocale;
-  }
-
-  if (serverLocale !== DEFAULT_SITE_LOCALE) {
-    return serverLocale;
-  }
-
-  for (const language of window.navigator.languages) {
-    const matchedLocale = matchSiteLocale(language);
-
-    if (matchedLocale) {
-      return matchedLocale;
-    }
-  }
-
-  return DEFAULT_SITE_LOCALE;
-}
-
-function writeSiteLocaleCookie(locale: SiteLocale) {
-  // biome-ignore lint/suspicious/noDocumentCookie: This stores only the site UI language preference.
-  document.cookie = `${SITE_LOCALE_STORAGE_KEY}=${encodeURIComponent(locale)}; path=/; max-age=31536000; samesite=lax`;
+function languageHref(url: URL, locale: SiteLocale) {
+  const path = stripSiteLocaleFromPath(url.pathname);
+  const target =
+    path === SOVIA_TEST_PATH || path.startsWith(`${SOVIA_TEST_PATH}/`)
+      ? getSoviaTestCanonicalPath(path, locale)
+      : getSiteLocalizedPath(url.pathname, locale);
+  return target + url.search + url.hash;
 }
 
 export function SiteLanguageSwitcher({
-  copy,
-  initialLocale: serverLocale,
-}: SiteLanguageSwitcherProps) {
-  const pathname = usePathname();
-  const router = useRouter();
-  const searchParams = useSearchParams();
+  label,
+  locale,
+}: {
+  label: string;
+  locale: SiteLocale;
+}) {
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
-  const [locale, setLocale] = useState<SiteLocale>(serverLocale);
-  const [isOpen, setIsOpen] = useState(false);
-  const searchParamsString = searchParams.toString();
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const [currentUrl, setCurrentUrl] = useState<URL | null>(null);
 
-  const replaceLocaleUrl = useCallback(
-    (nextLocale: SiteLocale) => {
-      const nextSearchParams = new URLSearchParams(searchParamsString);
-      nextSearchParams.delete("lang");
-
-      const query = nextSearchParams.toString();
-      const nextPath = getSiteLocalizedPath(pathname, nextLocale);
-      router.replace(query ? `${nextPath}?${query}` : nextPath, {
-        scroll: false,
-      });
-    },
-    [pathname, router, searchParamsString],
-  );
-
-  const getLocaleHref = useCallback(
-    (nextLocale: SiteLocale) => {
-      const nextSearchParams = new URLSearchParams(searchParamsString);
-      nextSearchParams.delete("lang");
-
-      const query = nextSearchParams.toString();
-      const nextPath = getSiteLocalizedPath(pathname, nextLocale);
-
-      return query ? `${nextPath}?${query}` : nextPath;
-    },
-    [pathname, searchParamsString],
-  );
+  // The proxy resolves the URL and cookie before rendering. Stale storage must
+  // never redirect a visitor away from a shared link.
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(SITE_LOCALE_STORAGE_KEY, locale);
+    } catch {
+      // The URL remains usable if storage is disabled.
+    }
+  }, [locale]);
 
   useEffect(() => {
-    const nextLocale = getInitialLocale(serverLocale);
-    setLocale(nextLocale);
-    writeSiteLocaleCookie(nextLocale);
-    if (nextLocale !== serverLocale) {
-      replaceLocaleUrl(nextLocale);
-      router.refresh();
+    if (!currentUrl) return;
+    function closeOutside(event: Event) {
+      if (
+        event.target instanceof Node &&
+        !rootRef.current?.contains(event.target)
+      )
+        setCurrentUrl(null);
     }
-  }, [serverLocale, router, replaceLocaleUrl]);
-
-  useEffect(() => {
-    function closeOnOutsideClick(event: MouseEvent) {
-      if (!rootRef.current?.contains(event.target as Node)) {
-        setIsOpen(false);
-      }
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key !== "Escape") return;
+      setCurrentUrl(null);
+      buttonRef.current?.focus();
     }
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [currentUrl]);
 
-    document.addEventListener("mousedown", closeOnOutsideClick);
-    return () => document.removeEventListener("mousedown", closeOnOutsideClick);
-  }, []);
-
-  function updateLocale(nextLocale: SiteLocale) {
-    setLocale(nextLocale);
-    setIsOpen(false);
-    window.localStorage.setItem(SITE_LOCALE_STORAGE_KEY, nextLocale);
-    writeSiteLocaleCookie(nextLocale);
+  function toggle() {
+    if (currentUrl) {
+      setCurrentUrl(null);
+      return;
+    }
+    const url = new URL(window.location.href);
+    if (url.searchParams.has("lang")) url.searchParams.delete("lang");
+    setCurrentUrl(url);
   }
 
   return (
     <div className="relative shrink-0" ref={rootRef}>
       <button
-        aria-controls={menuId}
-        aria-expanded={isOpen}
-        aria-haspopup="listbox"
-        aria-label={copy.siteLanguage.label}
+        ref={buttonRef}
+        aria-controls={currentUrl ? menuId : undefined}
+        aria-expanded={!!currentUrl}
+        aria-label={`${label} · ${SITE_LOCALE_LABELS[locale]}`}
         className="site-language-toggle"
-        onClick={() => setIsOpen((current) => !current)}
+        onClick={toggle}
+        title={label}
         type="button"
       >
-        <Languages aria-hidden className="h-4 w-4" />
-        <span className="truncate text-left">{SITE_LOCALE_LABELS[locale]}</span>
-        <ChevronDown
-          aria-hidden
-          className={[
-            "h-4 w-4 transition-transform",
-            isOpen ? "rotate-180" : "",
-          ].join(" ")}
-        />
+        <Languages aria-hidden size={18} />
+        <span>{SITE_LOCALE_LABELS[locale]}</span>
+        <ChevronDown aria-hidden size={14} />
       </button>
-
-      {isOpen ? (
-        <div
-          className="absolute right-0 top-12 z-30 w-48 border-2 border-ink bg-paper p-1 text-[10px] font-black uppercase tracking-[0.08em] text-ink shadow-[6px_6px_0_rgb(var(--shadow))]"
+      {currentUrl && (
+        <nav
+          className="site-popover site-language-menu"
           id={menuId}
-          role="listbox"
+          aria-label={label}
         >
-          {SITE_LOCALES.map((availableLocale) => {
-            const isSelected = availableLocale === locale;
-
-            return (
-              <Link
-                aria-selected={isSelected}
-                className={[
-                  "grid w-full grid-cols-[1rem_1fr] items-center gap-2 px-2 py-2 text-left transition-colors",
-                  isSelected
-                    ? "bg-red text-relief"
-                    : "hover-bg-yellow hover-text-block",
-                ].join(" ")}
-                href={getLocaleHref(availableLocale)}
-                key={availableLocale}
-                onClick={() => updateLocale(availableLocale)}
-                role="option"
-              >
-                <span className="grid place-items-center">
-                  {isSelected ? (
-                    <Check aria-hidden className="h-3 w-3" />
-                  ) : null}
-                </span>
-                <span>{SITE_LOCALE_LABELS[availableLocale]}</span>
-              </Link>
-            );
-          })}
-        </div>
-      ) : null}
+          {SITE_LOCALES.map((option) => (
+            // Language prefixes rewrite to the same route. A document navigation
+            // also refreshes the root layout, its translations, fonts and html lang.
+            <a
+              key={option}
+              href={languageHref(currentUrl, option)}
+              lang={option}
+              hrefLang={option}
+              aria-current={option === locale ? "true" : undefined}
+              onClick={(event) => {
+                if (option === locale) {
+                  event.preventDefault();
+                  buttonRef.current?.focus();
+                }
+                setCurrentUrl(null);
+              }}
+            >
+              {SITE_LOCALE_LABELS[option]}
+              {option === locale && <Check aria-hidden size={16} />}
+            </a>
+          ))}
+        </nav>
+      )}
     </div>
   );
 }

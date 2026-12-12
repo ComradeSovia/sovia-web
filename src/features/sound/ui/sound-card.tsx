@@ -8,20 +8,24 @@ import { U2BThumbnail } from "./u2b-thumbnail";
 
 export function SoundCard({
   copy,
+  eager,
   locale,
   work,
 }: {
   copy: SoundCopy;
+  eager?: boolean;
   locale: SiteLocale;
   work: MusicWork;
 }) {
   if (!work.u2bId) return null;
 
   return (
-    <div className="card flex flex-col gap-4">
+    <article className="card [overflow-wrap:anywhere]">
       <U2BThumbnail
-        alt={`YouTube thumbnail for ${work.title}`}
+        alt={work.title}
         blurDataURL={work.thumbnailBlurDataUrl}
+        eager={eager}
+        unavailableLabel={copy.card.thumbnailUnavailable}
         u2bId={work.u2bId}
       />
 
@@ -37,7 +41,7 @@ export function SoundCard({
         {work.series && <div className="meta">{work.series}</div>}
       </div>
 
-      <div className="flex flex-wrap gap-3 pt-2">
+      <div className="mt-auto flex flex-wrap gap-2 pt-2">
         <Link
           href={getSiteLocalizedPath(`/sound/${work.path}`, locale)}
           className="btn-outline"
@@ -73,6 +77,6 @@ export function SoundCard({
           </a>
         ) : null}
       </div>
-    </div>
+    </article>
   );
 }

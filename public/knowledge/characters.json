@@ -1,6 +1,6 @@
 {
-  "version": "1.0.35",
-  "updatedAt": "2026-12-11",
+  "version": "1.0.36",
+  "updatedAt": "2026-12-12",
   "language": "en-US",
   "projectId": "https://sovia.work/#project",
   "creatorId": "https://sovia.work/en-US/creator#person",
@@ -83,8 +83,38 @@
       "images": {
         "hero": "/assets/characters/sovia_hero.png",
         "portrait": "/assets/characters/sovia_main.png",
-        "expressions": "/assets/characters/sovia_emote.png",
-        "outfits": "/assets/characters/sovia_outfit.png"
+        "outfits": "/assets/characters/sovia_outfit.png",
+        "avatar": "/assets/characters/sovia/avatar.webp"
+      },
+      "expressionFrames": [
+        "/assets/characters/sovia/expression-01.webp",
+        "/assets/characters/sovia/expression-02.webp",
+        "/assets/characters/sovia/expression-03.webp",
+        "/assets/characters/sovia/expression-04.webp",
+        "/assets/characters/sovia/expression-05.webp",
+        "/assets/characters/sovia/expression-06.webp"
+      ],
+      "imageDimensions": {
+        "hero": {
+          "width": 1254,
+          "height": 1254
+        },
+        "portrait": {
+          "width": 1728,
+          "height": 3072
+        },
+        "outfits": {
+          "width": 1672,
+          "height": 941
+        },
+        "avatar": {
+          "width": 1024,
+          "height": 1024
+        },
+        "expressions": {
+          "width": 1024,
+          "height": 1024
+        }
       },
       "relationships": [
         {
@@ -165,8 +195,38 @@
       "images": {
         "hero": "/assets/characters/kata_hero.png",
         "portrait": "/assets/characters/kata_main.png",
-        "expressions": "/assets/characters/kata_emote.png",
-        "outfits": "/assets/characters/kata_outfit.png"
+        "outfits": "/assets/characters/kata_outfit.png",
+        "avatar": "/assets/characters/kata/avatar.webp"
+      },
+      "expressionFrames": [
+        "/assets/characters/kata/expression-01.webp",
+        "/assets/characters/kata/expression-02.webp",
+        "/assets/characters/kata/expression-03.webp",
+        "/assets/characters/kata/expression-04.webp",
+        "/assets/characters/kata/expression-05.webp",
+        "/assets/characters/kata/expression-06.webp"
+      ],
+      "imageDimensions": {
+        "hero": {
+          "width": 1254,
+          "height": 1254
+        },
+        "portrait": {
+          "width": 1728,
+          "height": 3072
+        },
+        "outfits": {
+          "width": 1672,
+          "height": 941
+        },
+        "avatar": {
+          "width": 1024,
+          "height": 1024
+        },
+        "expressions": {
+          "width": 1024,
+          "height": 1024
+        }
       },
       "relationships": [
         {
@@ -240,8 +300,38 @@
       "images": {
         "hero": "/assets/characters/runa_hero.png",
         "portrait": "/assets/characters/runa_main.png",
-        "expressions": "/assets/characters/runa_emote.png",
-        "outfits": "/assets/characters/runa_outfit.png"
+        "outfits": "/assets/characters/runa_outfit.png",
+        "avatar": "/assets/characters/runa/avatar.webp"
+      },
+      "expressionFrames": [
+        "/assets/characters/runa/expression-01.webp",
+        "/assets/characters/runa/expression-02.webp",
+        "/assets/characters/runa/expression-03.webp",
+        "/assets/characters/runa/expression-04.webp",
+        "/assets/characters/runa/expression-05.webp",
+        "/assets/characters/runa/expression-06.webp"
+      ],
+      "imageDimensions": {
+        "hero": {
+          "width": 1254,
+          "height": 1254
+        },
+        "portrait": {
+          "width": 1728,
+          "height": 3072
+        },
+        "outfits": {
+          "width": 1672,
+          "height": 941
+        },
+        "avatar": {
+          "width": 1024,
+          "height": 1024
+        },
+        "expressions": {
+          "width": 1024,
+          "height": 1024
+        }
       },
       "relationships": [
         {
@@ -336,8 +426,38 @@
       "images": {
         "hero": "/assets/characters/qi7_hero.png",
         "portrait": "/assets/characters/qi7_main.png",
-        "expressions": "/assets/characters/qi7_emote.png",
-        "outfits": "/assets/characters/qi7_outfit.png"
+        "outfits": "/assets/characters/qi7_outfit.png",
+        "avatar": "/assets/characters/qi7/avatar.webp"
+      },
+      "expressionFrames": [
+        "/assets/characters/qi7/expression-01.webp",
+        "/assets/characters/qi7/expression-02.webp",
+        "/assets/characters/qi7/expression-03.webp",
+        "/assets/characters/qi7/expression-04.webp",
+        "/assets/characters/qi7/expression-05.webp",
+        "/assets/characters/qi7/expression-06.webp"
+      ],
+      "imageDimensions": {
+        "hero": {
+          "width": 1254,
+          "height": 1254
+        },
+        "portrait": {
+          "width": 1728,
+          "height": 3072
+        },
+        "outfits": {
+          "width": 1672,
+          "height": 941
+        },
+        "avatar": {
+          "width": 1024,
+          "height": 1024
+        },
+        "expressions": {
+          "width": 1024,
+          "height": 1024
+        }
       },
       "relationships": [
         {
@@ -416,8 +536,38 @@
       "images": {
         "hero": "/assets/characters/hina_hero.png",
         "portrait": "/assets/characters/hina_main.png",
-        "expressions": "/assets/characters/hina_emote.png",
-        "outfits": "/assets/characters/hina_outfit.png"
+        "outfits": "/assets/characters/hina_outfit.png",
+        "avatar": "/assets/characters/hina/avatar.webp"
+      },
+      "expressionFrames": [
+        "/assets/characters/hina/expression-01.webp",
+        "/assets/characters/hina/expression-02.webp",
+        "/assets/characters/hina/expression-03.webp",
+        "/assets/characters/hina/expression-04.webp",
+        "/assets/characters/hina/expression-05.webp",
+        "/assets/characters/hina/expression-06.webp"
+      ],
+      "imageDimensions": {
+        "hero": {
+          "width": 1254,
+          "height": 1254
+        },
+        "portrait": {
+          "width": 2048,
+          "height": 3072
+        },
+        "outfits": {
+          "width": 1672,
+          "height": 941
+        },
+        "avatar": {
+          "width": 1024,
+          "height": 1024
+        },
+        "expressions": {
+          "width": 1024,
+          "height": 1024
+        }
       },
       "relationships": [
         {
@@ -488,8 +638,38 @@
       "images": {
         "hero": "/assets/characters/kio_hero.png",
         "portrait": "/assets/characters/kio_main.png",
-        "expressions": "/assets/characters/kio_emote.png",
-        "outfits": "/assets/characters/kio_outfit.png"
+        "outfits": "/assets/characters/kio_outfit.png",
+        "avatar": "/assets/characters/kio/avatar.webp"
+      },
+      "expressionFrames": [
+        "/assets/characters/kio/expression-01.webp",
+        "/assets/characters/kio/expression-02.webp",
+        "/assets/characters/kio/expression-03.webp",
+        "/assets/characters/kio/expression-04.webp",
+        "/assets/characters/kio/expression-05.webp",
+        "/assets/characters/kio/expression-06.webp"
+      ],
+      "imageDimensions": {
+        "hero": {
+          "width": 1254,
+          "height": 1254
+        },
+        "portrait": {
+          "width": 2048,
+          "height": 3072
+        },
+        "outfits": {
+          "width": 1672,
+          "height": 941
+        },
+        "avatar": {
+          "width": 1024,
+          "height": 1024
+        },
+        "expressions": {
+          "width": 1024,
+          "height": 1024
+        }
       },
       "relationships": [
         {
@@ -580,9 +760,17 @@
       "images": {
         "hero": "/assets/characters/lucy_hero.png",
         "portrait": "/assets/characters/lucy_main.png",
-        "expressions": "/assets/characters/lucy_emote.png",
-        "outfits": "/assets/characters/lucy_outfit.png"
+        "outfits": "/assets/characters/lucy_outfit.png",
+        "avatar": "/assets/characters/lucy/avatar.webp"
       },
+      "expressionFrames": [
+        "/assets/characters/lucy/expression-01.webp",
+        "/assets/characters/lucy/expression-02.webp",
+        "/assets/characters/lucy/expression-03.webp",
+        "/assets/characters/lucy/expression-04.webp",
+        "/assets/characters/lucy/expression-05.webp",
+        "/assets/characters/lucy/expression-06.webp"
+      ],
       "relationships": [
         {
           "characterId": "kio",
@@ -603,16 +791,20 @@
           "height": 1254
         },
         "portrait": {
-          "width": 941,
-          "height": 1671
-        },
-        "expressions": {
-          "width": 1536,
-          "height": 1024
+          "width": 1728,
+          "height": 3072
         },
         "outfits": {
           "width": 1774,
           "height": 887
+        },
+        "avatar": {
+          "width": 1024,
+          "height": 1024
+        },
+        "expressions": {
+          "width": 1024,
+          "height": 1024
         }
       },
       "likes": [
@@ -675,9 +867,17 @@
       "images": {
         "hero": "/assets/characters/lucy-m_hero.png",
         "portrait": "/assets/characters/lucy-m_main.png",
-        "expressions": "/assets/characters/lucy-m_emote.png",
-        "outfits": "/assets/characters/lucy-m_outfit.png"
+        "outfits": "/assets/characters/lucy-m_outfit.png",
+        "avatar": "/assets/characters/lucy-m/avatar.webp"
       },
+      "expressionFrames": [
+        "/assets/characters/lucy-m/expression-01.webp",
+        "/assets/characters/lucy-m/expression-02.webp",
+        "/assets/characters/lucy-m/expression-03.webp",
+        "/assets/characters/lucy-m/expression-04.webp",
+        "/assets/characters/lucy-m/expression-05.webp",
+        "/assets/characters/lucy-m/expression-06.webp"
+      ],
       "relationships": [
         {
           "characterId": "kio",
@@ -698,16 +898,20 @@
           "height": 1254
         },
         "portrait": {
-          "width": 941,
-          "height": 1672
-        },
-        "expressions": {
-          "width": 1536,
-          "height": 1024
+          "width": 1728,
+          "height": 3072
         },
         "outfits": {
           "width": 1774,
           "height": 887
+        },
+        "avatar": {
+          "width": 1024,
+          "height": 1024
+        },
+        "expressions": {
+          "width": 1024,
+          "height": 1024
         }
       },
       "likes": [
@@ -770,24 +974,36 @@
       "images": {
         "hero": "/assets/characters/nono_hero.png",
         "portrait": "/assets/characters/nono_main.png",
-        "expressions": "/assets/characters/nono_emote.png",
-        "outfits": "/assets/characters/nono_outfit.png"
+        "outfits": "/assets/characters/nono_outfit.png",
+        "avatar": "/assets/characters/nono/avatar.webp"
       },
+      "expressionFrames": [
+        "/assets/characters/nono/expression-01.webp",
+        "/assets/characters/nono/expression-02.webp",
+        "/assets/characters/nono/expression-03.webp",
+        "/assets/characters/nono/expression-04.webp",
+        "/assets/characters/nono/expression-05.webp",
+        "/assets/characters/nono/expression-06.webp"
+      ],
       "imageDimensions": {
         "hero": {
           "width": 1254,
           "height": 1254
         },
         "portrait": {
-          "width": 1024,
-          "height": 1536
-        },
-        "expressions": {
-          "width": 1536,
-          "height": 1024
+          "width": 2048,
+          "height": 3072
         },
         "outfits": {
           "width": 1536,
+          "height": 1024
+        },
+        "avatar": {
+          "width": 1024,
+          "height": 1024
+        },
+        "expressions": {
+          "width": 1024,
           "height": 1024
         }
       },

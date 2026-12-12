@@ -5,13 +5,19 @@
     "openGraphDescription": "소비아 동지의 소비에트풍 애니 및 게임 음악 편곡을 둘러보세요."
   },
   "search": {
+    "empty": "검색 결과가 없습니다.",
     "placeholder": "곡, 작품, 아티스트, 설명 또는 플랫폼 ID 검색..."
   },
   "pagination": {
     "previous": "이전",
     "next": "다음"
   },
+  "detail": {
+    "description": "작품 소개",
+    "lyrics": "가사"
+  },
   "card": {
+    "thumbnailUnavailable": "표지를 표시할 수 없습니다",
     "adaptedFrom": "{{original}}에서 편곡",
     "originalWork": "원작",
     "details": "자세히 보기",

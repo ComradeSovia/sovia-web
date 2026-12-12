@@ -1,9 +1,17 @@
 "use client";
 
 import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  memo,
+  useDeferredValue,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import type { SoundCopy } from "../i18n/copy";
 import { filterMusic } from "../lib/filter-music";
 import type { MusicWork } from "../model/music";
@@ -11,6 +19,12 @@ import { SoundCard } from "./sound-card";
 
 const PAGE_SIZE = 50;
 const DEBOUNCE_DELAY = 300; // ms
+const ResultCard = memo(SoundCard);
+
+function parsePage(value: string | null) {
+  const page = Number(value);
+  return Number.isSafeInteger(page) && page > 0 ? page : 1;
+}
 
 export function SoundClient({
   copy,
@@ -24,11 +38,12 @@ export function SoundClient({
   const searchParams = useSearchParams();
 
   const urlQuery = searchParams.get("q") ?? "";
-  const urlPage = Math.max(1, Number(searchParams.get("page") ?? 1));
+  const urlPage = parsePage(searchParams.get("page"));
 
   const [inputValue, setInputValue] = useState(urlQuery);
   const [isComposing, setIsComposing] = useState(false);
-  const [page, setPage] = useState(urlPage);
+  const [requestedPage, setPage] = useState(urlPage);
+  const query = useDeferredValue(inputValue);
   const searchChangedByUser = useRef(false);
 
   // Keep local search state in sync with browser back/forward navigation.
@@ -43,7 +58,7 @@ export function SoundClient({
       const params = new URLSearchParams(window.location.search);
       searchChangedByUser.current = false;
       setInputValue(params.get("q") ?? "");
-      setPage(Math.max(1, Number(params.get("page") ?? 1)));
+      setPage(parsePage(params.get("page")));
     }
 
     window.addEventListener("popstate", syncFromBrowserHistory);
@@ -51,13 +66,12 @@ export function SoundClient({
   }, []);
 
   const filtered = useMemo(() => {
-    const matchedWorks = filterMusic(musicWorks, inputValue).filter((work) =>
-      Boolean(work.u2bId),
-    );
-    return inputValue.trim() ? matchedWorks : [...matchedWorks].reverse();
-  }, [inputValue, musicWorks]);
+    const matchedWorks = filterMusic(musicWorks, query);
+    return query.trim() ? matchedWorks : [...matchedWorks].reverse();
+  }, [query, musicWorks]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const page = Math.min(requestedPage, totalPages);
 
   const pageItems = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
@@ -114,28 +128,49 @@ export function SoundClient({
   }
 
   return (
-    <section className="space-y-10">
-      <div className="grid gap-5 border-[3px] border-ink bg-paper p-5 shadow-[10px_10px_0_rgb(var(--shadow))] md:grid-cols-[1fr_22rem] md:items-end">
-        <h1 className="text-5xl sm:text-6xl">{copy.page.title}</h1>
+    <section className="space-y-6 sm:space-y-8">
+      <header className="grid items-center gap-5 py-2 lg:grid-cols-[minmax(0,1fr)_minmax(22rem,44%)]">
+        <h1 className="text-[clamp(2rem,3.6vw,3.25rem)] leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere]">
+          {copy.page.title}
+        </h1>
 
-        <input
-          className="w-full border-[3px] border-ink bg-paper px-4 py-3 font-black uppercase tracking-[0.08em] text-ink placeholder:text-[rgb(var(--ink)/0.45)] shadow-[6px_6px_0_rgb(var(--red))] focus:outline-none focus:ring-4 focus:ring-[rgb(var(--yellow))]"
-          placeholder={copy.search.placeholder}
-          value={inputValue}
-          onCompositionEnd={() => setIsComposing(false)}
-          onCompositionStart={() => setIsComposing(true)}
-          onChange={(e) => {
-            searchChangedByUser.current = true;
-            setInputValue(e.target.value);
-            setPage(1);
-          }}
-        />
-      </div>
+        <label className="flex items-center gap-3 border-b border-[var(--design-rule)] py-3 focus-within:border-[var(--design-accent)]">
+          <Search aria-hidden="true" size={20} className="shrink-0" />
+          <input
+            type="search"
+            aria-label={copy.search.placeholder}
+            className="min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-[var(--design-muted)] focus:outline-none"
+            placeholder={copy.search.placeholder}
+            value={inputValue}
+            onCompositionEnd={() => setIsComposing(false)}
+            onCompositionStart={() => setIsComposing(true)}
+            onChange={(e) => {
+              searchChangedByUser.current = true;
+              setInputValue(e.target.value);
+              setPage(1);
+            }}
+          />
+        </label>
+      </header>
 
-      <div className="grid gap-8 md:grid-cols-2">
-        {pageItems.map((work) => (
-          <SoundCard copy={copy} key={work.path} locale={locale} work={work} />
+      <div
+        aria-busy={query !== inputValue}
+        className="grid gap-5 md:grid-cols-2 lg:gap-6"
+      >
+        {pageItems.map((work, index) => (
+          <ResultCard
+            copy={copy}
+            eager={index === 0}
+            key={work.path}
+            locale={locale}
+            work={work}
+          />
         ))}
+        {!pageItems.length && (
+          <output className="col-span-full py-10 text-center text-[var(--design-muted)]">
+            {copy.search.empty}
+          </output>
+        )}
       </div>
 
       {totalPages > 1 && (

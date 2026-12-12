@@ -1,0 +1,172 @@
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.5rem clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.heading h1 {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.heading a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.heading a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(0.9rem, 1.65vw, 1.5rem);
+}
+
+.roster li {
+  container-type: inline-size;
+}
+
+.entry {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 50cqw;
+  background: color-mix(in srgb, rgb(var(--paper)) 93%, rgb(var(--ink)));
+  transition: background-color 200ms ease;
+}
+
+.entry::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(rgb(255 255 255 / 0.12) 0.75px, transparent 1px) 0 0 / 5px
+    5px,
+    linear-gradient(145deg, transparent 48%, rgb(0 0 0 / 0.18)),
+    var(--character-accent);
+  clip-path: polygon(68% 0, 100% 0, 100% 100%, 51% 100%);
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 49%, black 57%);
+}
+
+.portrait {
+  position: absolute;
+  inset: 0 -2% 0 auto;
+  width: 53%;
+  transition: transform 320ms ease;
+  transform-origin: center 40%;
+}
+
+.portrait img {
+  object-fit: cover;
+  object-position: center top;
+}
+
+.caption {
+  width: 53%;
+  padding: 5.5cqw 0 5.5cqw 6cqw;
+}
+
+.index {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  color: rgb(var(--ink) / 0.72);
+  font-size: clamp(0.625rem, 3cqw, 0.8rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.index::before {
+  content: "";
+  width: 1.6em;
+  height: 0.3em;
+  background: color-mix(in srgb, var(--character-accent) 78%, rgb(var(--ink)));
+}
+
+.index span {
+  border-left: 1px solid rgb(var(--ink) / 0.32);
+  padding-left: 0.75em;
+}
+
+.caption h2 {
+  margin-block: 3.5cqw 2cqw;
+  font-size: clamp(1.5rem, 9.5cqw, 2.8rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-transform: none;
+  text-wrap: balance;
+}
+
+.caption h2:lang(ja) {
+  font-size: clamp(1.25rem, 8.4cqw, 2.6rem);
+  word-break: keep-all;
+}
+
+.caption p {
+  color: rgb(var(--ink) / 0.82);
+  font-size: clamp(0.75rem, 3.6cqw, 1rem);
+  font-weight: 550;
+  line-height: 1.5;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.caption p:lang(ko) {
+  word-break: keep-all;
+}
+
+.entry:focus-visible,
+.heading a:focus-visible {
+  outline: 2px solid rgb(var(--ink));
+  outline-offset: 4px;
+}
+
+.entry:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, var(--character-accent) 15%, rgb(var(--paper)));
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .entry:hover .portrait {
+    transform: scale(1.055);
+  }
+}
+
+@media (max-width: 1000px) {
+  .roster {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .roster {
+    grid-template-columns: 1fr;
+  }
+
+  .heading a {
+    font-size: 0.8rem;
+  }
+}

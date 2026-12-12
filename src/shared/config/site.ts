@@ -1,4 +1,4 @@
-import { getDefaultSharedCopy } from "../i18n/copy";
+import { getDefaultSharedCopy } from "../i18n/default-copy";
 
 const copy = getDefaultSharedCopy();
 

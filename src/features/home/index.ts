@@ -7,6 +7,7 @@ export {
   getSovietAnimePageMetadata,
 } from "./lib/metadata";
 export { AboutProjectPage, CreatorPage } from "./ui/about-pages";
+export { CharacterArchive } from "./ui/character-archive";
 export { CharactersPage } from "./ui/characters-page";
 export {
   ConstructivistArt,

@@ -6,13 +6,57 @@ import { getShareCard } from "./content";
 import { ShareCardDesign } from "./design";
 import { getShareCardFonts } from "./fonts";
 
-async function loadArtwork(path: string | undefined) {
+const heroSize = 564;
+let archiveArtwork: Promise<Buffer> | undefined;
+
+async function renderArchive(paths: string[]) {
+  const columns = Math.ceil(Math.sqrt(paths.length));
+  const cell = Math.floor(heroSize / columns);
+  const tiles = await Promise.all(
+    paths.map(async (path, index) => ({
+      input: await sharp(join(process.cwd(), "public", path))
+        .resize(cell, cell, { fit: "contain", background: "#00000000" })
+        .png()
+        .toBuffer(),
+      left: (index % columns) * cell,
+      top: Math.floor(index / columns) * cell,
+    })),
+  );
+  return sharp({
+    create: {
+      width: heroSize,
+      height: heroSize,
+      channels: 4,
+      background: "#00000000",
+    },
+  })
+    .composite(tiles)
+    .png()
+    .toBuffer();
+}
+
+async function loadArtwork(
+  path: string | string[] | undefined,
+  isCharacter: boolean,
+) {
   if (!path) return undefined;
   try {
-    const image = await sharp(join(process.cwd(), "public", path))
-      .resize(480, 480, { fit: "cover", position: "attention" })
-      .png()
-      .toBuffer();
+    if (Array.isArray(path)) {
+      // The roster is shared by all locales. Retry a failed render on the next request.
+      archiveArtwork ??= renderArchive(path).catch((error) => {
+        archiveArtwork = undefined;
+        throw error;
+      });
+      return `data:image/png;base64,${(await archiveArtwork).toString("base64")}`;
+    }
+    const source = sharp(join(process.cwd(), "public", path));
+    const resized = isCharacter
+      ? source.resize(heroSize, heroSize, {
+          fit: "contain",
+          background: "#00000000",
+        })
+      : source.resize(480, 480, { fit: "cover", position: "attention" });
+    const image = await resized.png().toBuffer();
     return `data:image/png;base64,${image.toString("base64")}`;
   } catch {
     return undefined;
@@ -27,7 +71,7 @@ export async function GET(request: Request) {
   if (!card) return new Response(null, { status: 404 });
 
   const [artwork, fonts] = await Promise.all([
-    loadArtwork(card.artwork),
+    loadArtwork(card.artwork, Boolean(card.characterAccent)),
     getShareCardFonts(locale, card.title),
   ]);
   return new ImageResponse(
@@ -37,6 +81,8 @@ export async function GET(request: Request) {
       language={locale}
       fontFamily={fonts.map((font) => font.name).join(", ")}
       artwork={artwork}
+      characterAccent={card.characterAccent}
+      isCharacterArchive={Array.isArray(card.artwork)}
     />,
     {
       ...SHARE_CARD_SIZE,

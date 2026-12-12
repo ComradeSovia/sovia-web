@@ -166,6 +166,7 @@
     "shareError": "分享失敗，可以複製下方邀請文案。"
   },
   "characters": {
+    "archiveDescription": "從跨維度廣播員蘇維雅到獨立遊戲開發者 Nono，翻閱《蘇維雅同志》的角色檔案，查看立繪、人物關係和各自的來源世界。",
     "homeCardDescription": "翻閱角色檔案與插畫，認識每位角色的故事和他們生活的世界。",
     "title": "角色介紹",
     "eyebrow": "角色檔案",
@@ -212,7 +213,7 @@
         "gender": "女",
         "languages": "俄語、日語",
         "nationality": "蘇聯",
-        "residence": "Troitsk, Moscow Oblast, USSR",
+        "residence": "蘇聯莫斯科州托羅伊茨克",
         "species": "人類",
         "identity": "科學城跨維度廣播員",
         "biography": "科學城跨維度廣播員，改編異世界傳來的音樂。",
@@ -245,7 +246,7 @@
         "gender": "女",
         "languages": "俄語、英語、法語",
         "nationality": "蘇聯",
-        "residence": "Troitsk, Moscow Oblast, USSR",
+        "residence": "蘇聯莫斯科州托羅伊茨克",
         "species": "人類",
         "identity": "科學城廣播事務監察員",
         "biography": "在發生跨維度共振傳遞事件後負責調查廣播事務異象的監察員。",

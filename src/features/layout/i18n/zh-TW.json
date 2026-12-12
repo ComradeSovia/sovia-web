@@ -1,7 +1,8 @@
 {
   "main": {
     "sectionLabel": "蘇維雅同志 / 中央頁面",
-    "signalLabel": "檔案 / 改革 / 信號"
+    "signalLabel": "檔案 / 改革 / 信號",
+    "skip": "跳至主要內容"
   },
   "footer": {
     "text": "蘇維雅・伊萬諾夫娜・菈波琪娃承擔全部責任。",
@@ -32,5 +33,9 @@
   },
   "siteLanguage": {
     "label": "網站語言"
+  },
+  "theme": {
+    "light": "切換為淺色模式",
+    "dark": "切換為深色模式"
   }
 }

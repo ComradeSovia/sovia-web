@@ -1,7 +1,8 @@
 {
   "main": {
     "sectionLabel": "소비아 동지 / 중앙 페이지",
-    "signalLabel": "아카이브 / 개혁 / 신호"
+    "signalLabel": "아카이브 / 개혁 / 신호",
+    "skip": "본문으로 건너뛰기"
   },
   "footer": {
     "text": "소비아 이바노브나 라보체바가 모든 책임을 집니다.",
@@ -32,5 +33,9 @@
   },
   "siteLanguage": {
     "label": "사이트 언어"
+  },
+  "theme": {
+    "light": "라이트 모드로 전환",
+    "dark": "다크 모드로 전환"
   }
 }

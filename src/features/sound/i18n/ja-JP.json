@@ -5,13 +5,19 @@
     "openGraphDescription": "ソヴィア同志によるソビエト風のアニメ・ゲーム音楽アレンジを閲覧できます。"
   },
   "search": {
+    "empty": "一致する作品が見つかりませんでした。",
     "placeholder": "曲名、作品、作者、説明、プラットフォーム ID を検索..."
   },
   "pagination": {
     "previous": "前へ",
     "next": "次へ"
   },
+  "detail": {
+    "description": "作品紹介",
+    "lyrics": "歌詞"
+  },
   "card": {
+    "thumbnailUnavailable": "ジャケットを表示できません",
     "adaptedFrom": "{{original}} よりアレンジ",
     "originalWork": "原作",
     "details": "詳細を見る",

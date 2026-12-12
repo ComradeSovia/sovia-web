@@ -9,6 +9,11 @@ import {
   getSiteLanguageAlternates,
   getSiteLocalizedPath,
 } from "@sovia/shared/i18n/site-routing";
+import {
+  characterIds,
+  getCharacterPath,
+} from "@sovia/shared/seo/character-path";
+import { getCharacterImageUrls } from "@sovia/shared/seo/schema";
 import { loadMusicIndex } from "@sovia/sound";
 import {
   DEFAULT_SOVIA_TEST_LOCALE,
@@ -25,6 +30,7 @@ import {
   SITE_TRAFFIC_PATH,
 } from "@/features/site-traffic/data";
 import { getPublicPlanSitemapEntries } from "@/features/song-plans/data";
+
 export const dynamic = "force-dynamic";
 
 const STATIC_PATHS = [
@@ -33,15 +39,7 @@ const STATIC_PATHS = [
   "/creator",
   WORLD_ORIGIN_PATH,
   OPEN_CULTURE_PATH,
-  "/characters/sovia",
-  "/characters/katya",
-  "/characters/runa",
-  "/characters/qi7",
-  "/characters/hina",
-  "/characters/kio",
-  "/characters/lucy",
-  "/characters/lucy-m",
-  "/characters/nono",
+  "/characters",
   "/gallery",
   "/gallery/cosplay",
   "/sound",
@@ -105,6 +103,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
+  const characterRoutes: MetadataRoute.Sitemap = characterIds.flatMap((id) => {
+    const path = getCharacterPath(id);
+    const images = getCharacterImageUrls(id);
+    return SITE_LOCALES.map((locale) => ({
+      url: absoluteUrl(getSiteLocalizedPath(path, locale)),
+      changeFrequency: "weekly" as const,
+      priority: 0.7,
+      images,
+      alternates: { languages: getAbsoluteSiteLanguageAlternates(path) },
+    }));
+  });
+
   const testCopy = getDefaultSoviaTestCopy();
   const testTypePaths = Object.keys(testCopy.types).map(
     (type) => `/lab/sovia-test/type/${type.toLowerCase()}`,
@@ -149,5 +159,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: { languages: getAbsoluteSiteLanguageAlternates(path) },
     }));
   });
-  return [...staticRoutes, ...soviaTestRoutes, ...workRoutes, ...planRoutes];
+  return [
+    ...staticRoutes,
+    ...characterRoutes,
+    ...soviaTestRoutes,
+    ...workRoutes,
+    ...planRoutes,
+  ];
 }

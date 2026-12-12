@@ -12,8 +12,8 @@ import { SITE_URL } from "@sovia/shared";
 import { getSharedCopy } from "@sovia/shared/i18n/copy";
 import { getCurrentSiteLocale } from "@sovia/shared/i18n/server";
 import { getSiteMetadataAlternates } from "@sovia/shared/i18n/site-routing";
-import { ContentLoading } from "@sovia/shared/ui/content-loading";
-import { type ReactNode, Suspense } from "react";
+import { UnavailableCopyProvider } from "@sovia/shared/i18n/unavailable-context";
+import type { ReactNode } from "react";
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getCurrentSiteLocale();
@@ -81,10 +81,10 @@ export default async function SiteLayout({
           locale={locale}
           sharedCopy={sharedCopy}
         />
-        <LayoutMain copy={layoutCopy}>
-          <Suspense fallback={<ContentLoading label={sharedCopy.loading} />}>
+        <LayoutMain>
+          <UnavailableCopyProvider copy={sharedCopy.unavailable}>
             {children}
-          </Suspense>
+          </UnavailableCopyProvider>
         </LayoutMain>
         <LayoutFooter locale={locale} sharedCopy={sharedCopy} />
       </div>

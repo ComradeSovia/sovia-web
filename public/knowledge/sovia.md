@@ -1,10 +1,10 @@
 # Comrade Sovia — Official Canon
 
-- Version: 1.0.35
-- Updated: 2026-12-11
+- Version: 1.0.36
+- Updated: 2026-12-12
 - Language: en-US
 
-This document is generated from `data/canon/sovia.json`. The JSON source is authoritative for the facts below.
+These profiles and the [public entity records](https://sovia.work/knowledge/entities.json) are generated from the official source, `data/canon/sovia.json`.
 
 ## Three distinct entities
 
@@ -33,10 +33,13 @@ The +i direction describes a world of origin. A character’s identity is record
 
 ## Official character profiles
 
+[Character directory](https://sovia.work/en-US/characters)
+
 ### Sovia — Sovia Rabocheva
 
+- [Sovia](https://sovia.work/en-US/characters/sovia) · [Sovia (JSON)](https://sovia.work/knowledge/characters/sovia.json)
+- Localized profiles: [Совия (ru-RU)](https://sovia.work/ru-RU/characters/sovia) · [ソヴィア (ja-JP)](https://sovia.work/ja-JP/characters/sovia) · [소비아 (ko-KR)](https://sovia.work/ko-KR/characters/sovia) · [苏维雅 (zh-CN)](https://sovia.work/zh-CN/characters/sovia) · [蘇維雅 (zh-TW)](https://sovia.work/zh-TW/characters/sovia)
 - @id: https://sovia.work/en-US/characters/sovia#character
-- Official page: https://sovia.work/en-US/characters/sovia
 - Native name: Совия Ивановна Рабочева
 - Identity number: IV-ТР № 652373
 - Role: Interdimensional broadcaster in the science city
@@ -59,12 +62,14 @@ The +i direction describes a world of origin. A character’s identity is record
 - Biography: An interdimensional broadcaster in the science city who arranges music received from other worlds.
 - Summary: Fictional interdimensional broadcaster in the Soviet scientific town of Troitsk who reinterprets music received from other worlds.
 - Relationships: Katya — Katya is like an older sister to Sovia and is also a leader at the Academy of Sciences.; Runa — Sovia and the in-universe Runa seem able to sense each other.; Qi-7 — Qi-7 found Sovia interesting and began imitating her.
-- Artwork: https://sovia.work/assets/characters/sovia_main.png
+- Artwork: [Hero](https://sovia.work/assets/characters/sovia_hero.png) · [Portrait](https://sovia.work/assets/characters/sovia_main.png) · [Outfits](https://sovia.work/assets/characters/sovia_outfit.png) · [Avatar](https://sovia.work/assets/characters/sovia/avatar.webp)
+- Expressions: [1](https://sovia.work/assets/characters/sovia/expression-01.webp) · [2](https://sovia.work/assets/characters/sovia/expression-02.webp) · [3](https://sovia.work/assets/characters/sovia/expression-03.webp) · [4](https://sovia.work/assets/characters/sovia/expression-04.webp) · [5](https://sovia.work/assets/characters/sovia/expression-05.webp) · [6](https://sovia.work/assets/characters/sovia/expression-06.webp)
 
-### Katya — Katya
+### Katya
 
+- [Katya](https://sovia.work/en-US/characters/katya) · [Katya (JSON)](https://sovia.work/knowledge/characters/katya.json)
+- Localized profiles: [Катя (ru-RU)](https://sovia.work/ru-RU/characters/katya) · [カーチャ (ja-JP)](https://sovia.work/ja-JP/characters/katya) · [카탸 (ko-KR)](https://sovia.work/ko-KR/characters/katya) · [尕缇娅 (zh-CN)](https://sovia.work/zh-CN/characters/katya) · [尕緹婭 (zh-TW)](https://sovia.work/zh-TW/characters/katya)
 - @id: https://sovia.work/en-US/characters/kata#character
-- Official page: https://sovia.work/en-US/characters/katya
 - Native name: Катя Глебовна Белгина
 - Identity number: IV-МЮ № 778996
 - Role: Broadcast affairs inspector in the science city
@@ -87,12 +92,14 @@ The +i direction describes a world of origin. A character’s identity is record
 - Biography: An inspector assigned to investigate broadcast anomalies after an interdimensional resonance transmission.
 - Summary: Fictional broadcast affairs inspector assigned to investigate anomalies after an interdimensional resonance transmission.
 - Relationships: Sovia — Katya treats Sovia like a little sister and cared for her when Sovia first arrived in the science city.
-- Artwork: https://sovia.work/assets/characters/kata_main.png
+- Artwork: [Hero](https://sovia.work/assets/characters/kata_hero.png) · [Portrait](https://sovia.work/assets/characters/kata_main.png) · [Outfits](https://sovia.work/assets/characters/kata_outfit.png) · [Avatar](https://sovia.work/assets/characters/kata/avatar.webp)
+- Expressions: [1](https://sovia.work/assets/characters/kata/expression-01.webp) · [2](https://sovia.work/assets/characters/kata/expression-02.webp) · [3](https://sovia.work/assets/characters/kata/expression-03.webp) · [4](https://sovia.work/assets/characters/kata/expression-04.webp) · [5](https://sovia.work/assets/characters/kata/expression-05.webp) · [6](https://sovia.work/assets/characters/kata/expression-06.webp)
 
 ### Runa — Mikazuki Runa
 
+- [Runa](https://sovia.work/en-US/characters/runa) · [Runa (JSON)](https://sovia.work/knowledge/characters/runa.json)
+- Localized profiles: [Руна (ru-RU)](https://sovia.work/ru-RU/characters/runa) · [ルナ (ja-JP)](https://sovia.work/ja-JP/characters/runa) · [루나 (ko-KR)](https://sovia.work/ko-KR/characters/runa) · [月菜 (zh-CN)](https://sovia.work/zh-CN/characters/runa) · [月菜 (zh-TW)](https://sovia.work/zh-TW/characters/runa)
 - @id: https://sovia.work/en-US/characters/runa#character
-- Official page: https://sovia.work/en-US/characters/runa
 - Native name: 三日月ルナ
 - Identity number: 0-ГР № 000026
 - Role: Student
@@ -115,12 +122,14 @@ The +i direction describes a world of origin. A character’s identity is record
 - Biography: Ordinary classes, part-time work, meals, sleep, and a little singing. She also helps Sovia carry her voice into your world.
 - Summary: The in-universe Runa helps Sovia carry her voice into the audience's world. This profile describes her role in the story, not the real-world creator's biography.
 - Relationships: Sovia — The in-universe Runa and Sovia seem able to sense each other.; Qi-7 — Runa met Qi-7 in a game dungeon, and they became good friends afterward.; Hina — Hina is Runa’s younger sister.; Kio — Runa and Kio are comrades-in-arms in Eorzea.; Lucy F — Runa borrowed a graphics card from Lucy F for video production and envies Lucy F’s high-performance computer.; Lucy M — Runa borrowed a graphics card from Lucy M for video production and envies Lucy M’s high-performance computer.; Nono — Runa met Nono through Kio.
-- Artwork: https://sovia.work/assets/characters/runa_main.png
+- Artwork: [Hero](https://sovia.work/assets/characters/runa_hero.png) · [Portrait](https://sovia.work/assets/characters/runa_main.png) · [Outfits](https://sovia.work/assets/characters/runa_outfit.png) · [Avatar](https://sovia.work/assets/characters/runa/avatar.webp)
+- Expressions: [1](https://sovia.work/assets/characters/runa/expression-01.webp) · [2](https://sovia.work/assets/characters/runa/expression-02.webp) · [3](https://sovia.work/assets/characters/runa/expression-03.webp) · [4](https://sovia.work/assets/characters/runa/expression-04.webp) · [5](https://sovia.work/assets/characters/runa/expression-05.webp) · [6](https://sovia.work/assets/characters/runa/expression-06.webp)
 
-### Qi-7 — Qi-7
+### Qi-7
 
+- [Qi-7](https://sovia.work/en-US/characters/qi7) · [Qi-7 (JSON)](https://sovia.work/knowledge/characters/qi7.json)
+- Localized profiles: [Qi-7 (ru-RU)](https://sovia.work/ru-RU/characters/qi7) · [Qi-7 (ja-JP)](https://sovia.work/ja-JP/characters/qi7) · [Qi-7 (ko-KR)](https://sovia.work/ko-KR/characters/qi7) · [亓绛 (zh-CN)](https://sovia.work/zh-CN/characters/qi7) · [亓絳 (zh-TW)](https://sovia.work/zh-TW/characters/qi7)
 - @id: https://sovia.work/en-US/characters/qi7#character
-- Official page: https://sovia.work/en-US/characters/qi7
 - Native name: 亓绛
 - Identity number: 1-КТ № 001007
 - Role: Mimetic records officer in the science city
@@ -143,12 +152,14 @@ The +i direction describes a world of origin. A character’s identity is record
 - Biography: Qi-7 can imitate appearance, voice, and personality with high precision, and record and reproduce a target's behavioral traits.
 - Summary: A bionic person with highly precise abilities to imitate appearance, voice, and personality, and to record and reproduce a target's behavioral traits.
 - Relationships: Sovia — Qi-7 found Sovia interesting and began imitating her.; Runa — Qi-7 met Runa in a game dungeon, and they became good friends afterward.; Kio — Qi-7 and Kio are comrades-in-arms in Eorzea.
-- Artwork: https://sovia.work/assets/characters/qi7_main.png
+- Artwork: [Hero](https://sovia.work/assets/characters/qi7_hero.png) · [Portrait](https://sovia.work/assets/characters/qi7_main.png) · [Outfits](https://sovia.work/assets/characters/qi7_outfit.png) · [Avatar](https://sovia.work/assets/characters/qi7/avatar.webp)
+- Expressions: [1](https://sovia.work/assets/characters/qi7/expression-01.webp) · [2](https://sovia.work/assets/characters/qi7/expression-02.webp) · [3](https://sovia.work/assets/characters/qi7/expression-03.webp) · [4](https://sovia.work/assets/characters/qi7/expression-04.webp) · [5](https://sovia.work/assets/characters/qi7/expression-05.webp) · [6](https://sovia.work/assets/characters/qi7/expression-06.webp)
 
 ### Hina — Mikazuki Hina
 
+- [Hina](https://sovia.work/en-US/characters/hina) · [Hina (JSON)](https://sovia.work/knowledge/characters/hina.json)
+- Localized profiles: [Хина (ru-RU)](https://sovia.work/ru-RU/characters/hina) · [ヒナ (ja-JP)](https://sovia.work/ja-JP/characters/hina) · [히나 (ko-KR)](https://sovia.work/ko-KR/characters/hina) · [阳菜 (zh-CN)](https://sovia.work/zh-CN/characters/hina) · [陽菜 (zh-TW)](https://sovia.work/zh-TW/characters/hina)
 - @id: https://sovia.work/en-US/characters/hina#character
-- Official page: https://sovia.work/en-US/characters/hina
 - Native name: 三日月陽菜
 - Identity number: 0-ГР № 001121
 - Role: Student
@@ -171,12 +182,14 @@ The +i direction describes a world of origin. A character’s identity is record
 - Biography: An energetic younger sister who loves sports, swimming and music!
 - Summary: Mikazuki Hina (三日月陽菜) is Runa’s energetic younger sister, a student and swimming athlete who loves sports and music.
 - Relationships: Runa — Runa is Hina’s older sister.
-- Artwork: https://sovia.work/assets/characters/hina_main.png
+- Artwork: [Hero](https://sovia.work/assets/characters/hina_hero.png) · [Portrait](https://sovia.work/assets/characters/hina_main.png) · [Outfits](https://sovia.work/assets/characters/hina_outfit.png) · [Avatar](https://sovia.work/assets/characters/hina/avatar.webp)
+- Expressions: [1](https://sovia.work/assets/characters/hina/expression-01.webp) · [2](https://sovia.work/assets/characters/hina/expression-02.webp) · [3](https://sovia.work/assets/characters/hina/expression-03.webp) · [4](https://sovia.work/assets/characters/hina/expression-04.webp) · [5](https://sovia.work/assets/characters/hina/expression-05.webp) · [6](https://sovia.work/assets/characters/hina/expression-06.webp)
 
-### Kio — Kio
+### Kio
 
+- [Kio](https://sovia.work/en-US/characters/kio) · [Kio (JSON)](https://sovia.work/knowledge/characters/kio.json)
+- Localized profiles: [Кио (ru-RU)](https://sovia.work/ru-RU/characters/kio) · [キオ (ja-JP)](https://sovia.work/ja-JP/characters/kio) · [키오 (ko-KR)](https://sovia.work/ko-KR/characters/kio) · [球球 (zh-CN)](https://sovia.work/zh-CN/characters/kio) · [球球 (zh-TW)](https://sovia.work/zh-TW/characters/kio)
 - @id: https://sovia.work/en-US/characters/kio#character
-- Official page: https://sovia.work/en-US/characters/kio
 - Native name: Kio
 - Identity number: 1-ГР № 000222
 - Role: Server maintenance repair worker
@@ -199,12 +212,14 @@ The +i direction describes a world of origin. A character’s identity is record
 - Biography: A repair worker who helps maintain the website’s servers. Kio is comrades-in-arms with Runa and Qi-7 in Eorzea.
 - Summary: A fictional Nekot repair worker living in Germany who helps maintain the website’s servers and fights alongside Runa and Qi-7 in Eorzea.
 - Relationships: Runa — Kio and Runa are comrades-in-arms in Eorzea.; Qi-7 — Kio and Qi-7 are comrades-in-arms in Eorzea.; Lucy F — Kio and Lucy F are friends and comrades-in-arms in the Nexus.; Lucy M — Kio and Lucy M are friends and comrades-in-arms in the Nexus.; Nono — Kio introduced Nono to Runa.
-- Artwork: https://sovia.work/assets/characters/kio_main.png
+- Artwork: [Hero](https://sovia.work/assets/characters/kio_hero.png) · [Portrait](https://sovia.work/assets/characters/kio_main.png) · [Outfits](https://sovia.work/assets/characters/kio_outfit.png) · [Avatar](https://sovia.work/assets/characters/kio/avatar.webp)
+- Expressions: [1](https://sovia.work/assets/characters/kio/expression-01.webp) · [2](https://sovia.work/assets/characters/kio/expression-02.webp) · [3](https://sovia.work/assets/characters/kio/expression-03.webp) · [4](https://sovia.work/assets/characters/kio/expression-04.webp) · [5](https://sovia.work/assets/characters/kio/expression-05.webp) · [6](https://sovia.work/assets/characters/kio/expression-06.webp)
 
-### Lucy F — Lucy F
+### Lucy F
 
+- [Lucy F](https://sovia.work/en-US/characters/lucy) · [Lucy F (JSON)](https://sovia.work/knowledge/characters/lucy.json)
+- Localized profiles: [Люси F (ru-RU)](https://sovia.work/ru-RU/characters/lucy) · [ルーシー F (ja-JP)](https://sovia.work/ja-JP/characters/lucy) · [루시 F (ko-KR)](https://sovia.work/ko-KR/characters/lucy) · [露西 F (zh-CN)](https://sovia.work/zh-CN/characters/lucy) · [露西 F (zh-TW)](https://sovia.work/zh-TW/characters/lucy)
 - @id: https://sovia.work/en-US/characters/lucy#character
-- Official page: https://sovia.work/en-US/characters/lucy
 - Native name: 露西 F
 - Identity number: 1-КТ № 000777
 - Role: Undisclosed
@@ -227,12 +242,14 @@ The +i direction describes a world of origin. A character’s identity is record
 - Biography: Lucy F and Lucy M are twins. Kio’s friend and comrade-in-arms in the Nexus. Lucy F owns a high-performance computer that makes Runa very envious, and lent Runa a graphics card for video production.
 - Summary: A female android living in the Netherlands, a friend of Kio and his comrade-in-arms in the Nexus, who lent Runa a graphics card for video production. Lucy M is her twin.
 - Relationships: Kio — Lucy F and Kio are friends and comrades-in-arms in the Nexus.; Runa — Lucy F lent Runa a graphics card for video production. Runa envies Lucy F’s high-performance computer.; Lucy M — Lucy F and Lucy M are twins.
-- Artwork: https://sovia.work/assets/characters/lucy_main.png
+- Artwork: [Hero](https://sovia.work/assets/characters/lucy_hero.png) · [Portrait](https://sovia.work/assets/characters/lucy_main.png) · [Outfits](https://sovia.work/assets/characters/lucy_outfit.png) · [Avatar](https://sovia.work/assets/characters/lucy/avatar.webp)
+- Expressions: [1](https://sovia.work/assets/characters/lucy/expression-01.webp) · [2](https://sovia.work/assets/characters/lucy/expression-02.webp) · [3](https://sovia.work/assets/characters/lucy/expression-03.webp) · [4](https://sovia.work/assets/characters/lucy/expression-04.webp) · [5](https://sovia.work/assets/characters/lucy/expression-05.webp) · [6](https://sovia.work/assets/characters/lucy/expression-06.webp)
 
-### Lucy M — Lucy M
+### Lucy M
 
+- [Lucy M](https://sovia.work/en-US/characters/lucy-m) · [Lucy M (JSON)](https://sovia.work/knowledge/characters/lucy-m.json)
+- Localized profiles: [Люси M (ru-RU)](https://sovia.work/ru-RU/characters/lucy-m) · [ルーシー M (ja-JP)](https://sovia.work/ja-JP/characters/lucy-m) · [루시 M (ko-KR)](https://sovia.work/ko-KR/characters/lucy-m) · [露西 M (zh-CN)](https://sovia.work/zh-CN/characters/lucy-m) · [露西 M (zh-TW)](https://sovia.work/zh-TW/characters/lucy-m)
 - @id: https://sovia.work/en-US/characters/lucy-m#character
-- Official page: https://sovia.work/en-US/characters/lucy-m
 - Native name: 露西 M
 - Identity number: 1-КТ № 000666
 - Role: Undisclosed
@@ -255,12 +272,14 @@ The +i direction describes a world of origin. A character’s identity is record
 - Biography: Lucy M and Lucy F are twins. Kio’s friend and comrade-in-arms in the Nexus. Lucy M owns a high-performance computer that makes Runa very envious, and lent Runa a graphics card for video production.
 - Summary: A male android living in the Netherlands, a friend of Kio and his comrade-in-arms in the Nexus, who lent Runa a graphics card for video production. Lucy F is his twin.
 - Relationships: Kio — Lucy M and Kio are friends and comrades-in-arms in the Nexus.; Runa — Lucy M lent Runa a graphics card for video production. Runa envies Lucy M’s high-performance computer.; Lucy F — Lucy M and Lucy F are twins.
-- Artwork: https://sovia.work/assets/characters/lucy-m_main.png
+- Artwork: [Hero](https://sovia.work/assets/characters/lucy-m_hero.png) · [Portrait](https://sovia.work/assets/characters/lucy-m_main.png) · [Outfits](https://sovia.work/assets/characters/lucy-m_outfit.png) · [Avatar](https://sovia.work/assets/characters/lucy-m/avatar.webp)
+- Expressions: [1](https://sovia.work/assets/characters/lucy-m/expression-01.webp) · [2](https://sovia.work/assets/characters/lucy-m/expression-02.webp) · [3](https://sovia.work/assets/characters/lucy-m/expression-03.webp) · [4](https://sovia.work/assets/characters/lucy-m/expression-04.webp) · [5](https://sovia.work/assets/characters/lucy-m/expression-05.webp) · [6](https://sovia.work/assets/characters/lucy-m/expression-06.webp)
 
-### Nono — Nono
+### Nono
 
+- [Nono](https://sovia.work/en-US/characters/nono) · [Nono (JSON)](https://sovia.work/knowledge/characters/nono.json)
+- Localized profiles: [Ноно (ru-RU)](https://sovia.work/ru-RU/characters/nono) · [ノノ (ja-JP)](https://sovia.work/ja-JP/characters/nono) · [노노 (ko-KR)](https://sovia.work/ko-KR/characters/nono) · [Nono (zh-CN)](https://sovia.work/zh-CN/characters/nono) · [Nono (zh-TW)](https://sovia.work/zh-TW/characters/nono)
 - @id: https://sovia.work/en-US/characters/nono#character
-- Official page: https://sovia.work/en-US/characters/nono
 - Native name: Nono
 - Identity number: 1-ШЭ № 880707
 - Role: University student · Indie game developer
@@ -283,7 +302,8 @@ The +i direction describes a world of origin. A character’s identity is record
 - Biography: The station’s records list Nono as a university student and indie game developer in Shenzhen. Kio introduced her to Runa. She lights up at the mention of making games, though Sovia’s songs don’t seem to catch her ear.
 - Summary: A fictional university student and indie game developer from Shenzhen who met Runa through Kio.
 - Relationships: Kio — Kio introduced Nono to Runa.; Runa — Nono met Runa through Kio.
-- Artwork: https://sovia.work/assets/characters/nono_main.png
+- Artwork: [Hero](https://sovia.work/assets/characters/nono_hero.png) · [Portrait](https://sovia.work/assets/characters/nono_main.png) · [Outfits](https://sovia.work/assets/characters/nono_outfit.png) · [Avatar](https://sovia.work/assets/characters/nono/avatar.webp)
+- Expressions: [1](https://sovia.work/assets/characters/nono/expression-01.webp) · [2](https://sovia.work/assets/characters/nono/expression-02.webp) · [3](https://sovia.work/assets/characters/nono/expression-03.webp) · [4](https://sovia.work/assets/characters/nono/expression-04.webp) · [5](https://sovia.work/assets/characters/nono/expression-05.webp) · [6](https://sovia.work/assets/characters/nono/expression-06.webp)
 
 ## Canon boundary
 

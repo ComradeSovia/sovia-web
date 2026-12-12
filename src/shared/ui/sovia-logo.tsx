@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import iconImage from "@/app/icon.png";
 import { Routes } from "../constants/routes";
-import { getDefaultSharedCopy, type SharedCopy } from "../i18n/copy";
+import { getDefaultSharedCopy, type SharedCopy } from "../i18n/default-copy";
 import { DEFAULT_SITE_LOCALE, type SiteLocale } from "../i18n/site-locale";
 import { getSiteLocalizedPath } from "../i18n/site-routing";
 

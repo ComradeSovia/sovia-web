@@ -1,7 +1,8 @@
 {
   "main": {
     "sectionLabel": "苏维雅同志 / 中央页面",
-    "signalLabel": "档案 / 改革 / 信号"
+    "signalLabel": "档案 / 改革 / 信号",
+    "skip": "跳到主要内容"
   },
   "footer": {
     "text": "苏维雅・伊万诺夫娜・菈波琪娃承担全部责任。",
@@ -32,5 +33,9 @@
   },
   "siteLanguage": {
     "label": "站点语言"
+  },
+  "theme": {
+    "light": "切换到浅色模式",
+    "dark": "切换到深色模式"
   }
 }

@@ -5,13 +5,19 @@
     "openGraphDescription": "Browse Soviet-style anime and game music adaptations from Comrade Sovia."
   },
   "search": {
+    "empty": "No matching tracks found.",
     "placeholder": "Search songs, works, artists, descriptions, or platform IDs..."
   },
   "pagination": {
     "previous": "Prev",
     "next": "Next"
   },
+  "detail": {
+    "description": "About this track",
+    "lyrics": "Lyrics"
+  },
   "card": {
+    "thumbnailUnavailable": "Cover unavailable",
     "adaptedFrom": "Adapted from {{original}}",
     "originalWork": "Original work",
     "details": "View Details",

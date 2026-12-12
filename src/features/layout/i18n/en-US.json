@@ -1,7 +1,8 @@
 {
   "main": {
     "sectionLabel": "COMRADE SOVIA / CENTRAL PAGE",
-    "signalLabel": "ARCHIVE / REFORM / SIGNAL"
+    "signalLabel": "ARCHIVE / REFORM / SIGNAL",
+    "skip": "Skip to content"
   },
   "footer": {
     "text": "Совия Ивановна Рабочева несёт полную ответственность.",
@@ -32,5 +33,9 @@
   },
   "siteLanguage": {
     "label": "Site language"
+  },
+  "theme": {
+    "light": "Switch to light mode",
+    "dark": "Switch to dark mode"
   }
 }

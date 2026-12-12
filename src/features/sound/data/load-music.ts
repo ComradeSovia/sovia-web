@@ -4,8 +4,23 @@ import {
   readYouTubeThumbnailBlurDataUrl,
   readYouTubeThumbnailCacheEntries,
 } from "@sovia/youtube-api";
+import { cache } from "react";
 import type { MusicWork, MusicWorkWithContent } from "../model/music";
+import { isDatabaseConnectionError } from "./database-errors";
 import { getMusicWorkByPath, listMusicWorks } from "./music-repository";
+import { hasDatabaseUrl } from "./prisma";
+
+// An unavailable database (undefined) is distinct from a missing song (null)
+// and an empty collection ([]). Use the actual query instead of a COUNT probe.
+async function readPublicMusic<T>(query: () => Promise<T>) {
+  if (!hasDatabaseUrl()) return undefined;
+  try {
+    return await query();
+  } catch (error) {
+    if (isDatabaseConnectionError(error)) return undefined;
+    throw error;
+  }
+}
 
 export async function loadMusicIndex(): Promise<MusicWork[]> {
   return listMusicWorks();
@@ -15,8 +30,9 @@ export async function loadMusicIndex(): Promise<MusicWork[]> {
    Public API
 ------------------------- */
 
-export async function loadAllMusicWorks(): Promise<MusicWork[]> {
-  const works = await listMusicWorks();
+export async function loadAllMusicWorks(): Promise<MusicWork[] | undefined> {
+  const works = await readPublicMusic(listMusicWorks);
+  if (!works) return undefined;
   const candidates = works.filter(
     (work): work is MusicWork & { u2bId: string } => Boolean(work.u2bId),
   );
@@ -66,23 +82,32 @@ export async function loadAllMusicWorks(): Promise<MusicWork[]> {
       : null;
   });
 
-  return resolved.flatMap((work) => (work ? [work] : []));
+  // Keep the text used by search, but don't send the full lyrics to every
+  // visitor of the index. They remain available on the detail page.
+  return resolved.flatMap((work) => {
+    if (!work) return [];
+    const { lyrics: _lyrics, ...item } = work;
+    return [item];
+  });
 }
 
-export async function loadMusicWorkWithContent(
-  workPath: string,
-): Promise<MusicWorkWithContent | null> {
-  const work = await getMusicWorkByPath(workPath);
+// Metadata and the page read the same work during a single server render.
+export const loadMusicWorkWithContent = cache(
+  async (
+    workPath: string,
+  ): Promise<MusicWorkWithContent | null | undefined> => {
+    const work = await readPublicMusic(() => getMusicWorkByPath(workPath));
 
-  if (!work?.u2bId) {
-    return work as MusicWorkWithContent | null;
-  }
+    if (!work?.u2bId) {
+      return work;
+    }
 
-  return {
-    ...work,
-    thumbnailBlurDataUrl: await readYouTubeThumbnailBlurDataUrl(work.u2bId),
-  };
-}
+    return {
+      ...work,
+      thumbnailBlurDataUrl: await readYouTubeThumbnailBlurDataUrl(work.u2bId),
+    };
+  },
+);
 
 export async function getAvailableLanguages(
   workPath: string,

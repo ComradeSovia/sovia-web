@@ -39,21 +39,27 @@ export function HomePage({
       >
         <div className="section-heading">
           <div>
-            <span className="meta">SOVIA / 02—07</span>
+            <span className="meta">
+              {`SOVIA / 02—${String(cards.length + 1).padStart(2, "0")}`}
+            </span>
             <h2 id="archive-heading">{copy.sovietAnime.linksTitle}</h2>
           </div>
           <span className="section-count" aria-hidden="true">
-            0{cards.length} ↗
+            {String(cards.length).padStart(2, "0")} ↗
           </span>
         </div>
         <HomeCards cards={cards} />
       </section>
 
-      <HomeManifesto copy={copy} locale={locale} />
+      <HomeManifesto
+        copy={copy}
+        locale={locale}
+        openCultureLabel={sharedCopy.navigation.openCulture}
+      />
 
       <section
         aria-labelledby="home-contact-heading"
-        className="mt-8 grid gap-6 border-t-[3px] border-ink py-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"
+        className="grid gap-6 border-t border-ink pt-8 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"
       >
         <div className="min-w-0 space-y-3">
           <div className="meta">

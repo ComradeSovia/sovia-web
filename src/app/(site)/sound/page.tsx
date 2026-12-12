@@ -4,6 +4,7 @@ import {
   formatPageTitle,
 } from "@sovia/shared/i18n/metadata";
 import { getCurrentSiteLocale } from "@sovia/shared/i18n/server";
+import { ContentUnavailable } from "@sovia/shared/ui/content-unavailable";
 import { loadAllMusicWorks, SoundClient } from "@sovia/sound";
 import { getSoundCopy } from "@sovia/sound/i18n/copy";
 import type { Metadata } from "next";
@@ -28,8 +29,12 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function MusicPage() {
-  const locale = await getCurrentSiteLocale();
-  const musicWorks = await loadAllMusicWorks();
+  const [locale, musicWorks] = await Promise.all([
+    getCurrentSiteLocale(),
+    loadAllMusicWorks(),
+  ]);
+  if (!musicWorks)
+    return <ContentUnavailable copy={getSharedCopy(locale).unavailable} />;
 
   return (
     <SoundClient

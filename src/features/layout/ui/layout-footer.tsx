@@ -1,14 +1,9 @@
-import { getHomeCopy } from "@sovia/home/i18n/copy";
-import { getOpenCultureCopy } from "@sovia/home/i18n/open-culture/copy";
-import {
-  getRoutes,
-  OPEN_CULTURE_PATH,
-  WORLD_ORIGIN_PATH,
-} from "@sovia/shared/constants/routes";
+import { getRoutes } from "@sovia/shared/constants/routes";
 import type { SharedCopy } from "@sovia/shared/i18n/copy";
 import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
 import { getSiteLocalizedPath } from "@sovia/shared/i18n/site-routing";
 import type { RouteItem } from "@sovia/shared/model/nav";
+import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import {
   isSiteTrafficEnabled,
@@ -18,23 +13,16 @@ import { getLayoutCopy } from "../i18n/copy";
 import { AnalyticsSettingsButton } from "./analytics-consent";
 
 function FooterLink({ href, label }: RouteItem) {
-  const isExternal = href.startsWith("http");
-
-  if (!isExternal)
+  if (!href.startsWith("http")) {
     return (
-      <Link href={href} className="hover-text-yellow">
+      <Link href={href} prefetch={false}>
         {label}
       </Link>
     );
-
+  }
   return (
-    <a
-      href={href}
-      className="hover-text-yellow"
-      rel={isExternal ? "noreferrer" : undefined}
-      target={isExternal ? "_blank" : undefined}
-    >
-      {label}
+    <a href={href} rel="noreferrer" target="_blank">
+      {label} <ArrowUpRight aria-hidden size={13} />
     </a>
   );
 }
@@ -47,30 +35,22 @@ export function LayoutFooter({
   sharedCopy: SharedCopy;
 }) {
   const routes = getRoutes(sharedCopy, locale);
-  const layoutCopy = getLayoutCopy(locale);
-  const homeCopy = getHomeCopy(locale);
+  const { footer, visitorMap, analyticsConsent } = getLayoutCopy(locale);
   const archiveLinks = [
     routes.Center,
     routes.Sound,
     routes.SongPlans,
-    routes.About,
-    routes.Creator,
+    routes.Characters,
+    routes.WorldOrigin,
     routes.Gallery,
-    {
-      label: homeCopy.characters.title,
-      href: getSiteLocalizedPath("/characters", locale),
-    },
-    {
-      label: homeCopy.worldOrigin.title,
-      href: getSiteLocalizedPath(WORLD_ORIGIN_PATH, locale),
-    },
     routes.Test,
     routes.Tools,
+  ];
+  const projectLinks = [
+    routes.About,
+    routes.Creator,
+    routes.OpenCulture,
     routes.Usage,
-    {
-      label: getOpenCultureCopy(locale).title,
-      href: getSiteLocalizedPath(OPEN_CULTURE_PATH, locale),
-    },
     routes.Notice,
     routes.Contact,
   ];
@@ -86,38 +66,48 @@ export function LayoutFooter({
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="footer-wordmark">SOVIA</span>
-            <span aria-hidden="true">/</span>
-            <span>{sharedCopy.site.name}</span>
-            <span aria-hidden="true">/</span>
-            <span>© 2026</span>
-          </div>
-          <div className="mt-3 max-w-72 text-xs font-normal normal-case leading-relaxed tracking-[0.04em]">
-            {sharedCopy.brand.subtitle}
-          </div>
+        <div className="site-footer-brand">
+          <Link href={routes.Center.href} className="footer-wordmark">
+            SOVIA
+          </Link>
+          <p>{sharedCopy.brand.subtitle}</p>
         </div>
-
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
-          {archiveLinks.map((link) => (
-            <FooterLink key={link.href} {...link} />
-          ))}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-x-5 gap-y-4">
-          {channelLinks.map((link) => (
-            <FooterLink key={link.href} {...link} />
-          ))}
+        <nav className="site-footer-group" aria-label={footer.archiveLabel}>
+          <h2>{footer.archiveLabel}</h2>
+          <div>
+            {archiveLinks.map((link) => (
+              <FooterLink key={link.href} {...link} />
+            ))}
+          </div>
+        </nav>
+        <nav
+          className="site-footer-group"
+          aria-label={sharedCopy.navigation.about}
+        >
+          <h2>{sharedCopy.navigation.about}</h2>
+          <div>
+            {projectLinks.map((link) => (
+              <FooterLink key={link.href} {...link} />
+            ))}
+          </div>
+        </nav>
+        <nav className="site-footer-group" aria-label={footer.channelsLabel}>
+          <h2>{footer.channelsLabel}</h2>
+          <div>
+            {channelLinks.map((link) => (
+              <FooterLink key={link.href} {...link} />
+            ))}
+          </div>
+        </nav>
+        <div className="site-footer-bottom">
+          <span>© 2026 {sharedCopy.site.name}</span>
           {isSiteTrafficEnabled() && (
             <FooterLink
               href={getSiteLocalizedPath(SITE_TRAFFIC_PATH, locale)}
-              label={layoutCopy.visitorMap.title}
+              label={visitorMap.title}
             />
           )}
-          <AnalyticsSettingsButton
-            label={layoutCopy.analyticsConsent.settings}
-          />
+          <AnalyticsSettingsButton label={analyticsConsent.settings} />
         </div>
       </div>
     </footer>

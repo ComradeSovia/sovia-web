@@ -5,13 +5,19 @@
     "openGraphDescription": "Смотрите аниме- и игровые музыкальные адаптации товарища Совии в советском стиле."
   },
   "search": {
+    "empty": "По вашему запросу ничего не найдено.",
     "placeholder": "Поиск песен, работ, авторов, описаний или ID платформ..."
   },
   "pagination": {
     "previous": "Назад",
     "next": "Далее"
   },
+  "detail": {
+    "description": "О композиции",
+    "lyrics": "Текст песни"
+  },
   "card": {
+    "thumbnailUnavailable": "Обложка недоступна",
     "adaptedFrom": "Адаптировано из {{original}}",
     "originalWork": "Оригинал",
     "details": "Подробнее",

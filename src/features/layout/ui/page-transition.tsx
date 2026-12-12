@@ -1,73 +1,19 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useLayoutEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import styles from "./page-transition.module.css";
 
-/** Animate committed route changes without intercepting navigation or remounting pages. */
 export function PageTransition({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const previousPath = useRef(pathname);
-  const contentRef = useRef<HTMLDivElement>(null);
-  const overlayRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef<HTMLDivElement>(null);
-  const finishProgressRef = useRef<() => void>(() => {});
+  const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const bar = progressRef.current;
+    const bar = barRef.current;
     if (!bar) return;
-
-    let active = false;
-    let startedAt = 0;
-    let progress = 0;
-    let tick: number | undefined;
-    let fallback: number | undefined;
-    let complete: number | undefined;
-    let hide: number | undefined;
-
-    function stopTimers() {
-      window.clearInterval(tick);
-      window.clearTimeout(fallback);
-      window.clearTimeout(complete);
-      window.clearTimeout(hide);
-    }
-
-    function finish() {
-      if (!bar || !active) return;
-      active = false;
-      window.clearInterval(tick);
-      window.clearTimeout(fallback);
-      complete = window.setTimeout(
-        () => {
-          bar.style.transform = "scaleX(1)";
-          hide = window.setTimeout(() => {
-            bar.style.opacity = "0";
-          }, 220);
-        },
-        Math.max(0, 180 - (performance.now() - startedAt)),
-      );
-    }
-
-    function start() {
-      if (!bar || active) return;
-      stopTimers();
-      active = true;
-      startedAt = performance.now();
-      progress = 0.08;
-      bar.style.transition = "none";
-      bar.style.opacity = "1";
-      bar.style.transform = "scaleX(0.08)";
-      window.requestAnimationFrame(() => {
-        bar.style.transition = "";
-      });
-      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        tick = window.setInterval(() => {
-          progress = Math.min(0.9, progress + (0.9 - progress) * 0.12);
-          bar.style.transform = "scaleX(" + progress + ")";
-        }, 120);
-      }
-      fallback = window.setTimeout(finish, 12000);
-    }
+    bar.removeAttribute("data-pending");
+    const start = () => bar.setAttribute("data-pending", "true");
+    const finish = () => bar.removeAttribute("data-pending");
 
     function onClick(event: MouseEvent) {
       if (
@@ -78,101 +24,40 @@ export function PageTransition({ children }: { children: ReactNode }) {
         event.altKey
       )
         return;
-      if (!(event.target instanceof Element)) return;
-      const link = event.target.closest("a[href]");
+      const link =
+        event.target instanceof Element
+          ? event.target.closest("a[href]")
+          : null;
       if (
         !(link instanceof HTMLAnchorElement) ||
         link.hasAttribute("download") ||
         (link.target && link.target !== "_self")
       )
         return;
-      const destination = new URL(link.href);
-      if (destination.origin !== window.location.origin) return;
       if (
-        destination.pathname === window.location.pathname &&
-        destination.search === window.location.search
+        link.origin === window.location.origin &&
+        link.pathname !== window.location.pathname
       )
-        return;
-      start();
+        start();
     }
-
-    finishProgressRef.current = finish;
+    function onHistory() {
+      if (window.location.pathname !== pathname) start();
+      else finish();
+    }
     document.addEventListener("click", onClick, true);
-    window.addEventListener("popstate", start);
+    window.addEventListener("popstate", onHistory);
     window.addEventListener("pageshow", finish);
     return () => {
-      stopTimers();
       document.removeEventListener("click", onClick, true);
-      window.removeEventListener("popstate", start);
+      window.removeEventListener("popstate", onHistory);
       window.removeEventListener("pageshow", finish);
-      finishProgressRef.current = () => {};
-    };
-  }, []);
-
-  useLayoutEffect(() => {
-    if (previousPath.current === pathname) return;
-    previousPath.current = pathname;
-    finishProgressRef.current();
-
-    const content = contentRef.current;
-    const overlay = overlayRef.current;
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (!content || !overlay || reducedMotion.matches || !content.animate)
-      return;
-
-    const compact = window.matchMedia("(max-width: 639px)").matches;
-    const duration = compact ? 800 : 1000;
-    const animations: Animation[] = [];
-    const cancel = () => {
-      for (const animation of animations) animation.cancel();
-    };
-
-    // A single low-contrast veil avoids alternating full-screen color flashes.
-    animations.push(
-      overlay.animate(
-        [
-          { opacity: 0, transform: "translateX(-12px)", offset: 0 },
-          { opacity: 0.12, transform: "translateX(0)", offset: 0.35 },
-          { opacity: 0, transform: "translateX(12px)", offset: 1 },
-        ],
-        { duration, easing: "cubic-bezier(0.4, 0, 0.2, 1)" },
-      ),
-    );
-
-    animations.push(
-      content.animate(
-        [
-          { opacity: 0.88, transform: "translateY(4px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        {
-          duration,
-          easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-        },
-      ),
-    );
-
-    // A preference change or a second navigation immediately releases every layer.
-    reducedMotion.addEventListener("change", cancel);
-    return () => {
-      cancel();
-      reducedMotion.removeEventListener("change", cancel);
     };
   }, [pathname]);
 
   return (
     <>
-      <div
-        ref={progressRef}
-        className={styles.progressBar}
-        aria-hidden="true"
-      />
-      <div className={styles.overlay} ref={overlayRef} aria-hidden="true">
-        <div className={styles.band} />
-      </div>
-      <div className={styles.content} ref={contentRef}>
-        {children}
-      </div>
+      <div ref={barRef} className={styles.progressBar} aria-hidden />
+      <div className="min-w-0">{children}</div>
     </>
   );
 }

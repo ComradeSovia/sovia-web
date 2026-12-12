@@ -1,7 +1,7 @@
 import { getRoutes } from "@sovia/shared";
 import type { SharedCopy } from "@sovia/shared/i18n/copy";
 import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
-import { ArrowDown, ArrowUpRight, Play } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Play, Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import recordingStudio from "../../../../public/assets/home-cards/hero.webp";
@@ -31,7 +31,12 @@ export function HomeHero({
             <span>{copy.hero.titleLineOne}</span>
             <span>
               {copy.hero.titleLineTwo}
-              <i aria-hidden="true">✳</i>
+              <Star
+                aria-hidden
+                className="hero-star"
+                fill="currentColor"
+                strokeWidth={0}
+              />
             </span>
           </h1>
           <p className="hero-statement">{copy.hero.statement}</p>
@@ -58,7 +63,8 @@ export function HomeHero({
             src={recordingStudio}
             alt=""
             fill
-            sizes="(max-width: 639px) 100vw, 45vw"
+            placeholder="blur"
+            sizes="(max-width: 699px) 94vw, (max-width: 1320px) 46vw, 590px"
             preload
           />
         </div>

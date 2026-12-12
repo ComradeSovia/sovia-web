@@ -1,4 +1,4 @@
-import { getDefaultSharedCopy, type SharedCopy } from "../i18n/copy";
+import { getDefaultSharedCopy, type SharedCopy } from "../i18n/default-copy";
 import type { SiteLocale } from "../i18n/site-locale";
 import type { RouteItem } from "../model/nav";
 import { getRoutes } from "./routes";

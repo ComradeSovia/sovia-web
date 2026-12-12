@@ -1,6 +1,6 @@
 {
-  "version": "1.0.35",
-  "updatedAt": "2026-12-11",
+  "version": "1.0.36",
+  "updatedAt": "2026-12-12",
   "language": "en-US",
   "projectId": "https://sovia.work/#project",
   "character": {
@@ -42,9 +42,17 @@
     "images": {
       "hero": "/assets/characters/lucy_hero.png",
       "portrait": "/assets/characters/lucy_main.png",
-      "expressions": "/assets/characters/lucy_emote.png",
-      "outfits": "/assets/characters/lucy_outfit.png"
+      "outfits": "/assets/characters/lucy_outfit.png",
+      "avatar": "/assets/characters/lucy/avatar.webp"
     },
+    "expressionFrames": [
+      "/assets/characters/lucy/expression-01.webp",
+      "/assets/characters/lucy/expression-02.webp",
+      "/assets/characters/lucy/expression-03.webp",
+      "/assets/characters/lucy/expression-04.webp",
+      "/assets/characters/lucy/expression-05.webp",
+      "/assets/characters/lucy/expression-06.webp"
+    ],
     "relationships": [
       {
         "characterId": "kio",
@@ -65,16 +73,20 @@
         "height": 1254
       },
       "portrait": {
-        "width": 941,
-        "height": 1671
-      },
-      "expressions": {
-        "width": 1536,
-        "height": 1024
+        "width": 1728,
+        "height": 3072
       },
       "outfits": {
         "width": 1774,
         "height": 887
+      },
+      "avatar": {
+        "width": 1024,
+        "height": 1024
+      },
+      "expressions": {
+        "width": 1024,
+        "height": 1024
       }
     },
     "likes": [

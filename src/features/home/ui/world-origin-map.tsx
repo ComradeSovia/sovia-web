@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
+import type { CharacterId } from "@sovia/shared/seo/character-path";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { CharacterPortrait } from "./character-portrait";
 import styles from "./world-origin-page.module.css";
 
 type Origin = {
@@ -10,7 +11,7 @@ type Origin = {
   symbol: string;
   name: string;
   description: string;
-  characters: { name: string; href: string; portrait: string }[];
+  characters: { name: string; href: string; id: CharacterId }[];
 };
 
 export function WorldOriginMap({
@@ -113,13 +114,7 @@ export function WorldOriginMap({
                     <li key={character.href}>
                       <Link href={character.href}>
                         <span className={styles.avatar}>
-                          <Image
-                            src={character.portrait}
-                            alt=""
-                            fill
-                            sizes="64px"
-                            className={styles.avatarImage}
-                          />
+                          <CharacterPortrait id={character.id} />
                         </span>
                         <span className={styles.characterName}>
                           {character.name}

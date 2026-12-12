@@ -27,17 +27,18 @@ export function normalizeSiteLocale(value: string) {
 }
 
 export function matchSiteLocale(value: string) {
-  const normalizedLocale = normalizeSiteLocale(value);
-  const exactLocale = SITE_LOCALES.find(
-    (locale) => locale.toLowerCase() === normalizedLocale.toLowerCase(),
-  );
+  const normalized = normalizeSiteLocale(value).toLowerCase();
+  const [language, variant] = normalized.split("-", 2);
 
-  if (exactLocale) {
-    return exactLocale;
+  // The explicit Chinese script takes precedence over a following region.
+  if (language === "zh") {
+    return variant === "hant" ||
+      variant === "tw" ||
+      variant === "hk" ||
+      variant === "mo"
+      ? "zh-TW"
+      : "zh-CN";
   }
 
-  const language = normalizedLocale.split("-")[0]?.toLowerCase();
-  return SITE_LOCALES.find(
-    (locale) => locale.split("-")[0]?.toLowerCase() === language,
-  );
+  return SITE_LOCALES.find((locale) => locale.startsWith(`${language}-`));
 }

@@ -7,7 +7,6 @@ import {
   Noto_Sans_SC,
   Noto_Sans_TC,
 } from "next/font/google";
-import Script from "next/script";
 import type { ReactNode } from "react";
 import { getLayoutCopy } from "../i18n/copy";
 import { AnalyticsConsent } from "./analytics-consent";
@@ -20,7 +19,8 @@ const geist = Geist({
 
 const notoSans = Noto_Sans({
   display: "swap",
-  subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
+  preload: false,
+  subsets: ["latin", "cyrillic"],
   variable: "--font-noto-sans",
 });
 
@@ -53,16 +53,14 @@ const notoSansTc = Noto_Sans_TC({
 });
 
 const themeInitScript = `
-try {
-  var theme = window.localStorage.getItem("sovia-theme");
-  if (theme === "light" || theme === "dark") {
-    document.documentElement.dataset.theme = theme;
-  } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    document.documentElement.dataset.theme = "dark";
-  } else {
-    document.documentElement.dataset.theme = "light";
+(function () {
+  var mode;
+  try { mode = window.localStorage.getItem("sovia-theme"); } catch (_) {}
+  if (mode !== "light" && mode !== "dark") {
+    mode = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
   }
-} catch (_) {}
+  document.documentElement.dataset.theme = mode;
+})();
 `;
 
 function getSiteFontVariable(locale: SiteLocale) {
@@ -96,10 +94,9 @@ export function SiteDocument({
       <body
         className={`${getSiteFontVariable(locale)} min-h-full bg-paper text-ink antialiased`}
       >
-        <Script
+        <script
           id="theme-init"
-          strategy="beforeInteractive"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: Small inline theme bootstrap avoids an extra render-blocking request.
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: Static theme bootstrap must run before the first paint.
           dangerouslySetInnerHTML={{ __html: themeInitScript }}
         />
         <AnalyticsConsent copy={getLayoutCopy(locale).analyticsConsent}>

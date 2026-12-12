@@ -10,7 +10,11 @@ export function getPageShareImage(locale: string, path: string, title: string) {
     /^(\/lab\/sovia-test\/result\/[^/]+)\/[^/]+$/,
     "$1",
   );
-  const query = new URLSearchParams({ locale, path: sharePath, v: "1" });
+  const query = new URLSearchParams({
+    locale,
+    path: sharePath,
+    v: sharePath.startsWith("/characters/") ? "2" : "1",
+  });
 
   return {
     url: siteUrl(`/api/share-card?${query}`),

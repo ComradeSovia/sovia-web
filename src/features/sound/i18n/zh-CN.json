@@ -5,13 +5,19 @@
     "openGraphDescription": "浏览苏维雅同志的苏维埃风格动漫与游戏音乐改编。"
   },
   "search": {
+    "empty": "未找到匹配的作品",
     "placeholder": "搜索歌曲、作品、作者、简介或平台 ID..."
   },
   "pagination": {
     "previous": "上一页",
     "next": "下一页"
   },
+  "detail": {
+    "description": "作品介绍",
+    "lyrics": "歌词"
+  },
   "card": {
+    "thumbnailUnavailable": "封面暂不可用",
     "adaptedFrom": "改编自 {{original}}",
     "originalWork": "原作",
     "details": "查看详情",

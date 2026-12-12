@@ -42,7 +42,7 @@ export default async function GlobalNotFound() {
           locale={locale}
           sharedCopy={sharedCopy}
         />
-        <LayoutMain copy={layoutCopy}>
+        <LayoutMain>
           <SiteNotFound copy={sharedCopy} locale={locale} />
         </LayoutMain>
         <LayoutFooter locale={locale} sharedCopy={sharedCopy} />

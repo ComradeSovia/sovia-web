@@ -1,20 +1,17 @@
 "use client";
 
-import { getSharedCopy } from "@sovia/shared/i18n/copy";
+import { useUnavailableCopy } from "@sovia/shared/i18n/unavailable-context";
 import { ContentUnavailable } from "@sovia/shared/ui/content-unavailable";
-import { useEffect, useState } from "react";
 
-export default function SiteError({ reset }: { reset: () => void }) {
-  const [locale, setLocale] = useState("en-US");
+export default function SiteError({
+  error,
+  reset,
+}: {
+  error: Error;
+  reset: () => void;
+}) {
+  const copy = useUnavailableCopy();
+  if (!copy) throw error;
 
-  useEffect(() => {
-    setLocale(document.documentElement.lang);
-  }, []);
-
-  return (
-    <ContentUnavailable
-      copy={getSharedCopy(locale).unavailable}
-      retry={reset}
-    />
-  );
+  return <ContentUnavailable copy={copy} retry={reset} />;
 }

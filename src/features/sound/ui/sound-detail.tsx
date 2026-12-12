@@ -36,7 +36,7 @@ export function SoundDetail({
   });
 
   return (
-    <section className="mx-auto max-w-3xl space-y-12">
+    <section className="mx-auto max-w-3xl space-y-8 [overflow-wrap:anywhere] sm:space-y-12">
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: JSON-LD is generated from local structured data.
@@ -45,19 +45,23 @@ export function SoundDetail({
 
       {work.u2bId && (
         <U2BThumbnail
-          alt={`YouTube thumbnail for ${title}`}
+          alt={title}
           blurDataURL={work.thumbnailBlurDataUrl}
+          eager
+          unavailableLabel={copy.card.thumbnailUnavailable}
           u2bId={work.u2bId}
         />
       )}
 
       <header className="space-y-3">
-        <h1 className="text-4xl leading-none sm:text-5xl">{title}</h1>
+        <h1 className="text-4xl leading-[1.12] sm:text-5xl">{title}</h1>
 
         {work.series && <div className="meta">{work.series}</div>}
 
         <p>
-          {work.original ? `Adapted from ${work.original}` : "Original work"}
+          {work.original
+            ? copy.card.adaptedFrom.replace("{{original}}", work.original)
+            : copy.card.originalWork}
         </p>
 
         {work.shortDescription ? <p>{work.shortDescription}</p> : null}
@@ -98,7 +102,7 @@ export function SoundDetail({
 
       {hasDescription && (
         <section className="space-y-4">
-          <h2 className="text-3xl sm:text-4xl">Description</h2>
+          <h2 className="text-3xl sm:text-4xl">{copy.detail.description}</h2>
           {work.introText ? (
             <ReactMarkdown remarkPlugins={[remarkBreaks]}>
               {work.introText}
@@ -114,7 +118,7 @@ export function SoundDetail({
 
       {work.lyrics && (
         <section className="space-y-4">
-          <h2 className="text-3xl sm:text-4xl">Lyrics</h2>
+          <h2 className="text-3xl sm:text-4xl">{copy.detail.lyrics}</h2>
           <ReactMarkdown remarkPlugins={[remarkBreaks]}>
             {work.lyrics}
           </ReactMarkdown>

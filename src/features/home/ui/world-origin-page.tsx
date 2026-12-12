@@ -1,6 +1,9 @@
 import type { SiteLocale } from "@sovia/shared/i18n/site-locale";
 import { getSiteLocalizedPath } from "@sovia/shared/i18n/site-routing";
-import { getCharacterPath } from "@sovia/shared/seo/character-path";
+import {
+  characterIds,
+  getCharacterPath,
+} from "@sovia/shared/seo/character-path";
 import Link from "next/link";
 import canon from "../../../../data/canon/sovia.json";
 import { getCharacterDisplayName } from "../data/character-names";
@@ -12,9 +15,6 @@ const types = canon.worldPolarizationTypes as Array<{
   type: keyof HomeCopy["characters"]["worldTypeNames"];
   symbol: string;
 }>;
-const characterIds = Object.keys(canon.entities.characters) as Array<
-  keyof typeof canon.entities.characters
->;
 
 export function WorldOriginPage({
   copy,
@@ -54,7 +54,7 @@ export function WorldOriginPage({
             )
             .map((id) => ({
               name: getCharacterDisplayName(id, locale),
-              portrait: canon.entities.characters[id].images.portrait,
+              id,
               href: getSiteLocalizedPath(getCharacterPath(id), locale),
             })),
         }))}

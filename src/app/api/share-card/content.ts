@@ -1,3 +1,4 @@
+import { characterAccents } from "@sovia/home/data/character-art";
 import { getCharacterDisplayName } from "@sovia/home/data/character-names";
 import { getHomeCards } from "@sovia/home/data/home-cards";
 import { getHomeCopy } from "@sovia/home/i18n/copy";
@@ -10,7 +11,10 @@ import {
 import { getSharedCopy } from "@sovia/shared/i18n/copy";
 import { SITE_LOCALES, type SiteLocale } from "@sovia/shared/i18n/site-locale";
 import { stripSiteLocaleFromPath } from "@sovia/shared/i18n/site-routing";
-import { getCharacterPath } from "@sovia/shared/seo/character-path";
+import {
+  characterIds,
+  getCharacterPath,
+} from "@sovia/shared/seo/character-path";
 import { getSoundCopy } from "@sovia/sound/i18n/copy";
 import {
   SOVIA_TEST_LOCALES,
@@ -21,13 +25,19 @@ import {
   getSoviaTestCopy,
 } from "@sovia/sovia-test/i18n/copy";
 import { getPublicPlan } from "@/features/song-plans/data";
+import canon from "../../../../data/canon/sovia.json";
 import type { ShareCardSymbol } from "./design";
 
 type ShareCard = {
   title: string;
   symbol: ShareCardSymbol;
-  artwork?: string;
+  artwork?: string | string[];
+  characterAccent?: string;
 };
+
+const characterHeroes = characterIds.map((id) =>
+  canon.entities.characters[id].images.hero.slice(1),
+);
 
 const cardSymbols = {
   "lyrics-library": "lyrics",
@@ -71,6 +81,12 @@ async function getSiteCard(
     "/": { title: shared.site.title, symbol: "home" },
     "/sound": { title: getSoundCopy(locale).page.title, symbol: "music" },
     "/about": { title: home.about.title, symbol: "archive" },
+    "/characters": {
+      title: home.characters.title,
+      symbol: "archive",
+      artwork: characterHeroes,
+      characterAccent: characterAccents.sovia,
+    },
     "/creator": {
       title: home.creator.title,
       symbol: "person",
@@ -99,14 +115,13 @@ async function getSiteCard(
   if (cards[path]) return cards[path];
 
   if (path.startsWith("/characters/")) {
-    type CharacterId = keyof typeof home.characters.dossiers;
-    const ids = Object.keys(home.characters.dossiers) as CharacterId[];
-    const id = ids.find((value) => getCharacterPath(value) === path);
+    const id = characterIds.find((value) => getCharacterPath(value) === path);
     if (!id) return null;
     return {
       title: getCharacterDisplayName(id, locale),
       symbol: "person",
-      artwork: `assets/characters/${id}_main.png`,
+      artwork: canon.entities.characters[id].images.hero.slice(1),
+      characterAccent: characterAccents[id],
     };
   }
 

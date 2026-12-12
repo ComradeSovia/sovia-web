@@ -4,6 +4,7 @@ import {
   getSiteLocalizedPath,
   getSiteMetadataAlternates,
 } from "@sovia/shared/i18n/site-routing";
+import { ContentUnavailable } from "@sovia/shared/ui/content-unavailable";
 import {
   getLocalizedWorkTitle,
   getWorkDescription,
@@ -25,6 +26,7 @@ export async function generateMetadata({
   const sharedCopy = getSharedCopy(locale);
   const work = await loadMusicWorkWithContent(path);
 
+  if (work === undefined) return { title: sharedCopy.unavailable.title };
   if (!work || !work.u2bId) notFound();
 
   const description = getWorkDescription(work, locale);
@@ -73,6 +75,8 @@ export default async function SoundDetailPage({
 
   const work = await loadMusicWorkWithContent(path);
 
+  if (work === undefined)
+    return <ContentUnavailable copy={getSharedCopy(locale).unavailable} />;
   if (!work || !work.u2bId) {
     notFound();
   }

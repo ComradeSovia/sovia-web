@@ -166,6 +166,7 @@
     "shareError": "공유하지 못했습니다. 아래 초대 문구를 복사해 주세요."
   },
   "characters": {
+    "archiveDescription": "차원을 넘나드는 방송원 소비아부터 인디 게임 개발자 노노까지, 《소비아 동지》의 캐릭터 일러스트와 프로필을 살펴보고 인물 관계와 각자의 출신 세계를 알아보세요.",
     "homeCardDescription": "프로필과 일러스트를 통해 각 인물의 이야기와 그들이 살아가는 세계를 만나보세요.",
     "title": "캐릭터 소개",
     "eyebrow": "캐릭터 아카이브",
@@ -212,7 +213,7 @@
         "gender": "여성",
         "languages": "러시아어, 일본어",
         "nationality": "소련",
-        "residence": "Troitsk, Moscow Oblast, USSR",
+        "residence": "소련 모스크바주 트로이츠크",
         "species": "인간",
         "identity": "과학 도시의 차원 간 방송원",
         "biography": "과학 도시의 차원 간 방송원. 다른 세계에서 전해진 음악을 편곡한다.",
@@ -245,7 +246,7 @@
         "gender": "여성",
         "languages": "러시아어, 영어, 프랑스어",
         "nationality": "소련",
-        "residence": "Troitsk, Moscow Oblast, USSR",
+        "residence": "소련 모스크바주 트로이츠크",
         "species": "인간",
         "identity": "과학 도시의 방송 업무 감찰관",
         "biography": "차원 간 공명 전달 사건 이후 방송 업무의 이상 현상을 조사하는 감찰관.",
@@ -396,7 +397,7 @@
           },
           {
             "id": "lucy-m",
-            "description": "Lucy M와는 친구이자 시공의 폭풍에서 함께 싸우는 전우이다."
+            "description": "Lucy M과는 친구이자 시공의 폭풍에서 함께 싸우는 전우이다."
           },
           {
             "id": "nono",
@@ -429,7 +430,7 @@
           },
           {
             "id": "runa",
-            "description": "영상 제작을 위해 Runa에게 그래픽 카드를 빌려주었다. Runa는 그의 고성능 컴퓨터를 몹시 부러워한다."
+            "description": "영상 제작을 위해 Runa에게 그래픽 카드를 빌려주었다. Runa는 Lucy F의 고성능 컴퓨터를 몹시 부러워한다."
           },
           {
             "id": "lucy-m",
@@ -462,7 +463,7 @@
           },
           {
             "id": "runa",
-            "description": "영상 제작을 위해 Runa에게 그래픽 카드를 빌려주었다. Runa는 그의 고성능 컴퓨터를 몹시 부러워한다."
+            "description": "영상 제작을 위해 Runa에게 그래픽 카드를 빌려주었다. Runa는 Lucy M의 고성능 컴퓨터를 몹시 부러워한다."
           },
           {
             "id": "lucy",

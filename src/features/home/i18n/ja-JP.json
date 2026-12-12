@@ -166,6 +166,7 @@
     "shareError": "共有できませんでした。下の招待文をコピーしてください。"
   },
   "characters": {
+    "archiveDescription": "次元間放送員のソヴィアからインディーゲーム開発者のノノまで、『ソヴィア同志』の登場人物を立ち絵とプロフィールで紹介します。人物同士の関係や出身世界もご覧ください。",
     "homeCardDescription": "プロフィールやイラストを通して、キャラクターたちの物語と、それぞれが暮らす世界をたどります。",
     "title": "キャラクター紹介",
     "eyebrow": "キャラクター資料",
@@ -212,7 +213,7 @@
         "gender": "女性",
         "languages": "ロシア語、日本語",
         "nationality": "ソビエト連邦",
-        "residence": "Troitsk, Moscow Oblast, USSR",
+        "residence": "ソビエト連邦モスクワ州トロイツク",
         "species": "人間",
         "identity": "科学都市の次元間放送員",
         "biography": "科学都市の次元間放送員。異世界から届いた音楽を編曲する。",
@@ -245,7 +246,7 @@
         "gender": "女性",
         "languages": "ロシア語、英語、フランス語",
         "nationality": "ソビエト連邦",
-        "residence": "Troitsk, Moscow Oblast, USSR",
+        "residence": "ソビエト連邦モスクワ州トロイツク",
         "species": "人間",
         "identity": "科学都市の放送業務監察官",
         "biography": "次元間共鳴伝達事件の後、放送業務の異常を調査する監察官。",

@@ -5,13 +5,19 @@
     "openGraphDescription": "瀏覽蘇維雅同志的蘇維埃風格動漫與遊戲音樂改編。"
   },
   "search": {
+    "empty": "找不到符合的作品",
     "placeholder": "搜尋歌曲、作品、作者、簡介或平台 ID..."
   },
   "pagination": {
     "previous": "上一頁",
     "next": "下一頁"
   },
+  "detail": {
+    "description": "作品介紹",
+    "lyrics": "歌詞"
+  },
   "card": {
+    "thumbnailUnavailable": "封面暫時無法顯示",
     "adaptedFrom": "改編自 {{original}}",
     "originalWork": "原作",
     "details": "查看詳情",
